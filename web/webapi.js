@@ -22,7 +22,9 @@ const WEBAPI = (() => {
 	class WebPool {
 		constructor() {
 			// phones: up to 8 workers; computers: up to 12, as many as the PC server (more cores share memory and gain little)
-			this.size = Math.max(1, Math.min(matchMedia('(pointer: fine)').matches ? 12 : 8, (navigator.hardwareConcurrency || 4) - 1));
+			// (Brave and others report a random core count, often too low: computers get at least 8 workers)
+			const cores = navigator.hardwareConcurrency || 4, pc = matchMedia('(pointer: fine)').matches;
+			this.size = pc ? Math.min(12, Math.max(8, cores - 1)) : Math.max(1, Math.min(8, cores - 1));
 			this.workers = []; this.queue = []; this.pending = new Map(); this.nextId = 1;
 			for (let i = 0; i < this.size; i++) this.spawn();
 		}

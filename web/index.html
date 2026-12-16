@@ -138,7 +138,7 @@ pre.paste { white-space: pre-wrap; font: 12px/1.4 ui-monospace, Consolas, monosp
 .mu-moves { font-size: 11.5px; margin-top: 2px; min-width: 190px; }
 .mu-moves > span { white-space: nowrap; }
 .mu-deep { margin-top: 10px; padding: 10px 12px; border: 1px solid var(--line, #2a3140); border-radius: 10px; font-size: 13px; }
-.mu-deep textarea { min-height: 0; height: 54px; font-size: 11px; margin: 6px 0; }
+#v-matchup .mu-deep textarea { min-height: 0; height: 54px; font-size: 11px; margin: 6px 0; }
 .mu-deep ol { margin: 6px 0; padding-left: 20px; }
 .mu-saved { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; margin-top: 10px; font-size: 13px; }
 .mu-t td, .mu-t th { padding: 4px 6px; font-size: 13px; }
@@ -666,7 +666,8 @@ $('#nav button[data-v=speed]').addEventListener('click', () => { if (!SPEED) loa
 // Deep AI: on the PC server it runs here; in the web app it runs on GitHub Actions (any device), or in this browser
 // on a computer with enough cores (a phone would need 30+ minutes)
 if (!window.VGC_WEB || !window.VGC_WEB.repo) $('#muAi option[value=github]').remove();
-if (window.VGC_WEB && !((navigator.hardwareConcurrency || 4) >= 8 && matchMedia('(pointer: fine)').matches)) $('#muAi option[value=deep]').remove();
+// computers only (mouse); not the core count: Brave and others report a random one
+if (window.VGC_WEB && !matchMedia('(pointer: fine)').matches) $('#muAi option[value=deep]').remove();
 $('#muA').value = localStorage.getItem('vgccoach.muA') || '';
 $('#muB').value = localStorage.getItem('vgccoach.muB') || '';
 $('#muA').oninput = () => localStorage.setItem('vgccoach.muA', $('#muA').value);
@@ -689,7 +690,7 @@ const WF_URL = `https://github.com/${GH_REPO}/actions/workflows/deep-matchup.yml
 const deepList = () => { try { return JSON.parse(localStorage.getItem(DEEP_KEY) || '[]'); } catch (e) { return []; } };
 const deepSet = l => localStorage.setItem(DEEP_KEY, JSON.stringify(l));
 const b64url = s => { const u = new TextEncoder().encode(s); let t = ''; for (let i = 0; i < u.length; i += 8192) t += String.fromCharCode(...u.subarray(i, i + 8192)); return btoa(t).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, ''); };
-const shortName = p => { const m = String(p).match(/^\s*([^@\n(]+)/); return /^https?:/.test(p.trim()) ? 'link' : (m ? m[1].trim() : '?'); };
+const shortName = p => { const t = String(p).trim(), u = t.match(/^https?:\/\/(?:www\.)?([a-z]+)[^/]*\/([A-Za-z0-9_-]+)/); if (u) return `${u[1]} ${u[2].slice(0, 8)}`; const m = t.match(/^([^@\n(]+)/); return m ? m[1].trim() : '?'; };
 async function gh(path, opts = {}) {
   const key = localStorage.getItem(GH_KEY);
   const r = await fetch('https://api.github.com/repos/' + GH_REPO + path, { ...opts, cache: 'no-store',
@@ -699,7 +700,7 @@ async function gh(path, opts = {}) {
 async function deepOnGithub(a, b, games) {
   if (games > 16) return toast('Deep on GitHub: use Quick or Standard depth');
   const id = Math.random().toString(36).slice(2, 10) + Date.now().toString(36).slice(-4);
-  const name = `${shortName(a)}… vs ${shortName(b)}…`;
+  const name = `${shortName(a)} vs ${shortName(b)}`;
   const request = b64url(JSON.stringify({ id, a, b, games }));
   const p = { id, name, games, created: Date.now(), request };
   deepSet([p, ...deepList()].slice(0, 5));
