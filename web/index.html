@@ -137,6 +137,9 @@ pre.paste { white-space: pre-wrap; font: 12px/1.4 ui-monospace, Consolas, monosp
 .mu-turns h4 { margin: 8px 0 2px; font-size: 12px; }
 .mu-moves { font-size: 11.5px; margin-top: 2px; min-width: 190px; }
 .mu-moves > span { white-space: nowrap; }
+.mu-deep { margin-top: 10px; padding: 10px 12px; border: 1px solid var(--line, #2a3140); border-radius: 10px; font-size: 13px; }
+.mu-deep textarea { min-height: 0; height: 54px; font-size: 11px; margin: 6px 0; }
+.mu-deep ol { margin: 6px 0; padding-left: 20px; }
 .mu-saved { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; margin-top: 10px; font-size: 13px; }
 .mu-t td, .mu-t th { padding: 4px 6px; font-size: 13px; }
 .mu-t .mons .mon { width: 34px; height: 28px; } .mu-t .mons .mon img { width: 34px; height: 28px; }
@@ -258,9 +261,11 @@ input.txt { background: var(--panel2); color: var(--text); border: 1px solid var
     <div class="card" style="margin-top:14px">
       <div class="row">
         <label class="opt" title="Games for each lead pairing (225 pairings with 6 Pokémon each)">Depth <select id="muDepth"><option value="8">Quick (~1,800 games, ~10 s)</option><option value="16" selected>Standard (~3,600 games, ~20 s)</option><option value="40">Deep (~9,000 games, ~1 min)</option></select></label>
+        <label class="opt" id="muAiBox" title="Standard: the normal AI. Deep: before the games it tests its best fours and leads against this team in quick games, and on turns 1 and 2 it plays out its best actions in the simulator before choosing. It beats the normal AI clearly, but does not predict real tournament results better. About 40 times slower.">AI <select id="muAi"><option value="">Standard</option><option value="github">Deep, on GitHub (~20 min at Quick, any device)</option><option value="deep">Deep, on this computer (~6 min at Quick)</option></select></label>
         <div class="spacer"></div><button class="primary" id="btnMatchup">Analyse matchup</button>
       </div>
       <div id="muJob"></div>
+      <div id="muDeep"></div>
       <div class="mu-saved"><span class="muted">Saved analyses</span><select id="muSaved"></select><button class="ghost" id="muDel" style="padding:3px 10px;font-size:12px">Delete</button></div>
     </div>
     <div id="muResult"></div>
@@ -658,6 +663,10 @@ $$('#spdScope button').forEach(b => b.onclick = () => { SPD_SCOPE = b.dataset.s;
 $('#nav button[data-v=speed]').addEventListener('click', () => { if (!SPEED) loadSpeed(); });
 
 // ---------------------------------------------------------------- MATCHUP
+// Deep AI: on the PC server it runs here; in the web app it runs on GitHub Actions (any device), or in this browser
+// on a computer with enough cores (a phone would need 30+ minutes)
+if (!window.VGC_WEB || !window.VGC_WEB.repo) $('#muAi option[value=github]').remove();
+if (window.VGC_WEB && !((navigator.hardwareConcurrency || 4) >= 8 && matchMedia('(pointer: fine)').matches)) $('#muAi option[value=deep]').remove();
 $('#muA').value = localStorage.getItem('vgccoach.muA') || '';
 $('#muB').value = localStorage.getItem('vgccoach.muB') || '';
 $('#muA').oninput = () => localStorage.setItem('vgccoach.muA', $('#muA').value);
@@ -668,8 +677,94 @@ $('#btnMatchup').onclick = () => {
   const a = $('#muA').value.trim(), b = $('#muB').value.trim();
   if (!a || !b) return toast('Paste both teams first');
   $('#muResult').innerHTML = '';
-  runJob('matchup', { input: { a, b }, options: { games: +$('#muDepth').value } }, '#muJob', R => { saveMatchup(R); renderMatchup(R); });
+  if ($('#muAi').value === 'github') return deepOnGithub(a, b, +$('#muDepth').value);
+  runJob('matchup', { input: { a, b }, options: { games: +$('#muDepth').value, deep: $('#muAi').value === 'deep', natural: $('#muAi').value === 'deep' ? 200 : 600 } }, '#muJob', R => { saveMatchup(R); renderMatchup(R); });
 };
+// ---- Deep on GitHub: the request is run by the "Deep matchup" workflow, the result lands on the deep-results branch.
+// Without a GitHub key the app copies a one-line request to paste in "Run workflow"; with a key (kept in this browser
+// only) it starts the run itself. Pending requests survive closing the app.
+const DEEP_KEY = 'vgccoach.deepPending', GH_KEY = 'vgccoach.ghKey';
+const GH_REPO = window.VGC_WEB?.repo || '';
+const WF_URL = `https://github.com/${GH_REPO}/actions/workflows/deep-matchup.yml`;
+const deepList = () => { try { return JSON.parse(localStorage.getItem(DEEP_KEY) || '[]'); } catch (e) { return []; } };
+const deepSet = l => localStorage.setItem(DEEP_KEY, JSON.stringify(l));
+const b64url = s => { const u = new TextEncoder().encode(s); let t = ''; for (let i = 0; i < u.length; i += 8192) t += String.fromCharCode(...u.subarray(i, i + 8192)); return btoa(t).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, ''); };
+const shortName = p => { const m = String(p).match(/^\s*([^@\n(]+)/); return /^https?:/.test(p.trim()) ? 'link' : (m ? m[1].trim() : '?'); };
+async function gh(path, opts = {}) {
+  const key = localStorage.getItem(GH_KEY);
+  const r = await fetch('https://api.github.com/repos/' + GH_REPO + path, { ...opts, cache: 'no-store',
+    headers: { Accept: opts.raw ? 'application/vnd.github.raw+json' : 'application/vnd.github+json', ...(key ? { Authorization: 'Bearer ' + key } : {}), ...(opts.headers || {}) } });
+  return r;
+}
+async function deepOnGithub(a, b, games) {
+  if (games > 16) return toast('Deep on GitHub: use Quick or Standard depth');
+  const id = Math.random().toString(36).slice(2, 10) + Date.now().toString(36).slice(-4);
+  const name = `${shortName(a)}… vs ${shortName(b)}…`;
+  const request = b64url(JSON.stringify({ id, a, b, games }));
+  const p = { id, name, games, created: Date.now(), request };
+  deepSet([p, ...deepList()].slice(0, 5));
+  if (localStorage.getItem(GH_KEY)) {
+    const r = await gh('/actions/workflows/deep-matchup.yml/dispatches', { method: 'POST', body: JSON.stringify({ ref: 'main', inputs: { request, label: name } }) });
+    if (r.status === 204) { p.started = true; deepSet(deepList().map(x => x.id === id ? p : x)); toast('Deep analysis started on GitHub'); }
+    else toast(`GitHub refused the run (${r.status}): check your GitHub key, or paste the request by hand`, 9000);
+  } else {
+    try { await navigator.clipboard.writeText(request); p.copied = true; } catch (e) {}
+    window.open(WF_URL, '_blank', 'noopener');
+  }
+  renderDeep(); deepPoll(true);
+}
+function renderDeep() {
+  const list = deepList(), box = $('#muDeep');
+  if (!list.length) return box.innerHTML = '';
+  const hasKey = !!localStorage.getItem(GH_KEY);
+  box.innerHTML = list.map(p => {
+    const min = Math.round((Date.now() - p.created) / 60000);
+    const steps = p.started ? '' : `<ol><li>${p.copied ? 'The request is copied.' : 'Copy the request below.'}</li><li>On the GitHub page (<a style="color:var(--accent)" target="_blank" href="${WF_URL}">open it</a>), press <b>Run workflow</b>, paste it into <b>request</b>, then the green <b>Run workflow</b>.</li><li>Come back here: the result shows up on its own (~20 min at Quick, ~40 min at Standard), even if you close the app.</li></ol>
+      <textarea readonly onclick="this.select()">${esc(p.request)}</textarea>`;
+    return `<div class="mu-deep"><div class="row" style="gap:8px"><b>Deep on GitHub</b> <span class="muted">${esc(p.name)} · ${p.games === 8 ? 'Quick' : 'Standard'} · ${min} min ago</span><div class="spacer"></div>
+      <span class="muted" data-st="${p.id}">${esc(p.status || 'waiting for the result')}</span><button class="ghost" data-forget="${p.id}" style="padding:2px 10px;font-size:12px">Forget</button></div>${steps}</div>`;
+  }).join('') + `<details class="muted" style="font-size:12px;margin-top:6px"><summary style="cursor:pointer">One-tap runs: GitHub key ${hasKey ? '(saved in this browser)' : '(optional)'}</summary>
+    <p>With a key the app starts the run itself. Create it on GitHub: Settings → Developer settings → Fine-grained tokens → <b>Only select repositories</b>: ${esc(GH_REPO.split('/')[1] || '')} → Permissions: <b>Actions: Read and write</b>. It stays in this browser only.</p>
+    <div class="row" style="gap:6px"><input id="ghKey" type="password" placeholder="github_pat_…" style="flex:1"><button class="ghost" id="ghKeySave" style="padding:3px 10px;font-size:12px">${hasKey ? 'Replace' : 'Save'}</button>${hasKey ? '<button class="ghost" id="ghKeyDel" style="padding:3px 10px;font-size:12px">Remove</button>' : ''}</div></details>`;
+  box.querySelectorAll('[data-forget]').forEach(x => x.onclick = () => { deepSet(deepList().filter(p => p.id !== x.dataset.forget)); renderDeep(); });
+  $('#ghKeySave').onclick = () => { const v = $('#ghKey').value.trim(); if (!v) return; localStorage.setItem(GH_KEY, v); toast('GitHub key saved in this browser'); renderDeep(); };
+  if ($('#ghKeyDel')) $('#ghKeyDel').onclick = () => { localStorage.removeItem(GH_KEY); renderDeep(); };
+}
+let deepTimer = null, deepTicks = 0;
+async function deepPoll(soon) {
+  clearTimeout(deepTimer);
+  const list = deepList();
+  if (!list.length || !GH_REPO) return;
+  if (!soon) {
+    deepTicks++;
+    for (const p of list) {
+      try {
+        const r = await gh(`/contents/deep/${p.id}.json?ref=deep-results`, { raw: true });
+        if (r.status !== 200) continue;
+        const d = await r.json();
+        deepSet(deepList().filter(x => x.id !== p.id));
+        if (d.ok) { saveMatchup(d.result); renderMatchup(d.result); toast(`Deep analysis ready: ${esc(p.name)}`, 9000); }
+        else toast(`Deep analysis failed: ${esc(d.error)}`, 12000);
+      } catch (e) {}
+    }
+    // without a key GitHub allows 60 calls an hour: look at the run itself only every 4th check
+    if (deepTicks % 4 === 1 || localStorage.getItem(GH_KEY)) {
+      try {
+        const runs = (await (await gh('/actions/workflows/deep-matchup.yml/runs?per_page=10')).json()).workflow_runs || [];
+        const l = deepList();
+        for (const p of l) {
+          const run = runs.filter(r => Date.parse(r.created_at) > p.created - 120e3).pop();
+          p.status = !run ? (p.started ? 'starting' : 'not started yet') : run.status !== 'completed' ? (run.status === 'in_progress' ? 'running on GitHub' : 'queued on GitHub')
+            : run.conclusion === 'success' ? 'finished, fetching' : 'the run failed: open it on GitHub';
+        }
+        deepSet(l);
+      } catch (e) {}
+    }
+    renderDeep();
+  }
+  if (deepList().length) deepTimer = setTimeout(() => deepPoll(false), localStorage.getItem(GH_KEY) ? 20e3 : 60e3);
+}
+renderDeep(); deepPoll(false);
 // finished analyses are kept in this browser (newest first, 8 at most) and the last one is shown again at start
 const MU_KEY = 'vgccoach.muSaved';
 const muList = () => { try { return JSON.parse(localStorage.getItem(MU_KEY) || '[]'); } catch (e) { return []; } };
@@ -715,7 +810,7 @@ function renderMatchup(R) {
   const leadBox = t => `<div class="card"><h3 style="margin-top:0">${tag(t)} Top 5 leads</h3><table class="mu-t">${leadHead}${leadRows(t, R.leads[t].slice(0, 5), true)}</table>
     <details style="margin-top:10px"><summary style="cursor:pointer" class="muted">${tag(t)} Worst 5 leads</summary><table class="mu-t">${leadHead}${leadRows(t, R.leads[t].slice(-5).reverse(), false)}</table></details></div>`;
   const monBox = t => `<div class="card"><h3 style="margin-top:0">${tag(t)} Pokémon</h3><table class="mu-t"><tr><th></th><th>Set</th><th class="num" title="Speed (Mega form, Choice Scarf included)">Spe</th>
-    <th class="num" title="Share of games where the recommended plan (best lead mix + usual back two) brings it">In plan</th><th class="num" title="How often the AI's own team preview picks it in free play. The AI uses a fixed rule, so it brings nearly the same four every time">AI picks</th><th class="num" title="Simulated games it played in (forced leads included): the stats on the right come from these">Games</th><th class="num" title="Win rate when it is in the four / when it is left out (forced-lead games)">Win in / out</th>
+    <th class="num" title="Share of games where the recommended plan (best lead mix + usual back two) brings it">In plan</th><th class="num" title="How often the AI brings it in free play (normal AI: a fixed rule; deep AI: after testing its fours and leads against this team)">AI picks</th><th class="num" title="Simulated games it played in (forced leads included): the stats on the right come from these">Games</th><th class="num" title="Win rate when it is in the four / when it is left out (forced-lead games)">Win in / out</th>
     <th class="num" title="Win rate points gained when it plays instead of an average teammate (regression on who was brought, partners and opponents accounted for)">Value</th><th class="num" title="KOs per game it plays">KOs</th><th class="num" title="Foe HP removed per game it plays (1 = a full Pokémon)">Damage</th><th class="num" title="Still standing at the end of the games it plays">Survives</th></tr>
     ${R.mons[t].map(m => `<tr><td>${mon(m.form, m.item)}</td><td><b>${esc(m.species)}</b> <span class="muted">@ ${esc(m.item || 'no item')}</span><br><span class="muted" style="font-size:11.5px">${esc(m.roles.join(' · '))}</span>
       ${m.moves ? `<div class="mu-moves">${m.moves.map(x => `<span title="Used in ${pp(x.share)} of its games (${x.per_game.toFixed(1)}× per game); win rate ${pp(x.win)} when used, ${pp(x.win_without)} when not">${esc(x.move)} <span class="muted">${pp(x.share)}</span> <span class="wr ${x.win_without == null ? '' : x.win - x.win_without > 0.03 ? 'up' : x.win - x.win_without < -0.03 ? 'down' : ''}">${pp(x.win)}</span></span>`).join(' · ')}</div>` : ''}</td>
@@ -734,7 +829,7 @@ function renderMatchup(R) {
         <div class="tile"><div class="v">${pp(R.win.average_leads)}</div><div class="l">A win rate, all lead pairings equally</div></div>
         <div class="tile"><div class="v">${pp(R.win.free_play)}</div><div class="l">A win rate when the AI chooses freely</div></div>
       </div>
-      <div class="muted" style="font-size:12px">${R.games.total.toLocaleString()} games: ${R.games.pairings} lead pairings × ${R.games.per_pairing}, plus ${R.games.free_play} free games. The AI's own team preview follows a fixed rule and brings nearly the same four every time, so the best-lead-mix figure is the one to trust; the forced-lead games are where every Pokémon gets played. Each lead-pairing result is smoothed toward what both leads do elsewhere, so a few unlucky games do not read as 0%.</div>
+      <div class="muted" style="font-size:12px">${R.games.total.toLocaleString()} games${R.games.deep ? ' with the deep-search AI' : ''}: ${R.games.pairings} lead pairings × ${R.games.per_pairing}, plus ${R.games.free_play} free games. ${R.games.deep ? 'In free play each side first tests its best fours and leads in quick games against this exact team, then sticks to the one that works best.' : 'In free play the AI picks its four with a fixed rule, so it brings nearly the same four every time.'} The forced-lead games are where every Pokémon gets played. Each lead-pairing result is smoothed toward what both leads do elsewhere, so a few unlucky games do not read as 0%.</div>
       ${filled}${problems}
     </div>
     <div class="grid2" style="margin-top:14px">

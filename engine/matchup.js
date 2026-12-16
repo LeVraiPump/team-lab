@@ -7,7 +7,7 @@
  * per-Pokémon importance (win rate when brought vs left out), damage, KOs, and a written summary of the keys.
  * Open team sheets (no stat points) are completed by engine/spreads.js.
  */
-const { toSets, validate, Dex, FORMAT } = require('./sim');
+const { toSets, validate, Dex, FORMAT, SMART_AI, DEEP_AI } = require('./sim');
 const { fillSpreads } = require('./spreads');
 const { resolveTeam } = require('./importer');
 const dex = Dex.forFormat(FORMAT);
@@ -88,6 +88,8 @@ async function analyseMatchup(pool, input, opts = {}, progress = () => {}) {
 	const LA = pairsOf(A.sets.length), LB = pairsOf(B.sets.length);
 	const G = Math.max(2, Math.round((opts.games || 16) / 2) * 2);   // games per lead pairing (even: both sides)
 	const NAT = Math.max(50, opts.natural || 600);                   // free-play games
+	// Deep: stronger AI (tests its fours and leads in quick games, plays out turns 1 and 2 before choosing), ~20x slower
+	const AI = opts.deep ? DEEP_AI : SMART_AI;
 	const seed0 = opts.seed || 4242;
 	const total = LA.length * LB.length * G + NAT;
 	let done = 0;
@@ -95,10 +97,10 @@ async function analyseMatchup(pool, input, opts = {}, progress = () => {}) {
 
 	const cellJobs = [];
 	LA.forEach((la, a) => LB.forEach((lb, b) => {
-		cellJobs.push(pool.detail(A.sets, B.sets, G, seed0 + (a * 31 + b) * 1009, { leads: [la, lb] }).then(g => { tick(g.length); return { a, b, games: g }; }));
+		cellJobs.push(pool.detail(A.sets, B.sets, G, seed0 + (a * 31 + b) * 1009, { leads: [la, lb], ai: AI }).then(g => { tick(g.length); return { a, b, games: g }; }));
 	}));
 	const natJobs = [];
-	for (let k = 0; k < NAT; k += 50) natJobs.push(pool.detail(A.sets, B.sets, Math.min(50, NAT - k), seed0 + 7777777 + k, { leads: null }).then(g => { tick(g.length); return g; }));
+	for (let k = 0; k < NAT; k += 50) natJobs.push(pool.detail(A.sets, B.sets, Math.min(50, NAT - k), seed0 + 7777777 + k, { leads: null, ai: AI }).then(g => { tick(g.length); return g; }));
 	const cells = await Promise.all(cellJobs);
 	const natural = (await Promise.all(natJobs)).flat();
 
@@ -233,7 +235,7 @@ async function analyseMatchup(pool, input, opts = {}, progress = () => {}) {
 		for (const g of gridGames) { const m = g.mons[t][i], w = t === 0 ? g.win : 1 - g.win; if (m.brought) { gb++; gbw += w; } else { gn++; gnw += w; } }
 		const sp = speedInfo(set);
 		return {
-			species: set.species, item: set.item, ability: set.ability, nature: set.nature, moves: set.moves, spread: set.evs,
+			species: set.species, item: set.item, ability: set.ability, nature: set.nature, spread: set.evs,
 			form: sp.form, speed: sp.speed, scarf: sp.scarf, base_form_speed: sp.base_form_speed, roles: roles(set),
 			bring_rate: nat / natural.length, lead_rate: natLeadN / natural.length, plan_rate: plan, plan_lead: planLead, plan_back: planBack, moves,
 			win_brought: gb ? gbw / gb : null, win_left: gn ? gnw / gn : null,
@@ -245,7 +247,7 @@ async function analyseMatchup(pool, input, opts = {}, progress = () => {}) {
 
 	const result = {
 		teams: teams.map((t, i) => ({ label: t.label, title: t.title, paste: t.paste, filled: t.filled, problems: t.problems, species: t.sets.map(s => s.species) })),
-		games: { per_pairing: G, pairings: LA.length * LB.length, free_play: natural.length, total: gridGames.length + natural.length },
+		games: { per_pairing: G, pairings: LA.length * LB.length, free_play: natural.length, total: gridGames.length + natural.length, deep: !!opts.deep },
 		win: { optimal: game.value, free_play: natWin, average_leads: gridWin },
 		matrix: { a: LA.map(l => l.map(s => A.sets[s].species)), b: LB.map(l => l.map(s => B.sets[s].species)), m: M, n: Nn, w: W, p: game.p, q: game.q },
 		leads, mons,

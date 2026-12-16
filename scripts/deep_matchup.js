@@ -1,0 +1,46 @@
+'use strict';
+/**
+ * Deep matchup analysis on GitHub Actions (workflow deep-matchup.yml), for the web / phone app.
+ * The app packs the request into one line: base64url of JSON { id, a, b, games }. This script runs the analysis with
+ * the deep AI and writes deep/<id>.json (the same result the app shows), which the workflow commits to the
+ * deep-results branch where the app picks it up.
+ *   node scripts/deep_matchup.js <request> [out dir]
+ */
+const fs = require('fs');
+const path = require('path');
+
+async function main() {
+	const raw = String(process.argv[2] || process.env.DEEP_REQUEST || '').trim();
+	if (!raw) throw new Error('No request: paste the line the app copied into the "request" field');
+	let req;
+	try { req = JSON.parse(Buffer.from(raw.replace(/\s+/g, ''), 'base64url').toString('utf8')); }
+	catch (e) { throw new Error('This request line is damaged: copy it again from the app'); }
+	if (!req || !/^[a-z0-9]{6,20}$/.test(req.id || '') || !req.a || !req.b) throw new Error('This request line is incomplete');
+	const out = path.resolve(process.argv[3] || 'deep');
+	fs.mkdirSync(out, { recursive: true });
+	const file = path.join(out, req.id + '.json');
+
+	const { Pool } = require('../engine/pool');
+	const pool = new Pool(Number(process.env.VGC_WORKERS) || require('os').cpus().length);
+	const t0 = Date.now();
+	let last = 0;
+	try {
+		const games = [2, 8, 16].includes(+req.games) ? +req.games : 8;
+		console.log(`Request ${req.id}: deep AI, ${games} games per lead pairing, ${pool.size} workers`);
+		const R = await require('../engine/matchup').analyseMatchup(pool, { a: req.a, b: req.b }, { games, deep: true, natural: 200 }, (p, msg) => {
+			if (Date.now() - last > 30e3) { last = Date.now(); console.log(`${(100 * p).toFixed(0)}%  ${msg || ''}  ${Math.round((Date.now() - t0) / 1000)} s`); }
+		});
+		R.ran_on = 'github';
+		R.seconds = Math.round((Date.now() - t0) / 1000);
+		fs.writeFileSync(file, JSON.stringify({ id: req.id, ok: true, finished: new Date().toISOString(), result: R }));
+		console.log(`Done in ${R.seconds} s -> ${file}`);
+	} catch (e) {
+		// the app shows this message instead of waiting forever
+		fs.writeFileSync(file, JSON.stringify({ id: req.id, ok: false, finished: new Date().toISOString(), error: String(e && e.message || e) }));
+		console.error(e);
+	} finally {
+		await pool.close?.();
+		process.exit(0);
+	}
+}
+main().catch(e => { console.error(e.message || e); process.exit(1); });

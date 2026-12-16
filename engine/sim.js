@@ -79,8 +79,10 @@ function mulberry(seed) {
 function playGame(teamA, teamB, seed = Math.floor(Math.random() * 1e9), opts = {}) {
 	const rng = mulberry(seed);
 	const base = opts.params ? null : tunedParams();
-	const pa = opts.params ? opts.params[0] : base, pb = opts.params ? opts.params[1] : base;
-	const bots = [new Bot({ rng, params: pa, temperature: opts.temperature }), new Bot({ rng, params: pb, temperature: opts.temperature })];
+	let pa = opts.params ? opts.params[0] : base, pb = opts.params ? opts.params[1] : base;
+	if (opts.ai) { pa = Object.assign({}, pa, opts.ai); pb = Object.assign({}, pb, opts.ai); } // e.g. { preview_sims: 60 }: see SMART_AI
+	const picks = opts.picks || [null, null];
+	const bots = [new Bot({ rng, params: pa, temperature: opts.temperature, pick: picks[0] }), new Bot({ rng, params: pb, temperature: opts.temperature, pick: picks[1] })];
 	let battle;
 	try {
 		battle = new Battle({ formatid: FORMAT, seed: seedFrom(seed) });
@@ -101,7 +103,7 @@ function playGame(teamA, teamB, seed = Math.floor(Math.random() * 1e9), opts = {
 			try { choice = bots[s].choose(battle, side); } catch (e) { choice = null; if (opts.debug) console.error(e); }
 			let ok = false;
 			if (choice) {
-				try { ok = battle.choose(side.id, choice); } catch (e) { ok = false; }
+				try { ok = battle.choose(side.id, choice); } catch (e) { ok = false; if (opts.debug) console.error(e.stack); }
 			}
 			if (!ok) {
 				if (opts.debug) console.error(`bad choice "${choice}" on turn ${battle.turn}: ${side.choice?.error}`);
@@ -128,7 +130,7 @@ function playGame(teamA, teamB, seed = Math.floor(Math.random() * 1e9), opts = {
  */
 function playDetailed(teamA, teamB, seed, opts = {}) {
 	const rng = mulberry(seed);
-	const P = opts.params || tunedParams();
+	const P = Object.assign({}, opts.params || tunedParams(), opts.ai || {});
 	const leads = opts.leads || [null, null];
 	const bots = [new Bot({ rng, params: P, lead: leads[0] }), new Bot({ rng, params: P, lead: leads[1] })];
 	const sets = [toSets(teamA), toSets(teamB)];
@@ -251,4 +253,13 @@ function playDuel(teamX, teamY, challenger, champion, seed) {
 	return [sc(g1), sc(g2)];
 }
 
-module.exports = { playGame, playSeries, playDuel, playDetailed, validate, toSets, tunedParams, Teams, Dex, FORMAT };
+/**
+ * Stronger AI (Matchup option "Deep"): team preview by simulation (60 quick games) and a search of turns 1-2.
+ * Measured 2026-12-16 on meta pairs: preview alone wins 69% against the normal AI, the search adds 55% on top.
+ * But it predicts real tournament matches no better (accuracy 50-51% vs 53%, 600-1500 matches), so the normal AI
+ * stays the default everywhere.
+ */
+const DEEP_AI = { preview_sims: 60, search_turns: 2 };
+const SMART_AI = {}; // settings added to the analyses people read (Test your team, Matchup): none for now
+
+module.exports = { SMART_AI, DEEP_AI, playGame, playSeries, playDuel, playDetailed, validate, toSets, tunedParams, seedFrom, Battle, PRNG, Teams, Dex, FORMAT };

@@ -21,7 +21,8 @@ const WEBAPI = (() => {
 	// ------------------------------------------------------------ Web Worker pool (same interface as engine/pool.js)
 	class WebPool {
 		constructor() {
-			this.size = Math.max(1, Math.min(8, (navigator.hardwareConcurrency || 4) - 1));
+			// phones: up to 8 workers; computers: up to 12, as many as the PC server (more cores share memory and gain little)
+			this.size = Math.max(1, Math.min(matchMedia('(pointer: fine)').matches ? 12 : 8, (navigator.hardwareConcurrency || 4) - 1));
 			this.workers = []; this.queue = []; this.pending = new Map(); this.nextId = 1;
 			for (let i = 0; i < this.size; i++) this.spawn();
 		}

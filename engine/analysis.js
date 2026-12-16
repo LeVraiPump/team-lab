@@ -61,7 +61,7 @@ async function testTeam(pool, paste, opts = {}, progress = () => {}) {
 	const gamesPer = opts.games || 12;
 	let done = 0;
 	const results = await Promise.all(opps.map(async (o, k) => {
-		const games = await pool.series(sets, o.paste, gamesPer, (opts.seed || 1000) + k * 997);
+		const games = await pool.series(sets, o.paste, gamesPer, (opts.seed || 1000) + k * 997, { ai: require('./sim').SMART_AI });
 		done++;
 		progress(done / opps.length, `${done}/${opps.length} opponents`);
 		return { o, games };

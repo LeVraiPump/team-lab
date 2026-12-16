@@ -46,9 +46,13 @@ const DEFAULTS = {
 	foe_temp: 0.12,         // lookahead: how spread out the foe's likely choices are
 	lookahead: 1,           // 1: plays out the turn against the foe's likely choices (0: older AI, no lookahead)
 	look_mine: 30, look_foe: 8, // lookahead: own pairs of actions re-scored, foe pairs considered
+	preview_sims: 0,        // > 0: team preview tests its best fours and leads in that many quick games (0: rule only)
+	search_turns: 0,        // > 0: on turns 1..search_turns, plays out its best actions in the simulator before choosing
+	search_mine: 4, search_foe: 3, search_rolls: 2, search_depth: 3, // search: own / foe options, rollouts each, turns played
 };
 /** Settings that are switches, not weights: engine/train.js leaves them alone. */
-const FIXED = new Set(['lookahead', 'look_mine', 'look_foe']);
+const FIXED = new Set(['lookahead', 'look_mine', 'look_foe', 'preview_sims', 'search_turns', 'search_mine', 'search_foe', 'search_rolls', 'search_depth']);
+const PREVIEW_CACHE = new Map(); // both teams + settings -> team preview choice found by simulation
 
 const MEGA_CACHE = new Map(); // species|item -> Mega preview (depends on nothing else)
 const UIDS = new WeakMap();
@@ -67,6 +71,7 @@ class Bot {
 		this.temperature = this.P.temperature;
 		this.rng = opts.rng || Math.random;
 		this.lead = opts.lead || null; // forced leads (two team slots, 0-5): matchup analysis
+		this.pick = opts.pick || null; // forced team preview answer ('team 1234'): simulations of the smart preview
 		this.cache = new Map(); // estimates of the current decision (cleared at each choose)
 	}
 
@@ -360,6 +365,7 @@ class Bot {
 
 	// ------------------------------------------------------------------ team preview: bring 4 of 6
 	teamPreview(battle, side) {
+		if (this.pick) return this.pick;
 		const P = this.P;
 		const mine = side.pokemon;
 		const foes = side.foe.pokemon;
@@ -407,7 +413,58 @@ class Bot {
 		// leads: Fake Out / speed control first, then the strongest
 		const leadScore = s => s.score + (s.p.moveSlots.some(m => ['fakeout', 'tailwind', 'trickroom'].includes(m.id)) ? P.lead_support : 0) + (this.rng() - 0.5) * P.prev_noise * 1.6;
 		chosen.sort((a, b) => leadScore(b) - leadScore(a));
-		return 'team ' + chosen.map(s => s.p.position + 1).join('');
+		const rule = 'team ' + chosen.map(s => s.p.position + 1).join('');
+		if (P.preview_sims > 0 && mine.length > 4) return this.smartPreview(battle, side, scores, leadScore, rule);
+		return rule;
+	}
+
+	/**
+	 * Team preview by simulation: the best fours of the rule's scores, each with its two best lead pairs, are played
+	 * against the foe's own choice in quick games (successive halving: the weaker half drops out each round), with the
+	 * same seeds for every candidate. The answer depends only on the two teams, so it is cached for the next games.
+	 */
+	smartPreview(battle, side, scores, leadScore, rule) {
+		const P = this.P;
+		const pack = t => t.map(x => [x.species, x.item, x.ability, x.nature, (x.moves || []).join('/'), JSON.stringify(x.evs || {})].join(':')).join(';');
+		const key = pack(side.team) + '||' + pack(side.foe.team) + '||' + P.preview_sims + '|' + JSON.stringify(P);
+		if (PREVIEW_CACHE.has(key)) return PREVIEW_CACHE.get(key);
+		const { playGame } = require('./sim'); // loaded here: sim.js requires this file
+		const byPos = new Map(scores.map(s => [s.p.position, s]));
+		const n = side.team.length, isMega = i => !!byPos.get(i).p.getItem().megaStone;
+		const fours = [];
+		for (let a = 0; a < n; a++) for (let b = a + 1; b < n; b++) for (let c = b + 1; c < n; c++) for (let d = c + 1; d < n; d++) {
+			const f = [a, b, c, d], megas = f.filter(isMega).length;
+			fours.push({ f, v: f.reduce((x, i) => x + byPos.get(i).score, 0) - (megas > 1 ? 0.3 * (megas - 1) : 0) });
+		}
+		fours.sort((x, y) => y.v - x.v);
+		const cands = new Map();
+		const add = order => { const k = 'team ' + order.map(i => i + 1).join(''); if (!cands.has(k)) cands.set(k, { pick: k, n: 0, w: 0 }); };
+		add(rule.slice(5).split('').map(c => +c - 1));
+		for (const { f } of fours.slice(0, 5)) {
+			const leads = [];
+			for (let i = 0; i < 4; i++) for (let j = i + 1; j < 4; j++) leads.push({ l: [f[i], f[j]], v: leadScore(byPos.get(f[i])) + leadScore(byPos.get(f[j])) });
+			leads.sort((x, y) => y.v - x.v);
+			for (const { l } of leads.slice(0, 2)) add(l.concat(f.filter(i => !l.includes(i))));
+		}
+		const inner = Object.assign({}, P, { preview_sims: 0, search_turns: 0 });
+		const mine = side.team, foe = side.foe.team;
+		let list = [...cands.values()];
+		const rounds = 3, perRound = Math.max(list.length, Math.floor(P.preview_sims / rounds));
+		const seed0 = Math.floor(this.rng() * 1e9);
+		let s = 0;
+		for (let r = 0; r < rounds && list.length > 1; r++) {
+			const g = Math.max(1, Math.floor(perRound / list.length));
+			for (let k = 0; k < g; k++, s++) for (const c of list) {
+				const res = playGame(mine, foe, seed0 + s * 7919, { params: [inner, inner], picks: [c.pick, null] });
+				c.n++; c.w += (res.winner === 0 ? 1 : res.winner === 1 ? 0 : 0.5) + 0.04 * (res.left[0] - res.left[1]);
+			}
+			list.sort((x, y) => y.w / y.n - x.w / x.n);
+			list = list.slice(0, Math.max(1, Math.ceil(list.length / 2.5)));
+		}
+		const best = list[0].pick;
+		if (PREVIEW_CACHE.size > 3000) PREVIEW_CACHE.clear();
+		PREVIEW_CACHE.set(key, best);
+		return best;
 	}
 
 	// ------------------------------------------------------------------ turn choice
@@ -859,7 +916,9 @@ class Bot {
 				}
 			}
 		}
-		const pick = this.softmaxPick(pool, p => p.v);
+		const pick = this.P.search_turns > 0 && battle.turn <= this.P.search_turns && pool.length > 1
+			? this.search(battle, side, pool) || this.softmaxPick(pool, p => p.v)
+			: this.softmaxPick(pool, p => p.v);
 		const parts = [];
 		let megaUsed = false;
 		for (const [i, o] of [[0, pick.a], [1, pick.b]]) {
@@ -871,6 +930,81 @@ class Bot {
 		return parts.join(', ');
 	}
 }
+
+/**
+ * Search (early turns): the best few pairs of actions are played out in copies of the battle, against the foe's most
+ * likely answers, for a few turns (both sides then played by the normal AI), with fresh random numbers in each copy
+ * (no peeking at the real ones, nor at the foe's real choice). Same seeds for every own option, so luck cancels out.
+ * Each copy ends with a score: win / loss, else Pokémon left and their HP.
+ */
+Bot.prototype.search = function (battle, side, pool) {
+	const P = this.P;
+	const { Battle, PRNG, seedFrom } = require('./sim');
+	const mine = pool.slice().sort((x, y) => y.v - x.v).slice(0, P.search_mine);
+	let foe = this.foeModel(battle, side);
+	if (!foe || !foe.length) return null;
+	foe = foe.slice(0, P.search_foe);
+	const tw = foe.reduce((a, q) => a + q.w, 0);
+	const myReq = side.activeRequest, foeReq = side.foe.activeRequest;
+	const str = (req, pick) => {
+		const parts = []; let megaUsed = false;
+		for (const [i, o] of [[0, pick.a], [1, pick.b]]) {
+			if (!req || !req.active || !req.active[i]) continue;
+			if (!o) { parts.push('default'); continue; }
+			parts.push(this.fmt(o, megaUsed)); if (o.mega && o.kind === 'move') megaUsed = true;
+		}
+		return parts.join(', ');
+	};
+	const inner = Object.assign({}, P, { search_turns: 0, preview_sims: 0 });
+	const json = battle.toJSON();
+	const me = side.n, start = battle.turn;
+	const seed0 = Math.floor(this.rng() * 1e9);
+	const tryChoose = (b, sd, c) => {
+		let ok = false;
+		try { ok = b.choose(sd.id, c); } catch (e) { ok = false; }
+		if (!ok) { try { sd.choice.error = ''; sd.clearChoice?.(); sd.autoChoose(); if (b.allChoicesDone()) b.commitChoices(); } catch (e) {} }
+	};
+	const value = b => {
+		if (b.ended) return b.winner === b.sides[me].name ? 1 : b.winner ? 0 : 0.5;
+		const sc = sd => sd.pokemon.slice(0, 4).reduce((a, p) => a + (p.fainted || p.hp <= 0 ? 0 : 0.5 + 0.5 * p.hp / p.maxhp), 0);
+		return 1 / (1 + Math.exp(-1.2 * (sc(b.sides[me]) - sc(b.sides[1 - me]))));
+	};
+	for (const c of mine) {
+		const myStr = str(myReq, c);
+		let e = 0;
+		foe.forEach((q, qi) => {
+			const foeStr = str(foeReq, q);
+			let v = 0;
+			for (let r = 0; r < P.search_rolls; r++) {
+				const b = Battle.fromJSON(json);
+				b.log = []; b.sentLogPos = 0; // the copy shares the log array with the real battle otherwise
+				b.prng = new PRNG(seedFrom(seed0 + qi * 1009 + r * 7919));
+				for (const sd of b.sides) { try { sd.clearChoice(); } catch (e) {} }
+				tryChoose(b, b.sides[me], myStr);
+				if (!b.ended && b.turn === start) tryChoose(b, b.sides[1 - me], foeStr);
+				const rng = (() => { let a = (seed0 + qi * 31 + r) >>> 0; return () => { a = (a + 0x6D2B79F5) >>> 0; let t = a; t = Math.imul(t ^ (t >>> 15), t | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; })();
+				const bots = [new Bot({ rng, params: inner }), new Bot({ rng, params: inner })];
+				let guard = 0;
+				while (!b.ended && b.turn <= start + P.search_depth && guard++ < 60) {
+					let progressed = false;
+					for (let s = 0; s < 2; s++) {
+						const sd = b.sides[s], req = sd.activeRequest;
+						if (!req || req.wait || sd.isChoiceDone()) continue;
+						let ch = null;
+						try { ch = bots[s].choose(b, sd); } catch (e) { ch = null; }
+						if (ch) { tryChoose(b, sd, ch); progressed = true; } else { try { sd.autoChoose(); if (b.allChoicesDone()) b.commitChoices(); progressed = true; } catch (e) {} }
+					}
+					if (!progressed) break;
+				}
+				v += value(b);
+			}
+			e += (q.w / tw) * v / P.search_rolls;
+		});
+		c.search = e;
+	}
+	mine.sort((x, y) => y.search - x.search);
+	return mine[0];
+};
 
 /** Bumped when the way the AI plays changes (2: one-turn lookahead; 3: rule fixes, Mega choice, replacements): training restarts its step size. */
 const AI_VERSION = 3;

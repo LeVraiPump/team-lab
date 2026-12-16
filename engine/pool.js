@@ -10,7 +10,7 @@ if (!isMainThread) {
 		const out = [];
 		for (let i = 0; i < n; i++) {
 			const swap = i % 2 === 1, la = opts.leads ? opts.leads[0] : null, lb = opts.leads ? opts.leads[1] : null;
-			const r = swap ? playDetailed(b, a, seed0 + i, { leads: [lb, la] }) : playDetailed(a, b, seed0 + i, { leads: [la, lb] });
+			const r = swap ? playDetailed(b, a, seed0 + i, { leads: [lb, la], ai: opts.ai }) : playDetailed(a, b, seed0 + i, { leads: [la, lb], ai: opts.ai });
 			const win = r.winner === null ? 0.5 : (r.winner === (swap ? 1 : 0) ? 1 : 0);
 			out.push({ win, turns: r.turns, mons: swap ? [r.mons[1], r.mons[0]] : r.mons, acts: swap ? [r.acts[1], r.acts[0]] : r.acts });
 		}
