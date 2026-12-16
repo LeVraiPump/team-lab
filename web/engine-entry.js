@@ -19,7 +19,7 @@ if (isWorker) {
 				for (let i = 0; i < task.n; i++) {
 					const swap = i % 2 === 1, la = o.leads ? o.leads[0] : null, lb = o.leads ? o.leads[1] : null;
 					const r = swap ? sim.playDetailed(task.b, task.a, task.seed + i, { leads: [lb, la] }) : sim.playDetailed(task.a, task.b, task.seed + i, { leads: [la, lb] });
-					games.push({ win: r.winner === null ? 0.5 : (r.winner === (swap ? 1 : 0) ? 1 : 0), turns: r.turns, mons: swap ? [r.mons[1], r.mons[0]] : r.mons });
+					games.push({ win: r.winner === null ? 0.5 : (r.winner === (swap ? 1 : 0) ? 1 : 0), turns: r.turns, mons: swap ? [r.mons[1], r.mons[0]] : r.mons, acts: swap ? [r.acts[1], r.acts[0]] : r.acts });
 				}
 			} else games = sim.playSeries(task.a, task.b, task.n, task.seed, task.opts || {});
 			self.postMessage({ id: task.id, games });

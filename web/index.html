@@ -40,6 +40,14 @@ p.lead { color: var(--muted); margin: 0 0 16px; max-width: 860px; }
   .big { font-size: 34px; } p.lead { font-size: 13px; }
   textarea { min-height: 200px; font-size: 12px; }
   .mu-big .tile { min-width: 0; flex: 1 1 140px; }
+  /* Speed tiers: a scrolling card would make the sticky header stick inside the card and cover a row; keep the
+     card unclipped and the table compact instead */
+  #v-speed .card { overflow: visible; }
+  #spdTable td, #spdTable th { padding: 3px 3px; font-size: 12px; }
+  #spdTable .typ, #spdTable td:last-child, #spdTable th:last-child, #spdTable td:nth-child(8), #spdTable th:nth-child(8) { display: none; }
+  #spdTable td:nth-child(2) { max-width: 96px; overflow-wrap: anywhere; }
+  #spdTable td, #spdTable th { padding: 3px 2px; }
+  #spdTable .mon, #spdTable .mon img { width: 30px; height: 24px; }
 }
 table { width: 100%; border-collapse: collapse; }
 th, td { text-align: left; padding: 7px 8px; border-bottom: 1px solid var(--line); vertical-align: middle; }
@@ -122,6 +130,14 @@ pre.paste { white-space: pre-wrap; font: 12px/1.4 ui-monospace, Consolas, monosp
 .mu-big .tile .v { font-size: 30px; font-weight: 800; font-variant-numeric: tabular-nums; }
 .mu-big .tile .l { font-size: 12px; color: var(--muted); }
 .mu-keys li { margin: 5px 0; }
+.mu-sub td { border-top: none; padding-top: 0; }
+.mu-turns summary { cursor: pointer; font-size: 12px; color: var(--accent, #6aa9ff); }
+.mu-turns table { width: 100%; margin: 4px 0 8px; font-size: 12px; }
+.mu-turns td { padding: 2px 6px; }
+.mu-turns h4 { margin: 8px 0 2px; font-size: 12px; }
+.mu-moves { font-size: 11.5px; margin-top: 2px; min-width: 190px; }
+.mu-moves > span { white-space: nowrap; }
+.mu-saved { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; margin-top: 10px; font-size: 13px; }
 .mu-t td, .mu-t th { padding: 4px 6px; font-size: 13px; }
 .mu-t .mons .mon { width: 34px; height: 28px; } .mu-t .mons .mon img { width: 34px; height: 28px; }
 .tagA { color: #8fb8ff; } .tagB { color: #ffb38a; }
@@ -245,6 +261,7 @@ input.txt { background: var(--panel2); color: var(--text); border: 1px solid var
         <div class="spacer"></div><button class="primary" id="btnMatchup">Analyse matchup</button>
       </div>
       <div id="muJob"></div>
+      <div class="mu-saved"><span class="muted">Saved analyses</span><select id="muSaved"></select><button class="ghost" id="muDel" style="padding:3px 10px;font-size:12px">Delete</button></div>
     </div>
     <div id="muResult"></div>
   </section>
@@ -302,7 +319,7 @@ function spriteId(sp) {
 }
 function mon(sp, item) {
   const id = spriteId(sp);
-  return `<span class="mon" title="${esc(sp)}${item ? ' @ ' + esc(item) : ''}"><img loading="lazy" src="https://play.pokemonshowdown.com/sprites/gen5/${id}.png" onerror="this.replaceWith(Object.assign(document.createElement('span'),{className:'fallback',textContent:'${esc(sp).slice(0, 8)}'}))"></span>`;
+  return `<span class="mon" title="${esc(sp)}${item ? ' @ ' + esc(item) : ''}"><img loading="lazy" src="https://play.pokemonshowdown.com/sprites/gen5/${id}.png" onerror="${/-mega/.test(id) ? `if(!this.dataset.b){this.dataset.b=1;this.src='https://play.pokemonshowdown.com/sprites/gen5/${id.replace(/-mega[xyz]?$/, '')}.png';return;}` : ''}this.replaceWith(Object.assign(document.createElement('span'),{className:'fallback',textContent:'${esc(sp).slice(0, 8)}'}))"></span>`;
 }
 const mons = (species, items = []) => `<span class="mons">${species.map((s, i) => mon(s, items[i])).join('')}</span>`;
 function toast(html, ms = 6000) { const t = $('#toast'); t.innerHTML = html; t.classList.add('on'); clearTimeout(t._h); t._h = setTimeout(() => t.classList.remove('on'), ms); }
@@ -535,6 +552,9 @@ function monDetail(species) {
 }
 
 // ---------------------------------------------------------------- SPEED TIERS
+function setHdr() { document.documentElement.style.setProperty('--hdr', document.querySelector('header').getBoundingClientRect().height + 'px'); }
+if (window.ResizeObserver) new ResizeObserver(setHdr).observe(document.querySelector('header'));
+window.addEventListener('resize', setHdr);
 let SPEED = null, SPEED_TEAM = null, SPD_SORT = { k: 'max', dir: -1 }, SPD_SCOPE = 'all';
 const SPD_COLS = [  // key, label, value, is a speed (markers can be placed in it), title
   ['base', 'Base', r => r.base, false, 'Base Speed stat'],
@@ -565,7 +585,7 @@ function teamSpeeds() {
 }
 function renderSpeed() {
   if (!SPEED) return;
-  document.documentElement.style.setProperty('--hdr', document.querySelector('header').offsetHeight + 'px');
+  setHdr();
   const tw = twMul();
   const col = SPD_COLS.find(c => c[0] === SPD_SORT.k), val = col[2];
   const team = teamSpeeds(), mine = new Set(team.map(t => t.name));
@@ -648,7 +668,30 @@ $('#btnMatchup').onclick = () => {
   const a = $('#muA').value.trim(), b = $('#muB').value.trim();
   if (!a || !b) return toast('Paste both teams first');
   $('#muResult').innerHTML = '';
-  runJob('matchup', { input: { a, b }, options: { games: +$('#muDepth').value } }, '#muJob', renderMatchup);
+  runJob('matchup', { input: { a, b }, options: { games: +$('#muDepth').value } }, '#muJob', R => { saveMatchup(R); renderMatchup(R); });
+};
+// finished analyses are kept in this browser (newest first, 8 at most) and the last one is shown again at start
+const MU_KEY = 'vgccoach.muSaved';
+const muList = () => { try { return JSON.parse(localStorage.getItem(MU_KEY) || '[]'); } catch (e) { return []; } };
+const muTitle = (R, t) => (R.teams[t].title && !/untitled/i.test(R.teams[t].title) ? R.teams[t].title : '') || R.teams[t].species.slice(0, 3).join(', ') + '…';
+function saveMatchup(R) {
+  const list = muList();
+  list.unshift({ id: Date.now(), date: new Date().toLocaleString('en-GB', { dateStyle: 'short', timeStyle: 'short' }), name: `${muTitle(R, 0)} vs ${muTitle(R, 1)}`, R });
+  for (let n = Math.min(list.length, 8); n > 0; n--) {   // the browser allows ~5 MB: drop the oldest until it fits
+    try { localStorage.setItem(MU_KEY, JSON.stringify(list.slice(0, n))); break; } catch (e) { if (n === 1) toast('Could not save this analysis (browser storage full)'); }
+  }
+  fillSaved(list[0].id);
+}
+function fillSaved(sel) {
+  const list = muList();
+  $('#muSaved').innerHTML = list.length ? list.map(x => `<option value="${x.id}" ${x.id === sel ? 'selected' : ''}>${esc(x.date)} · ${esc(x.name)}</option>`).join('') : '<option value="">none yet</option>';
+  $('#muDel').disabled = !list.length;
+}
+$('#muSaved').onchange = () => { const x = muList().find(x => x.id === +$('#muSaved').value); if (x) renderMatchup(x.R); };
+$('#muDel').onclick = () => {
+  const id = +$('#muSaved').value; if (!id) return;
+  localStorage.setItem(MU_KEY, JSON.stringify(muList().filter(x => x.id !== id)));
+  const first = muList()[0]; fillSaved(first && first.id); $('#muResult').innerHTML = ''; if (first) renderMatchup(first.R);
 };
 const muHeat = w => { const x = Math.max(0, Math.min(1, w)); const g = x >= 0.5 ? (x - 0.5) * 2 : 0, r = x < 0.5 ? (0.5 - x) * 2 : 0;
   return `background: rgba(${r ? '255,107,107' : '62,207,142'},${(0.12 + 0.55 * (r || g)).toFixed(2)})`; };
@@ -656,18 +699,27 @@ const pp = x => x == null ? '–' : (100 * x).toFixed(0) + '%';
 function renderMatchup(R) {
   const L = ['A', 'B'], tag = t => `<b class="tag${L[t]}">${L[t]}</b>`;
   const team = t => R.teams[t];
-  const leadRows = (t, rows) => rows.map(l => `<tr><td>${mons(l.lead)}</td><td class="num"><b>${pp(l.mean)}</b></td><td class="num">${pp(l.vs_optimal)}</td>
-    <td>${mons(l.worst.lead)} <span class="${l.worst.win < 0.4 ? 'down' : ''}">${pp(l.worst.win)}</span></td>
+  const edge = e => `<span class="wr ${e > 0.02 ? 'up' : e < -0.02 ? 'down' : ''}">${e >= 0 ? '+' : ''}${(100 * e).toFixed(0)}</span>`;
+  const planTxt = c => c.plan.map(x => `<b>${esc(x.mon)}</b> ${esc(x.act)}`).join(' · ');
+  const comboTable = (list) => list && list.length ? `<table><tr><th>Actions</th><th class="num" title="Share of the games with this lead">Played</th><th class="num">Won</th><th class="num" title="Win rate points above or below the usual for the same lead pairing">Edge</th></tr>${list.map(c => `<tr><td>${planTxt(c)}</td><td class="num">${pp(c.share)}</td><td class="num">${pp(c.win)}</td><td class="num">${edge(c.edge)}</td></tr>`).join('')}</table>` : '<div class="muted">Not enough games.</div>';
+  const turnBox = l => !l.turn1 ? '' : `<details class="mu-turns"><summary>Turns 1 and 2 with this lead</summary>
+    <div class="muted" style="font-size:11.5px">What the AI did over ${l.turn1.games} games with this lead. <b>Edge</b> = win rate points above (+) or below (−) the usual result of the same lead pairing, so a strong opposing lead does not hide a good move.</div>
+    <h4>Turn 1: best choice for each Pokémon</h4><table>${Object.values(l.turn1.per_mon).map(list => `<tr><td><b>${esc(list[0].mon)}</b></td><td>${list.slice(0, 4).map(x => `${esc(x.act)} <span class="muted">${pp(x.share)}</span> ${edge(x.edge)}`).join('<br>')}</td></tr>`).join('')}</table>
+    <h4>Turn 1: most played combinations</h4>${comboTable(l.turn1.combos)}
+    <h4>Turn 2: most played combinations</h4>${comboTable(l.turn2.combos)}</details>`;
+  const leadRows = (t, rows, turns) => rows.map(l => `<tr><td>${mons(l.lead)}</td><td class="num"><b>${pp(l.mean)}</b></td><td class="num">${pp(l.vs_optimal)}</td>
+    <td>${mons(l.worst.lead)} <span class="${l.worst.win < 0.4 ? 'down' : ''}" title="Estimate after smoothing; raw result ${esc(l.worst.record || '')} games won">${pp(l.worst.win)}</span>${l.worst.record ? ` <span class="muted" style="font-size:11px">(${esc(l.worst.record)})</span>` : ''}</td>
     <td>${l.backs[0] && l.backs[0].mons.length ? mons(l.backs[0].mons) + ' <span class="muted">' + pp(l.backs[0].win) + '</span>' : ''}</td>
-    <td class="num muted">${l.optimal_share >= 0.005 ? pp(l.optimal_share) : ''}</td><td class="num muted">${l.natural_share >= 0.005 ? pp(l.natural_share) : ''}</td></tr>`).join('');
-  const leadHead = `<tr><th>Lead</th><th class="num" title="Average win rate against every lead of the other team">Avg</th><th class="num" title="Win rate against the other team's optimal lead mix">vs best mix</th><th title="Their best reply to this lead">Their best reply</th><th title="The back two the AI brings most with this lead, and its win rate">Usual back</th><th class="num" title="Share of this lead in the optimal lead mix">Mix</th><th class="num" title="How often the AI leads this when it chooses freely">AI</th></tr>`;
-  const leadBox = t => `<div class="card"><h3 style="margin-top:0">${tag(t)} Top 5 leads</h3><table class="mu-t">${leadHead}${leadRows(t, R.leads[t].slice(0, 5))}</table>
-    <h3>${tag(t)} Worst 5 leads</h3><table class="mu-t">${leadHead}${leadRows(t, R.leads[t].slice(-5).reverse())}</table></div>`;
+    <td class="num muted">${l.optimal_share >= 0.005 ? pp(l.optimal_share) : ''}</td><td class="num muted">${l.natural_share >= 0.005 ? pp(l.natural_share) : ''}</td></tr>${turns ? `<tr class="mu-sub"><td colspan="7">${turnBox(l)}</td></tr>` : ''}`).join('');
+  const leadHead = `<tr><th>Lead</th><th class="num" title="Average win rate against every lead of the other team">Avg</th><th class="num" title="Win rate against the other team's optimal lead mix">vs best mix</th><th title="Their best reply to this lead: estimated win rate for this side (smoothed), raw simulated record in brackets">Their best reply</th><th title="The back two the AI brings most with this lead, and its win rate">Usual back</th><th class="num" title="Share of this lead in the optimal lead mix">Mix</th><th class="num" title="How often the AI leads this when it chooses freely">AI</th></tr>`;
+  const leadBox = t => `<div class="card"><h3 style="margin-top:0">${tag(t)} Top 5 leads</h3><table class="mu-t">${leadHead}${leadRows(t, R.leads[t].slice(0, 5), true)}</table>
+    <details style="margin-top:10px"><summary style="cursor:pointer" class="muted">${tag(t)} Worst 5 leads</summary><table class="mu-t">${leadHead}${leadRows(t, R.leads[t].slice(-5).reverse(), false)}</table></details></div>`;
   const monBox = t => `<div class="card"><h3 style="margin-top:0">${tag(t)} Pokémon</h3><table class="mu-t"><tr><th></th><th>Set</th><th class="num" title="Speed (Mega form, Choice Scarf included)">Spe</th>
-    <th class="num" title="How often the AI brings it when it chooses freely">Brought</th><th class="num" title="Win rate when it is in the four / when it is left out (forced-lead games)">Win in / out</th>
+    <th class="num" title="Share of games where the recommended plan (best lead mix + usual back two) brings it">In plan</th><th class="num" title="How often the AI's own team preview picks it in free play. The AI uses a fixed rule, so it brings nearly the same four every time">AI picks</th><th class="num" title="Simulated games it played in (forced leads included): the stats on the right come from these">Games</th><th class="num" title="Win rate when it is in the four / when it is left out (forced-lead games)">Win in / out</th>
     <th class="num" title="Win rate points gained when it plays instead of an average teammate (regression on who was brought, partners and opponents accounted for)">Value</th><th class="num" title="KOs per game it plays">KOs</th><th class="num" title="Foe HP removed per game it plays (1 = a full Pokémon)">Damage</th><th class="num" title="Still standing at the end of the games it plays">Survives</th></tr>
-    ${R.mons[t].map(m => `<tr><td>${mon(m.form, m.item)}</td><td><b>${esc(m.species)}</b> <span class="muted">@ ${esc(m.item || 'no item')}</span><br><span class="muted" style="font-size:11.5px">${esc(m.roles.join(' · '))}</span></td>
-      <td class="num">${m.speed}${m.scarf ? '<span class="muted" title="Choice Scarf"> S</span>' : ''}</td><td class="num">${pp(m.bring_rate)}</td>
+    ${R.mons[t].map(m => `<tr><td>${mon(m.form, m.item)}</td><td><b>${esc(m.species)}</b> <span class="muted">@ ${esc(m.item || 'no item')}</span><br><span class="muted" style="font-size:11.5px">${esc(m.roles.join(' · '))}</span>
+      ${m.moves ? `<div class="mu-moves">${m.moves.map(x => `<span title="Used in ${pp(x.share)} of its games (${x.per_game.toFixed(1)}× per game); win rate ${pp(x.win)} when used, ${pp(x.win_without)} when not">${esc(x.move)} <span class="muted">${pp(x.share)}</span> <span class="wr ${x.win_without == null ? '' : x.win - x.win_without > 0.03 ? 'up' : x.win - x.win_without < -0.03 ? 'down' : ''}">${pp(x.win)}</span></span>`).join(' · ')}</div>` : ''}</td>
+      <td class="num">${m.speed}${m.scarf ? '<span class="muted" title="Choice Scarf"> S</span>' : ''}</td>${m.plan_rate != null ? `<td class="num"><b>${pp(m.plan_rate)}</b></td>` : '<td class="num">–</td>'}<td class="num muted">${pp(m.bring_rate)}</td><td class="num muted">${(m.games_brought || 0).toLocaleString()}</td>
       <td class="num">${pp(m.win_brought)} / ${m.always ? '<span class="muted" title="Never left out">–</span>' : pp(m.win_left)}</td>
       <td class="num wr ${m.impact > 0.03 ? 'up' : m.impact < -0.03 ? 'down' : ''}">${(m.impact > 0 ? '+' : '') + (100 * m.impact).toFixed(0)}</td>
       <td class="num">${m.kos.toFixed(2)}</td><td class="num">${pp(m.dmg)}</td><td class="num">${pp(m.survival)}</td></tr>`).join('')}</table></div>`;
@@ -682,7 +734,7 @@ function renderMatchup(R) {
         <div class="tile"><div class="v">${pp(R.win.average_leads)}</div><div class="l">A win rate, all lead pairings equally</div></div>
         <div class="tile"><div class="v">${pp(R.win.free_play)}</div><div class="l">A win rate when the AI chooses freely</div></div>
       </div>
-      <div class="muted" style="font-size:12px">${R.games.total.toLocaleString()} games: ${R.games.pairings} lead pairings × ${R.games.per_pairing}, plus ${R.games.free_play} free games. The AI's free choices vary little from game to game, so the best-lead-mix figure is the one to trust.</div>
+      <div class="muted" style="font-size:12px">${R.games.total.toLocaleString()} games: ${R.games.pairings} lead pairings × ${R.games.per_pairing}, plus ${R.games.free_play} free games. The AI's own team preview follows a fixed rule and brings nearly the same four every time, so the best-lead-mix figure is the one to trust; the forced-lead games are where every Pokémon gets played. Each lead-pairing result is smoothed toward what both leads do elsewhere, so a few unlucky games do not read as 0%.</div>
       ${filled}${problems}
     </div>
     <div class="grid2" style="margin-top:14px">
@@ -695,8 +747,10 @@ function renderMatchup(R) {
     <div class="grid2" style="margin-top:14px">${monBox(0)}${monBox(1)}</div>
     <div class="card" style="margin-top:14px"><details><summary style="cursor:pointer"><b>Lead matrix</b> <span class="muted">(A win rate for each lead of A, rows, against each lead of B, columns)</span></summary>
       <div style="overflow:auto;margin-top:10px"><table class="mu-matrix"><tr><th></th>${M.b.map(l => `<th>${mons(l)}</th>`).join('')}</tr>
-      ${M.a.map((l, i) => `<tr><th>${mons(l)}</th>${M.m[i].map(w => `<td style="${muHeat(w)}">${(100 * w).toFixed(0)}</td>`).join('')}</tr>`).join('')}</table></div></details></div>`;
+      ${M.a.map((l, i) => `<tr><th>${mons(l)}</th>${M.m[i].map((w, j) => `<td style="${muHeat(w)}" ${M.n ? `title="raw ${M.w[i][j]}/${M.n[i][j]}"` : ''}>${(100 * w).toFixed(0)}</td>`).join('')}</tr>`).join('')}</table></div></details></div>`;
 }
+
+{ const first = muList()[0]; fillSaved(first && first.id); if (first) { try { renderMatchup(first.R); } catch (e) { console.warn(e); } } }
 
 // ---------------------------------------------------------------- SOURCES
 function renderSources() {

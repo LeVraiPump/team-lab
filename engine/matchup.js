@@ -103,12 +103,48 @@ async function analyseMatchup(pool, input, opts = {}, progress = () => {}) {
 	const natural = (await Promise.all(natJobs)).flat();
 
 	// ------------------------------------------------------------ lead matrix and optimal mixes
-	const M = LA.map(() => LB.map(() => 0));
-	for (const c of cells) M[c.a][c.b] = c.games.reduce((s, g) => s + g.win, 0) / c.games.length;
+	// raw cell rates are noisy (a handful of games each: 0/8 does not mean "cannot win"), so each cell is shrunk toward
+	// what its row and column predict (lead strength of A + lead strength of B), with as much weight as the cell's own games
+	const W = LA.map(() => LB.map(() => 0)), Nn = LA.map(() => LB.map(() => 0));
+	for (const c of cells) { Nn[c.a][c.b] = c.games.length; W[c.a][c.b] = c.games.reduce((s, g) => s + g.win, 0); }
+	const sum2 = X => X.reduce((a, r) => a + r.reduce((x, y) => x + y, 0), 0);
+	const mu = sum2(W) / sum2(Nn);
+	const rowM = W.map((r, i) => r.reduce((a, b) => a + b, 0) / Nn[i].reduce((a, b) => a + b, 0));
+	const colM = LB.map((_, j) => W.reduce((a, r) => a + r[j], 0) / Nn.reduce((a, r) => a + r[j], 0));
+	const M = W.map((r, i) => r.map((w, j) => { const prior = Math.min(0.97, Math.max(0.03, rowM[i] + colM[j] - mu)); return (w + G * prior) / (Nn[i][j] + G); }));
+	const record = (i, j) => `${W[i][j]}/${Nn[i][j]}`;
 	const game = solveGame(M);
+	// the solver mixes in leads used a few % of the time; keep the ones that matter (>= 8 %) for the plan
+	const prune = p => { const q = p.map(x => x >= 0.08 ? x : 0); const t = q.reduce((a, b) => a + b, 0) || 1; return q.map(x => x / t); };
+	game.p = prune(game.p); game.q = prune(game.q);
 	const gridGames = cells.flatMap(c => c.games.map(g => ({ ...g, la: c.a, lb: c.b })));
 	const natWin = natural.reduce((s, g) => s + g.win, 0) / natural.length;
 	const gridWin = gridGames.reduce((s, g) => s + g.win, 0) / gridGames.length;
+	const expected = g => M[g.la][g.lb]; // smoothed win rate of A in the game's lead pairing
+
+	// what the leads do on turns 1 and 2: action combos, and how much better or worse than usual for that pairing they did
+	const actStr = (a, foeSets) => a.act === 'Mega' ? 'Mega' : a.act + (a.target === 'spread' ? ' (both foes)' : a.target === 'ally' ? ' → ally' : a.target ? ' → ' + a.target : '');
+	const turnPlans = (t, games, T) => {
+		const team = teams[t], combos = new Map(), perMon = new Map();
+		for (const g of games) {
+			const w = t === 0 ? g.win : 1 - g.win, e = t === 0 ? expected(g) : 1 - expected(g);
+			const bySlot = new Map();
+			for (const a of (g.acts && g.acts[t]) || []) if (a.t === T) { if (!bySlot.has(a.slot)) bySlot.set(a.slot, []); bySlot.get(a.slot).push(actStr(a)); }
+			const parts = [...bySlot.entries()].sort((x, y) => x[0] - y[0]).map(([sl, acts]) => ({ mon: team.sets[sl].species, act: acts.join(' + ') }));
+			if (!parts.length) continue;
+			const k = JSON.stringify(parts);
+			const c = combos.get(k) || { plan: parts, n: 0, w: 0, d: 0 }; c.n++; c.w += w; c.d += w - e; combos.set(k, c);
+			for (const pt of parts) { const mk = pt.mon + '|' + pt.act; const m = perMon.get(mk) || { mon: pt.mon, act: pt.act, n: 0, w: 0, d: 0 }; m.n++; m.w += w; m.d += w - e; perMon.set(mk, m); }
+		}
+		const n = games.length || 1, fin = c => ({ ...c, share: c.n / n, win: c.w / c.n, edge: c.d / c.n });
+		const minN = Math.max(2, Math.round(n * 0.06));
+		const list = [...combos.values()].map(fin).filter(c => c.n >= minN).sort((x, y) => y.n - x.n).slice(0, 5);
+		const mons = {};
+		for (const m of [...perMon.values()].map(fin)) if (m.n >= minN) (mons[m.mon] = mons[m.mon] || []).push(m);
+		for (const k in mons) mons[k].sort((x, y) => y.edge - x.edge);
+		for (const c of list) { delete c.w; delete c.d; } for (const k in mons) for (const m of mons[k]) { delete m.w; delete m.d; }
+		return { combos: list, per_mon: mons, games: games.length };
+	};
 
 	// natural lead frequencies
 	const natLead = [new Map(), new Map()];
@@ -124,6 +160,7 @@ async function analyseMatchup(pool, input, opts = {}, progress = () => {}) {
 		const own = t === 0 ? game.p : game.q;
 		return mine.map((l, i) => {
 			const vs = theirs.map((_, j) => t === 0 ? M[i][j] : 1 - M[j][i]);
+			const rec = theirs.map((_, j) => t === 0 ? record(i, j) : (() => { const [w, n] = record(j, i).split('/').map(Number); return `${n - w}/${n}`; })());
 			const mean = vs.reduce((a, b) => a + b, 0) / vs.length;
 			const worst = vs.indexOf(Math.min(...vs)), best = vs.indexOf(Math.max(...vs));
 			const vsOptimal = vs.reduce((a, v, j) => a + v * mix[j], 0);
@@ -141,9 +178,11 @@ async function analyseMatchup(pool, input, opts = {}, progress = () => {}) {
 			return {
 				lead: l.map(s => team.sets[s].species), slots: l, mean, vs_optimal: vsOptimal, optimal_share: own[i],
 				natural_share: (natLead[t].get(key(l)) || 0) / natural.length,
-				worst: { win: vs[worst], lead: theirs[worst].map(s => foe.sets[s].species) },
-				best: { win: vs[best], lead: theirs[best].map(s => foe.sets[s].species) },
+				worst: { win: vs[worst], record: rec[worst], lead: theirs[worst].map(s => foe.sets[s].species) },
+				best: { win: vs[best], record: rec[best], lead: theirs[best].map(s => foe.sets[s].species) },
 				backs: backList.slice(0, 4),
+				turn1: turnPlans(t, gridGames.filter(g => (t === 0 ? g.la : g.lb) === i), 1),
+				turn2: turnPlans(t, gridGames.filter(g => (t === 0 ? g.la : g.lb) === i), 2),
 			};
 		}).sort((x, y) => y.mean - x.mean);
 	};
@@ -167,10 +206,26 @@ async function analyseMatchup(pool, input, opts = {}, progress = () => {}) {
 	const all = gridGames.concat(natural);
 	const monTable = t => teams[t].sets.map((set, i) => {
 		let b = 0, bw = 0, nb = 0, nbw = 0, dmg = 0, kos = 0, faint = 0, lead = 0, alive = 0;
+		const mv = new Map();
 		for (const g of all) {
 			const m = g.mons[t][i], w = t === 0 ? g.win : 1 - g.win;
-			if (m.brought) { b++; bw += w; dmg += m.dmg; kos += m.kos; faint += m.fainted; lead += m.lead; } else { nb++; nbw += w; }
+			if (m.brought) {
+				b++; bw += w; dmg += m.dmg; kos += m.kos; faint += m.fainted; lead += m.lead;
+				for (const [k, c] of Object.entries(m.moves || {})) { const x = mv.get(k) || { move: k, games: 0, uses: 0, w: 0 }; x.games++; x.uses += c; x.w += w; mv.set(k, x); }
+			} else { nb++; nbw += w; }
 		}
+		// moves: how often it uses each one in the games it plays, and the win rate in those games vs the others it played
+		const moves = [...mv.values()].map(x => ({ move: x.move, share: x.games / (b || 1), per_game: x.uses / x.games, win: x.w / x.games, win_without: b - x.games ? (bw - x.w) / (b - x.games) : null }))
+			.sort((x, y) => y.share - x.share);
+		// share of games where the recommended plan brings it: optimal lead mix x the back line the AI picks with that lead
+		let planLead = 0, planBack = 0;
+		(t === 0 ? game.p : game.q).forEach((sh, li) => {
+			if (!sh) return;
+			const L = leads[t].find(l => l.slots[0] === (t === 0 ? LA : LB)[li][0] && l.slots[1] === (t === 0 ? LA : LB)[li][1]);
+			const back = L.backs[0];
+			if (L.slots.includes(i)) planLead += sh; else if (back && back.mons.includes(set.species)) planBack += sh;
+		});
+		const plan = planLead + planBack;
 		let nat = 0, natW = 0, natLeadN = 0;
 		for (const g of natural) { const m = g.mons[t][i]; if (m.brought) { nat++; natW += t === 0 ? g.win : 1 - g.win; } if (m.lead) natLeadN++; }
 		// importance: win rate with it in the four minus without it, over the forced-lead games (every Pokémon is brought often there)
@@ -180,7 +235,7 @@ async function analyseMatchup(pool, input, opts = {}, progress = () => {}) {
 		return {
 			species: set.species, item: set.item, ability: set.ability, nature: set.nature, moves: set.moves, spread: set.evs,
 			form: sp.form, speed: sp.speed, scarf: sp.scarf, base_form_speed: sp.base_form_speed, roles: roles(set),
-			bring_rate: nat / natural.length, lead_rate: natLeadN / natural.length,
+			bring_rate: nat / natural.length, lead_rate: natLeadN / natural.length, plan_rate: plan, plan_lead: planLead, plan_back: planBack, moves,
 			win_brought: gb ? gbw / gb : null, win_left: gn ? gnw / gn : null,
 			impact: value[t][i], always: gn === 0,
 			dmg: b ? dmg / b : 0, kos: b ? kos / b : 0, survival: b ? 1 - faint / b : 0, games_brought: b,
@@ -192,7 +247,7 @@ async function analyseMatchup(pool, input, opts = {}, progress = () => {}) {
 		teams: teams.map((t, i) => ({ label: t.label, title: t.title, paste: t.paste, filled: t.filled, problems: t.problems, species: t.sets.map(s => s.species) })),
 		games: { per_pairing: G, pairings: LA.length * LB.length, free_play: natural.length, total: gridGames.length + natural.length },
 		win: { optimal: game.value, free_play: natWin, average_leads: gridWin },
-		matrix: { a: LA.map(l => l.map(s => A.sets[s].species)), b: LB.map(l => l.map(s => B.sets[s].species)), m: M, p: game.p, q: game.q },
+		matrix: { a: LA.map(l => l.map(s => A.sets[s].species)), b: LB.map(l => l.map(s => B.sets[s].species)), m: M, n: Nn, w: W, p: game.p, q: game.q },
 		leads, mons,
 		speed: teams.flatMap((t, ti) => mons[ti].map(m => ({ team: ti, species: m.form, speed: m.speed, scarf: m.scarf, base_form_speed: m.base_form_speed })))
 			.sort((x, y) => y.speed - x.speed),
@@ -219,31 +274,40 @@ function writeKeys(R) {
 		const score = l => 0.5 * l.mean + 0.5 * l.vs_optimal;
 		const best = leads.slice().sort((x, y) => score(y) - score(x))[0];
 		const back = best.backs[0];
-		lines.push(`Game plan: lead ${names(best.lead)}${back && back.mons.length ? ', with ' + names(back.mons) + ' in the back' : ''} — ${P(best.mean)} against every reply, ${P(best.vs_optimal)} against the opponent's best lead mix. Their best answer to it is ${names(best.worst.lead)} (you still win ${P(best.worst.win)}).`);
+		lines.push(`Game plan: lead ${names(best.lead)}${back && back.mons.length ? ', with ' + names(back.mons) + ' in the back' : ''} — ${P(best.mean)} against every reply, ${P(best.vs_optimal)} against the opponent's best lead mix. Their best answer to it is ${names(best.worst.lead)} (about ${P(best.worst.win)} for you; ${best.worst.record} won in the simulations).`);
 		const mixed = leads.filter(l => l.optimal_share >= 0.1).sort((x, y) => y.optimal_share - x.optimal_share);
 		if (mixed.length > 1) lines.push(`Mix your leads: the best lead mix uses ${mixed.map(l => `${names(l.lead)} ${P(l.optimal_share)}`).join(', ')} of the time, so the opponent cannot prepare for one lead.`);
 		const worst = leads[leads.length - 1];
-		lines.push(`Do not lead ${names(worst.lead)}: ${P(worst.mean)} on average, ${P(worst.worst.win)} into ${names(worst.worst.lead)}.`);
+		lines.push(`Do not lead ${names(worst.lead)}: ${P(worst.mean)} on average, about ${P(worst.worst.win)} into ${names(worst.worst.lead)}.`);
 		const byImpact = me.filter(m => m.impact != null).sort((x, y) => y.impact - x.impact);
 		const key = byImpact[0];
 		if (key) lines.push(`Key Pokémon: ${key.species} — playing it instead of an average teammate is worth ${key.impact >= 0 ? '+' : ''}${(100 * key.impact).toFixed(0)} pts of win rate. Keep it healthy; it should be in every four.`);
 		const mvp = me.slice().sort((x, y) => y.kos - x.kos)[0];
 		if (mvp && mvp !== key) lines.push(`Main damage dealer: ${mvp.species}, ${mvp.kos.toFixed(2)} KOs and ${P(mvp.dmg)} of a Pokémon's HP per game it plays.`);
-		const always = me.filter(m => m.bring_rate >= 0.8).map(m => m.species);
-		if (always.length) lines.push(`Always brought by the AI: ${always.join(', ')}.`);
-		const never = me.filter(m => m.bring_rate < 0.15);
-		if (never.length) lines.push(`Rarely or never brought: ${never.map(m => `${m.species} (${P(m.bring_rate)})`).join(', ')}.`);
-		const dead = byImpact.filter(m => m.impact < -0.04);
-		if (dead.length) lines.push(`Weak in this matchup: ${dead.map(m => `${m.species} (${(100 * m.impact).toFixed(0)} pts vs an average teammate)`).join(', ')} — leave ${dead.length > 1 ? 'them' : 'it'} at home if you can.`);
-		const sleeper = me.filter(m => m.bring_rate < 0.15 && m.impact > 0.02);
-		if (sleeper.length) lines.push(`Worth bringing although the AI rarely does: ${sleeper.map(m => `${m.species} (+${(100 * m.impact).toFixed(0)} pts)`).join(', ')}.`);
+		const core = me.filter(m => m.plan_rate >= 0.8).map(m => m.species);
+		if (core.length) lines.push(`Bring in every game of the plan: ${core.join(', ')}.`);
+		const bench = me.filter(m => m.plan_rate < 0.15);
+		if (bench.length) lines.push(`Leave at home in this matchup: ${bench.map(m => m.species).join(', ')} (not in the plan's fours).`);
+		const leadOnly = me.filter(m => m.plan_lead >= 0.15 && m.plan_back < 0.05 && m.plan_rate < 0.8 && m.impact < -0.03);
+		if (leadOnly.length) lines.push(`Lead only: ${leadOnly.map(m => m.species).join(', ')} — good in some of the plan's leads, weak as a late switch-in.`);
+		const dead = byImpact.filter(m => m.impact < -0.04 && m.plan_rate < 0.15);
+		if (dead.length) lines.push(`Weak in this matchup: ${dead.map(m => `${m.species} (${(100 * m.impact).toFixed(0)} pts vs an average teammate)`).join(', ')}.`);
+		const sleeper = me.filter(m => m.plan_rate < 0.15 && m.impact > 0.02);
+		if (sleeper.length) lines.push(`Worth a try although the plan leaves it out: ${sleeper.map(m => `${m.species} (+${(100 * m.impact).toFixed(0)} pts when it plays)`).join(', ')}.`);
+		const t1 = best.turn1 && best.turn1.combos[0];
+		if (t1) {
+			const good = Object.values(best.turn1.per_mon).map(l => l[0]).filter(x => x && x.edge > 0.02);
+			lines.push(`Turn 1 with ${names(best.lead)}: the AI mostly plays ${t1.plan.map(p => p.mon + ' ' + p.act).join(', ')} (${P(t1.share)} of games, ${P(t1.win)} won)${good.length ? '. Best-scoring choices: ' + good.map(x => `${x.mon} ${x.act} (+${(100 * x.edge).toFixed(0)} pts)`).join(', ') : ''}.`);
+		}
 		const threat = foe.slice().sort((x, y) => y.kos - x.kos)[0];
 		const foeKey = foe.filter(m => m.impact != null).sort((x, y) => y.impact - x.impact)[0];
-		if (threat) lines.push(`Biggest threat: their ${threat.species} (${threat.kos.toFixed(2)} KOs per game it plays, brought ${P(threat.bring_rate)} of the time)${foeKey && foeKey !== threat ? `; their key Pokémon is ${foeKey.species} (+${(100 * foeKey.impact).toFixed(0)} pts for them)` : ''}. Plan how to remove or slow it down early.`);
+		if (threat) lines.push(`Biggest threat: their ${threat.species} (${threat.kos.toFixed(2)} KOs per game it plays, in ${P(threat.plan_rate)} of their plan's games)${foeKey && foeKey !== threat ? `; their key Pokémon is ${foeKey.species} (+${(100 * foeKey.impact).toFixed(0)} pts for them)` : ''}. Plan how to remove or slow it down early.`);
 		const foeRoles = [...new Set(foe.flatMap(m => m.roles.filter(r => ['Tailwind', 'Trick Room', 'Fake Out', 'Follow Me', 'Rage Powder', 'Intimidate', 'Wide Guard', 'Perish Song', 'Spore', 'Sleep Powder', 'Sun', 'Rain', 'Sand', 'Snow'].includes(r)).map(r => r + ' (' + m.species + ')')))];
 		if (foeRoles.length) lines.push(`Their tools to play around: ${foeRoles.join(', ')}.`);
 		const foeBest = foeLeads.slice().sort((x, y) => score(y) - score(x))[0];
-		lines.push(`Expect ${names(foeBest.lead)} as their lead (their strongest one here); your best reply to it is ${names(foeBest.worst.lead)} (${P(1 - foeBest.worst.win)} for you).`);
+		lines.push(`Expect ${names(foeBest.lead)} as their lead (their strongest one here); your best reply to it is ${names(foeBest.worst.lead)} (about ${P(1 - foeBest.worst.win)} for you).`);
+		const ft1 = foeBest.turn1 && foeBest.turn1.combos[0];
+		if (ft1) lines.push(`Their usual turn 1 with that lead: ${ft1.plan.map(p => p.mon + ' ' + p.act).join(', ')} (${P(ft1.share)} of games).`);
 	}
 
 	// speed: who outspeeds whom, and speed control

@@ -158,7 +158,10 @@ function playDetailed(teamA, teamB, seed, opts = {}) {
 		return map;
 	});
 	const picked = battle.ruleTable.pickedTeamSize || 4;
-	const mons = battle.sides.map((side, si) => sets[si].map(() => ({ brought: 0, lead: 0, fainted: 0, hp: 0, dmg: 0, kos: 0, mega: 0 })));
+	const mons = battle.sides.map((side, si) => sets[si].map(() => ({ brought: 0, lead: 0, fainted: 0, hp: 0, dmg: 0, kos: 0, mega: 0, moves: {} })));
+	// what each side did on turns 1 and 2: [{ t, slot, act, target }]
+	const acts = [[], []];
+	let turn = 0;
 	battle.sides.forEach((side, si) => side.pokemon.slice(0, picked).forEach((p, k) => {
 		const m = mons[si][slotOf[si].get(p.name)];
 		m.brought = 1; m.fainted = p.fainted ? 1 : 0; m.hp = p.fainted ? 0 : p.hp / p.maxhp; m.mega = p.species.isMega ? 1 : 0;
@@ -166,15 +169,35 @@ function playDetailed(teamA, teamB, seed, opts = {}) {
 	// credit damage and KOs to the Pokémon whose move caused them (exact HP lines follow "|split|")
 	const who = id => { const m = id.match(/^p([12])[ab]?: (.+)$/); return m ? { side: +m[1] - 1, name: m[2] } : null; };
 	const hp = new Map();
-	let mover = null, lastHitBy = new Map(), started = false;
+	let mover = null, lastHitBy = new Map(), started = false, movedThisTurn = false;
 	const L = battle.log;
 	for (let i = 0; i < L.length; i++) {
 		const line = L[i];
 		const exact = i > 0 && L[i - 1].startsWith('|split|');
 		const f = line.split('|');
-		if (f[1] === 'turn') started = true;
+		if (f[1] === 'turn') { started = true; turn = +f[2]; movedThisTurn = false; }
 		if (!started && f[1] === 'switch' && exact) { const u = who(f[2]); const slot = slotOf[u.side].get(u.name); if (slot != null && slot >= 0) mons[u.side][slot].lead = 1; }
-		if (f[1] === 'move') mover = who(f[2]);
+		if (f[1] === 'move') {
+			mover = who(f[2]); movedThisTurn = true;
+			const slot = mover ? slotOf[mover.side].get(mover.name) : null;
+			if (slot != null && slot >= 0 && !/\[from\]/.test(line)) {
+				const mv = f[3], m = mons[mover.side][slot];
+				m.moves[mv] = (m.moves[mv] || 0) + 1;
+				if (turn >= 1 && turn <= 2) {
+					const tg = f[4] ? who(f[4]) : null;
+					let target = '';
+					if (/\[spread\]/.test(line)) target = 'spread';
+					else if (tg && tg.side !== mover.side) { const ts = slotOf[tg.side].get(tg.name); target = ts != null && ts >= 0 ? sets[tg.side][ts].species : ''; }
+					else if (tg && tg.name !== mover.name) target = 'ally';
+					acts[mover.side].push({ t: turn, slot, act: mv, target });
+				}
+			}
+		}
+		else if (f[1] === '-mega' && turn >= 1 && turn <= 2) { const u = who(f[2]); const slot = u && slotOf[u.side].get(u.name); if (slot != null && slot >= 0) acts[u.side].push({ t: turn, slot, act: 'Mega', target: '' }); }
+		else if (f[1] === 'switch' && started && turn >= 1 && turn <= 2 && exact && !movedThisTurn) { // switches go first: later ones replace a fainted Pokémon
+			const u = who(f[2]); const slot = u && slotOf[u.side].get(u.name);
+			if (slot != null && slot >= 0) acts[u.side].push({ t: turn, slot, act: 'Switch in', target: '' });
+		}
 		else if ((f[1] === 'switch' || f[1] === 'drag') && exact) { const u = who(f[2]); const [c, mx] = f[4].split(' ')[0].split('/').map(Number); hp.set(u.side + u.name, { c, mx }); }
 		else if ((f[1] === '-damage' || f[1] === '-heal') && exact) {
 			const u = who(f[2]); if (!u) continue;
@@ -197,7 +220,7 @@ function playDetailed(teamA, teamB, seed, opts = {}) {
 	let winner = null;
 	if (battle.ended) winner = battle.winner === 'A' ? 0 : battle.winner === 'B' ? 1 : null;
 	else if (left[0] !== left[1]) winner = left[0] > left[1] ? 0 : 1;
-	return { winner, turns: battle.turn, mons };
+	return { winner, turns: battle.turn, mons, acts };
 }
 
 /** Play n games of A vs B, alternating sides. Returns per-game summaries from A's point of view. */
