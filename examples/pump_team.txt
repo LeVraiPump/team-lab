@@ -1,0 +1,59 @@
+Heatran (M) @ Assault Vest
+Ability: Flash Fire
+Level: 50
+EVs: 32 HP / 16 Def / 14 SpA / 4 Spe
+Modest Nature
+- Heat Wave
+- Flash Cannon
+- Earth Power
+- Power Gem
+
+Regidrago @ Dragon Fang
+Ability: Dragon's Maw
+Level: 50
+EVs: 2 HP / 30 SpA / 2 SpD / 32 Spe
+Modest Nature
+- Dragon Energy
+- Draco Meteor
+- Earth Power
+- Protect
+
+Staraptor (F) @ Staraptite
+Ability: Intimidate
+Level: 50
+EVs: 4 HP / 28 Atk / 2 SpD / 32 Spe
+Jolly Nature
+- Close Combat
+- Brave Bird
+- Tailwind
+- Protect
+
+Basculegion (M) @ Focus Sash
+Ability: Adaptability
+Level: 50
+EVs: 2 HP / 32 Atk / 32 Spe
+Adamant Nature
+- Liquidation
+- Last Respects
+- Aqua Jet
+- Protect
+
+Raichu (M) @ Raichunite Y
+Ability: Lightning Rod
+Level: 50
+EVs: 28 HP / 14 Def / 24 Spe
+Timid Nature
+- Zap Cannon
+- Focus Blast
+- Fake Out
+- Protect
+
+Ninetales-Alola (F) @ Light Clay
+Ability: Snow Warning
+Level: 50
+EVs: 10 HP / 24 SpA / 8 SpD / 24 Spe
+Timid Nature
+- Blizzard
+- Aurora Veil
+- Hypnosis
+- Freeze-Dry

@@ -1,0 +1,47 @@
+# Looks for new Reg M-D tournaments and re-weights the team pool (same steps as the PC app's "Update meta"),
+# commits the new data, then redeploys the phone app. Every morning, or on demand ("Run workflow").
+name: Update meta
+on:
+  schedule:
+    - cron: '0 5 * * *'
+  workflow_dispatch:
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+concurrency:
+  group: update-meta
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    outputs:
+      changed: ${{ steps.commit.outputs.changed }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - name: Pokémon Showdown (pinned version)
+        run: bash scripts/setup_showdown.sh
+      - name: Collect and weight
+        run: |
+          python scripts/collect.py
+          python scripts/build_meta.py
+          python scripts/official_weight.py 10
+          python scripts/build_meta.py
+      - id: commit
+        name: Commit the new data
+        run: |
+          git config user.name "vgc-coach bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add data
+          if git diff --cached --quiet; then echo "changed=false" >> "$GITHUB_OUTPUT"; exit 0; fi
+          git commit -m "Meta update $(date -u +%Y-%m-%d)"
+          git pull --rebase -X theirs origin main
+          git push
+          echo "changed=true" >> "$GITHUB_OUTPUT"
+  deploy:
+    needs: update
+    if: needs.update.outputs.changed == 'true'
+    uses: ./.github/workflows/deploy.yml

@@ -1,0 +1,6 @@
+vendor/
+site/
+node_modules/
+__pycache__/
+*.pyc
+data/training/log.jsonl

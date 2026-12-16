@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VR Circuit 2027 · Victory Road</title>
+<meta name="description" content="A series of online tournaments featuring VGC (double) battles in Pokémon Champions during the 2027 season, with a finale in the summer: the Victory Road to Singapore">
+<meta property="og:title" content="VR Circuit 2027 · Victory Road">
+<meta property="og:description" content="A series of online tournaments featuring VGC (double) battles in Pokémon Champions during the 2027 season, with a finale in the summer: the Victory Road to Singapore">
+<meta property="og:type" content="website">
+<meta property="og:image" content="/logo.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#f7f6f3">
+<script>
+(function () {
+  var raiz = document.documentElement, guardado = null;
+  try { guardado = localStorage.getItem('tema'); } catch (e) {}
+  if (guardado !== 'dark' && guardado !== 'light') guardado = null;
+  var sistema = window.matchMedia ? matchMedia('(prefers-color-scheme: dark)') : null;
+  function poner(tema) {
+    raiz.setAttribute('data-theme', tema);
+    var meta = document.querySelector('meta[name="theme-color"]');
+    if (meta) meta.setAttribute('content', tema === 'dark' ? '#131312' : '#f7f6f3');
+    var b = document.querySelector('.tema');
+    if (b) {
+      b.setAttribute('aria-pressed', tema === 'dark' ? 'true' : 'false');
+      b.setAttribute('title', tema === 'dark' ? 'Switch to light mode' : 'Switch to dark mode');
+    }
+  }
+  poner(guardado || (sistema && sistema.matches ? 'dark' : 'light'));
+  if (sistema && sistema.addEventListener) {
+    sistema.addEventListener('change', function (e) { if (!guardado) poner(e.matches ? 'dark' : 'light'); });
+  }
+  document.addEventListener('DOMContentLoaded', function () {
+    var b = document.querySelector('.tema');
+    if (!b) return;
+    b.hidden = false;
+    poner(raiz.getAttribute('data-theme'));
+    b.addEventListener('click', function () {
+      guardado = raiz.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+      try { localStorage.setItem('tema', guardado); } catch (e) {}
+      poner(guardado);
+    });
+  });
+})();</script>
+<link rel="icon" type="image/png" href="/icon.png">
+<link rel="apple-touch-icon" href="/icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="/">
+      <img class="brand-logo brand-logo-claro" src="/logo.png" alt="Victory Road" width="2039" height="394">
+      <img class="brand-logo brand-logo-oscuro" src="/logo-oscuro.png" alt="Victory Road" width="2039" height="394">
+      <span class="brand-sep" aria-hidden="true"></span>
+      <span class="brand-sub">VR Circuit 2027</span>
+    </a>
+    <div class="header-end">
+      <span class="season">September 2026 – August 2027</span>
+      <button class="tema" type="button" aria-label="Dark mode" aria-pressed="false" hidden>
+        <svg class="luna" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M13.5 9.6A5.6 5.6 0 0 1 6.4 2.5a5.6 5.6 0 1 0 7.1 7.1Z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>
+        <svg class="sol" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><circle cx="8" cy="8" r="3" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 1.2v1.6M8 13.2v1.6M1.2 8h1.6M13.2 8h1.6M3.2 3.2l1.1 1.1M11.7 11.7l1.1 1.1M3.2 12.8l1.1-1.1M11.7 4.3l1.1-1.1" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+
+<main>
+  <section class="hero wrap">
+    <p class="kicker">VR Circuit 2027</p>
+    <h1>Victory Road&#39;s online tournament circuit is back for the 2027 season!</h1>
+    <p class="lede">A series of online tournaments featuring VGC (double) battles in Pokémon Champions during the 2027 season, with a finale in the summer: the Victory Road to Singapore</p>
+  </section>
+
+  
+
+  <section class="jackpot wrap" id="pot">
+    <div class="jackpot-panel">
+      <p class="jackpot-label">Accumulated pot</p>
+      <div class="jackpot-amount">$2,379</div>
+      <p class="jackpot-note">Accumulated prizepool for the Victory Road to Singapore</p>
+      <div class="jackpot-stats">
+        <div><div class="n">9</div><div class="l">played</div></div>
+        <div><div class="n">9</div><div class="l">in the circuit</div></div>
+        
+      </div>
+      <div class="actions"><a class="btn btn-primary" href="https://battlefy.com/victoryroad" target="_blank" rel="noopener noreferrer">Sign up to the next tournament</a><a class="btn btn-ghost" href="https://discordapp.com/invite/SrS5TJ9" target="_blank" rel="noopener noreferrer">Join the VR Discord server</a><a class="btn btn-ghost" href="#calendar">View calendar</a></div>
+    </div>
+  </section>
+
+  
+  <section class="list wrap" id="hall-of-fame">
+    <div class="eyebrow">
+      <h2>Hall of fame</h2>
+      <a class="hint hof-todos" href="/hall-of-fame">All champions →</a>
+    </div>
+    <div class="hof-minis">
+      <a class="hof-mini" href="/hall-of-fame#vr-dec26">
+        <span class="hof-mini-foto hof-iniciales" aria-hidden="true">MH</span>
+        <span class="winner-txt">
+          <span class="winner-name"><img class="flag" src="https://victoryroad.pro/wp-content/uploads/flags/AUS-flag.png" alt="" title="Australia" width="18" height="12" loading="lazy" decoding="async">Matthew Henry</span>
+          <span class="hof-mini-torneo">VR December Challenge #1</span>
+        </span>
+      </a>
+      <a class="hof-mini" href="/hall-of-fame#vr-nov26-2">
+        <img class="hof-mini-foto" src="https://victoryroad.pro/wp-content/uploads/2026/11/ko-tsukide.webp" alt="Ko Tsukide" width="56" height="56" loading="lazy" decoding="async">
+        <span class="winner-txt">
+          <span class="winner-name"><img class="flag" src="https://victoryroad.pro/wp-content/uploads/flags/JPN-flag.png" alt="" title="Japan" width="18" height="12" loading="lazy" decoding="async">Ko Tsukide</span>
+          <span class="hof-mini-torneo">VR November Challenge #2</span>
+        </span>
+      </a>
+      <a class="hof-mini" href="/hall-of-fame#vr-nov26">
+        <img class="hof-mini-foto" src="https://victoryroad.pro/wp-content/uploads/2026/11/federico-camporesi.webp" alt="Federico Camporesi" width="56" height="56" loading="lazy" decoding="async">
+        <span class="winner-txt">
+          <span class="winner-name"><img class="flag" src="https://victoryroad.pro/wp-content/uploads/flags/ITA-flag.png" alt="" title="Italy" width="18" height="12" loading="lazy" decoding="async">Federico Camporesi</span>
+          <span class="hof-mini-torneo">VR November Challenge #1</span>
+        </span>
+      </a>
+    </div>
+  </section>
+
+  <section class="list wrap" id="calendar">
+    <div class="eyebrow">
+      <h2>Calendar and champions</h2>
+      <span class="hint">Every tournament adds its share to the final pot</span>
+    </div>
+    <div class="rows">
+<div class="row">
+    <div class="row-when">
+      
+      <span class="row-date">12 Dec</span>
+      <span class="row-time">14:00 UTC</span>
+    </div>
+    <div class="row-title-wrap">
+      <div class="row-title">
+        <span class="row-name">VR December Challenge #1</span>
+        <span class="badge badge-neutral">VGC Regulation Set M-D</span>
+        
+        
+      </div>
+      <div class="row-sub">Online · 280 players · 42 countries</div>
+    </div>
+    <div class="winner">
+        <img class="flag flag-avatar" src="https://victoryroad.pro/wp-content/uploads/flags/AUS-flag.png" alt="" title="Australia" width="32" height="21" loading="lazy" decoding="async">
+        <div class="winner-txt">
+          <div class="winner-name">Matthew Henry</div>
+          <div class="winner-role">Champion · Australia</div>
+        </div>
+      </div>
+    <div class="row-end"><div class="amount"><div class="v">+$280</div><div class="l">to the pot</div></div><a class="btn btn-ghost btn-sm" href="/tournament/vr-dec26">Results</a><a class="btn btn-ghost btn-sm" href="https://victoryroad.pro/vr-dec26/" target="_blank" rel="noopener noreferrer">More info</a></div>
+  </div>
+<div class="row">
+    <div class="row-when">
+      
+      <span class="row-date">14 Nov</span>
+      <span class="row-time">14:00 UTC</span>
+    </div>
+    <div class="row-title-wrap">
+      <div class="row-title">
+        <span class="row-name">VR November Challenge #2</span>
+        <span class="badge badge-neutral">VGC Regulation Set M-C</span>
+        
+        
+      </div>
+      <div class="row-sub">Online · 189 players · 45 countries</div>
+    </div>
+    <div class="winner">
+        <img class="flag flag-avatar" src="https://victoryroad.pro/wp-content/uploads/flags/JPN-flag.png" alt="" title="Japan" width="32" height="21" loading="lazy" decoding="async">
+        <div class="winner-txt">
+          <div class="winner-name">Ko Tsukide</div>
+          <div class="winner-role">Champion · Japan</div>
+        </div>
+      </div>
+    <div class="row-end"><div class="amount"><div class="v">+$189</div><div class="l">to the pot</div></div><a class="btn btn-ghost btn-sm" href="/tournament/vr-nov26-2">Results</a><a class="btn btn-ghost btn-sm" href="https://victoryroad.pro/vr-nov26-2/" target="_blank" rel="noopener noreferrer">More info</a></div>
+  </div>
+<div class="row">
+    <div class="row-when">
+      
+      <span class="row-date">7 Nov</span>
+      <span class="row-time">14:00 UTC</span>
+    </div>
+    <div class="row-title-wrap">
+      <div class="row-title">
+        <span class="row-name">VR November Challenge #1</span>
+        <span class="badge badge-neutral">VGC Regulation Set M-C</span>
+        
+        
+      </div>
+      <div class="row-sub">Online · 224 players · 42 countries</div>
+    </div>
+    <div class="winner">
+        <img class="flag flag-avatar" src="https://victoryroad.pro/wp-content/uploads/flags/ITA-flag.png" alt="" title="Italy" width="32" height="21" loading="lazy" decoding="async">
+        <div class="winner-txt">
+          <div class="winner-name">Federico Camporesi</div>
+          <div class="winner-role">Champion · Italy</div>
+        </div>
+      </div>
+    <div class="row-end"><div class="amount"><div class="v">+$224</div><div class="l">to the pot</div></div><a class="btn btn-ghost btn-sm" href="/tournament/vr-nov26">Results</a><a class="btn btn-ghost btn-sm" href="https://victoryroad.pro/vr-nov26/" target="_blank" rel="noopener noreferrer">More info</a></div>
+  </div>
+<div class="row">
+    <div class="row-when">
+      
+      <span class="row-date">24 Oct</span>
+      <span class="row-time">14:00 UTC</span>
+    </div>
+    <div class="row-title-wrap">
+      <div class="row-title">
+        <span class="row-name">VR October Challenge #4</span>
+        <span class="badge badge-neutral">VGC Regulation Set M-C</span>
+        
+        
+      </div>
+      <div class="row-sub">Online · 206 players · 45 countries</div>
+    </div>
+    <div class="winner">
+        <img class="flag flag-avatar" src="https://victoryroad.pro/wp-content/uploads/flags/JPN-flag.png" alt="" title="Japan" width="32" height="21" loading="lazy" decoding="async">
+        <div class="winner-txt">
+          <div class="winner-name">Ko Tsukide</div>
+          <div class="winner-role">Champion · Japan</div>
+        </div>
+      </div>
+    <div class="row-end"><div class="amount"><div class="v">+$206</div><div class="l">to the pot</div></div><a class="btn btn-ghost btn-sm" href="/tournament/vr-oct26-4">Results</a><a class="btn btn-ghost btn-sm" href="https://victoryroad.pro/vr-oct26-4/" target="_blank" rel="noopener noreferrer">More info</a></div>
+  </div>
+<div class="row">
+    <div class="row-when">
+      
+      <span class="row-date">17 Oct</span>
+      <span class="row-time">14:00 UTC</span>
+    </div>
+    <div class="row-title-wrap">
+      <div class="row-title">
+        <span class="row-name">VR October Challenge #3</span>
+        <span class="badge badge-neutral">VGC Regulation Set M-C</span>
+        
+        
+      </div>
+      <div class="row-sub">Online · 231 players · 40 countries</div>
+    </div>
+    <div class="winner">
+        <img class="flag flag-avatar" src="https://victoryroad.pro/wp-content/uploads/flags/USA-flag.png" alt="" title="United States" width="32" height="21" loading="lazy" decoding="async">
+        <div class="winner-txt">
+          <div class="winner-name">Nicholas Morales</div>
+          <div class="winner-role">Champion · United States</div>
+        </div>
+      </div>
+    <div class="row-end"><div class="amount"><div class="v">+$231</div><div class="l">to the pot</div></div><a class="btn btn-ghost btn-sm" href="/tournament/vr-oct26-3">Results</a><a class="btn btn-ghost btn-sm" href="https://victoryroad.pro/vr-oct26-3/" target="_blank" rel="noopener noreferrer">More info</a></div>
+  </div>
+<div class="row">
+    <div class="row-when">
+      
+      <span class="row-date">10 Oct</span>
+      <span class="row-time">07:00 UTC</span>
+    </div>
+    <div class="row-title-wrap">
+      <div class="row-title">
+        <span class="row-name">VR October Challenge #2</span>
+        <span class="badge badge-neutral">VGC Regulation Set M-C</span>
+        
+        
+      </div>
+      <div class="row-sub">Online · 220 players · 48 countries</div>
+    </div>
+    <div class="winner">
+        <img class="flag flag-avatar" src="https://victoryroad.pro/wp-content/uploads/flags/AUS-flag.png" alt="" title="Australia" width="32" height="21" loading="lazy" decoding="async">
+        <div class="winner-txt">
+          <div class="winner-name">Kiran Singh</div>
+          <div class="winner-role">Champion · Australia</div>
+        </div>
+      </div>
+    <div class="row-end"><div class="amount"><div class="v">+$220</div><div class="l">to the pot</div></div><a class="btn btn-ghost btn-sm" href="/tournament/vr-oct26-2">Results</a><a class="btn btn-ghost btn-sm" href="https://victoryroad.pro/vr-oct26-2/" target="_blank" rel="noopener noreferrer">More info</a></div>
+  </div>
+<div class="row">
+    <div class="row-when">
+      
+      <span class="row-date">3 Oct</span>
+      <span class="row-time">14:00 UTC</span>
+    </div>
+    <div class="row-title-wrap">
+      <div class="row-title">
+        <span class="row-name">VR October Challenge #1</span>
+        <span class="badge badge-neutral">VGC Regulation Set M-C</span>
+        
+        
+      </div>
+      <div class="row-sub">Online · 384 players · 47 countries</div>
+    </div>
+    <div class="winner">
+        <img class="flag flag-avatar" src="https://victoryroad.pro/wp-content/uploads/flags/DEU-flag.png" alt="" title="Germany" width="32" height="21" loading="lazy" decoding="async">
+        <div class="winner-txt">
+          <div class="winner-name">Michael Kelsch</div>
+          <div class="winner-role">Champion · Germany</div>
+        </div>
+      </div>
+    <div class="row-end"><div class="amount"><div class="v">+$384</div><div class="l">to the pot</div></div><a class="btn btn-ghost btn-sm" href="/tournament/vr-oct26">Results</a><a class="btn btn-ghost btn-sm" href="https://victoryroad.pro/vr-oct26/" target="_blank" rel="noopener noreferrer">More info</a></div>
+  </div>
+<div class="row">
+    <div class="row-when">
+      
+      <span class="row-date">19 Sep</span>
+      <span class="row-time">07:00 UTC</span>
+    </div>
+    <div class="row-title-wrap">
+      <div class="row-title">
+        <span class="row-name">VR September Challenge #2</span>
+        <span class="badge badge-neutral">VGC Regulation Set M-C</span>
+        
+        
+      </div>
+      <div class="row-sub">Online · 253 players · 46 countries</div>
+    </div>
+    <div class="winner">
+        <img class="flag flag-avatar" src="https://victoryroad.pro/wp-content/uploads/flags/FRA-flag.png" alt="" title="France" width="32" height="21" loading="lazy" decoding="async">
+        <div class="winner-txt">
+          <div class="winner-name">Théotime Massaut</div>
+          <div class="winner-role">Champion · France</div>
+        </div>
+      </div>
+    <div class="row-end"><div class="amount"><div class="v">+$253</div><div class="l">to the pot</div></div><a class="btn btn-ghost btn-sm" href="/tournament/vr-sep26-2">Results</a><a class="btn btn-ghost btn-sm" href="https://victoryroad.pro/vr-sep26-2/" target="_blank" rel="noopener noreferrer">More info</a></div>
+  </div>
+<div class="row">
+    <div class="row-when">
+      
+      <span class="row-date">12 Sep</span>
+      <span class="row-time">14:00 UTC</span>
+    </div>
+    <div class="row-title-wrap">
+      <div class="row-title">
+        <span class="row-name">VR September Challenge #1</span>
+        <span class="badge badge-neutral">VGC Regulation Set M-C</span>
+        
+        
+      </div>
+      <div class="row-sub">Online · 392 players · 43 countries</div>
+    </div>
+    <div class="winner">
+        <img class="flag flag-avatar" src="https://victoryroad.pro/wp-content/uploads/flags/DEU-flag.png" alt="" title="Germany" width="32" height="21" loading="lazy" decoding="async">
+        <div class="winner-txt">
+          <div class="winner-name">Michael Kelsch</div>
+          <div class="winner-role">Champion · Germany</div>
+        </div>
+      </div>
+    <div class="row-end"><div class="amount"><div class="v">+$392</div><div class="l">to the pot</div></div><a class="btn btn-ghost btn-sm" href="/tournament/vr-sep26">Results</a><a class="btn btn-ghost btn-sm" href="https://victoryroad.pro/vr-sep26/" target="_blank" rel="noopener noreferrer">More info</a></div>
+  </div>
+    </div>
+  </section>
+
+  
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <span>Victory Road · https://victoryroad.pro/</span>
+    <span>Updated 13 December 2026 at 19:43 (Madrid time)</span>
+  </div>
+</footer>
+<script>
+(function () {
+  var el = document.querySelector('[data-countdown]');
+  if (!el) return;
+  var target = new Date(el.getAttribute('data-countdown')).getTime();
+  if (isNaN(target)) return;
+  var slots = {};
+  ['d','h','m','s'].forEach(function (k) { slots[k] = el.querySelector('[data-u="' + k + '"]'); });
+  var pad = function (n) { return String(n).padStart(2, '0'); };
+  function tick() {
+    var s = Math.max(0, Math.floor((target - Date.now()) / 1000));
+    slots.d.textContent = Math.floor(s / 86400);
+    slots.h.textContent = pad(Math.floor(s / 3600) % 24);
+    slots.m.textContent = pad(Math.floor(s / 60) % 60);
+    slots.s.textContent = pad(s % 60);
+  }
+  tick();
+  setInterval(tick, 1000);
+})();</script>
+</body>
+</html>

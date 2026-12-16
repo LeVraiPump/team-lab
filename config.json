@@ -1,0 +1,39 @@
+{
+ "format": "gen9championsvgc2026regmd",
+ "regulation": {
+  "name": "M-D",
+  "start": "2026-12-02",
+  "end": "2027-03-03",
+  "previous": null
+ },
+ "sources": {
+  "online_min_players": 100,
+  "top_n": 32,
+  "vgcpastes_sheet": {
+   "id": "1axlwmzPA49rYkqXh7zHvAtSP-TKbM0ijGYBPRflLSWw",
+   "gid": "1931060032"
+  },
+  "exclude_events": [
+   {
+    "pattern": "las vegas.*regional",
+    "why": "2027 Las Vegas Regional (Dec 2026): played after Reg M-D came out but still in Reg M-C"
+   }
+  ],
+  "_exclude_doc": "Events whose name matches one of these patterns (case ignored, regex) are left out of every source: teams, field, real matches. For events played in another regulation than their date says."
+ },
+ "weighting": {
+  "half_life_days": 14,
+  "official_bonus": "auto",
+  "official_bonus_prior": 2.5,
+  "_official_doc": "Official (RK9) results count this many times an online one, for teams AND Pokémon success. 'auto' = measured by scripts/official_weight.py (how well official results predict official games, vs online ones), blended with official_bonus_prior (worth 2 events) and kept between 1.5 and 4. A number forces it.",
+  "vgcpastes_with_result": 0.3,
+  "vgcpastes_no_result": 0.12,
+  "prior_games": 20
+ },
+ "carry_over": {
+  "_doc": "When 'regulation' changes, set 'previous' to the old name: the old top teams stay as a temporary pool until the new regulation has this many events, with a weight that shrinks as new events arrive.",
+  "teams": 60,
+  "weight": 0.6,
+  "until_events": 3
+ }
+}

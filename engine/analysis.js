@@ -1,0 +1,382 @@
+'use strict';
+/**
+ * Team analysis against the weighted meta (data/meta.json):
+ *   testTeam   - win rate vs the meta (weighted by each team's meta share), by archetype, matchups, threats, bring rates
+ *   rankMeta   - round robin between the top meta teams -> "best teams" ranking
+ *   evolveTeam - hill climbing on Pokémon / items / moves / natures / stat points, kept only when the win rate rises
+ *   staticReport - type weaknesses, coverage and speed tiers (no simulation)
+ */
+const fs = require('fs');
+const path = require('path');
+const { validate, toSets, Teams, Dex, FORMAT } = require('./sim');
+
+const ROOT = path.join(__dirname, '..');
+const META_PATH = path.join(ROOT, 'data', 'meta.json');
+const dex = Dex.forFormat ? Dex.forFormat(FORMAT) : Dex.mod('champions');
+const STATS = ['hp', 'atk', 'def', 'spa', 'spd', 'spe'];
+
+let metaCache = null, metaMtime = 0;
+function loadMeta() {
+	const st = fs.statSync(META_PATH);
+	if (!metaCache || st.mtimeMs !== metaMtime) {
+		metaCache = JSON.parse(fs.readFileSync(META_PATH, 'utf8'));
+		metaMtime = st.mtimeMs;
+	}
+	return metaCache;
+}
+
+const legalCache = new Map();
+function isLegal(t) {
+	// teams carried over from a previous regulation may be illegal in the new format
+	if (!legalCache.has(t.id)) {
+		let ok = false;
+		try { ok = validate(t.paste).length === 0; } catch (e) { ok = false; }
+		legalCache.set(t.id, ok);
+	}
+	return legalCache.get(t.id);
+}
+
+function opponents(n) {
+	const meta = loadMeta();
+	const out = [];
+	for (const t of meta.teams) {
+		if (out.length >= n) break;
+		if (isLegal(t)) out.push(t);
+	}
+	return out;
+}
+
+function wilson(p, n) {
+	if (!n) return [0, 1];
+	const z = 1.96, d = 1 + z * z / n;
+	const c = (p + z * z / (2 * n)) / d, h = z * Math.sqrt(p * (1 - p) / n + z * z / (4 * n * n)) / d;
+	return [Math.max(0, c - h), Math.min(1, c + h)];
+}
+
+// ------------------------------------------------------------------ test
+async function testTeam(pool, paste, opts = {}, progress = () => {}) {
+	const sets = toSets(paste);
+	const problems = validate(sets);
+	const opps = opponents(opts.opponents || 60);
+	const gamesPer = opts.games || 12;
+	let done = 0;
+	const results = await Promise.all(opps.map(async (o, k) => {
+		const games = await pool.series(sets, o.paste, gamesPer, (opts.seed || 1000) + k * 997);
+		done++;
+		progress(done / opps.length, `${done}/${opps.length} opponents`);
+		return { o, games };
+	}));
+	return summarise(sets, results, problems);
+}
+
+function summarise(sets, results, problems = []) {
+	let wSum = 0, wWin = 0, nGames = 0, nWins = 0;
+	const byTag = {}, threat = {}, mine = {};
+	for (const s of sets) mine[s.species] = { brought: 0, lead: 0, wins: 0, games: 0 };
+	const matchups = [];
+	for (const { o, games } of results) {
+		const wr = games.reduce((a, g) => a + g.win, 0) / games.length;
+		matchups.push({ id: o.id, label: o.label, species: o.species, items: o.items, player: o.player, event: o.event, rank: o.rank,
+			meta_rank: o.meta_rank, share: o.meta_share, win_rate: wr, games: games.length });
+		wSum += o.weight; wWin += o.weight * wr;
+		nGames += games.length; nWins += games.reduce((a, g) => a + g.win, 0);
+		for (const tag of (o.tags.length ? o.tags : ['Other'])) {
+			byTag[tag] = byTag[tag] || { w: 0, ww: 0, teams: 0 };
+			byTag[tag].w += o.weight; byTag[tag].ww += o.weight * wr; byTag[tag].teams++;
+		}
+		for (const g of games) {
+			const gw = o.weight / games.length;
+			g.brought[0].forEach((sp, i) => {
+				const key = Object.keys(mine).find(k => dex.species.get(k).baseSpecies === dex.species.get(sp).baseSpecies || k === sp);
+				if (!key) return;
+				mine[key].brought += gw; mine[key].wins += gw * g.win; mine[key].games += gw;
+				if (i < 2) mine[key].lead += gw;
+			});
+			for (const sp of g.brought[1]) {
+				threat[sp] = threat[sp] || { w: 0, ww: 0 };
+				threat[sp].w += gw; threat[sp].ww += gw * g.win;
+			}
+		}
+	}
+	const overall = wWin / wSum;
+	const [lo, hi] = wilson(nWins / nGames, nGames);
+	const threats = Object.entries(threat).map(([sp, t]) => ({
+		species: sp, seen: t.w / wSum, win_rate: t.ww / t.w,
+		impact: (overall - t.ww / t.w) * (t.w / wSum), // how many win-rate points this Pokémon costs you overall
+	})).filter(t => t.seen > 0.03).sort((a, b) => b.impact - a.impact);
+	matchups.sort((a, b) => a.win_rate - b.win_rate);
+	return {
+		format: FORMAT, problems,
+		win_rate: overall, unweighted_win_rate: nWins / nGames, ci95: [lo, hi], games: nGames, opponents: results.length,
+		by_archetype: Object.entries(byTag).map(([tag, t]) => ({ tag, win_rate: t.ww / t.w, share: t.w / wSum, teams: t.teams }))
+			.sort((a, b) => b.share - a.share),
+		matchups, threats: threats.slice(0, 15),
+		mons: Object.entries(mine).map(([sp, m]) => ({ species: sp, bring_rate: m.brought / wSum, lead_rate: m.lead / wSum,
+			win_rate_brought: m.games ? m.wins / m.games : null })),
+		static: staticReport(sets),
+	};
+}
+
+// ------------------------------------------------------------------ static report
+function statValue(species, set, stat) {
+	const base = species.baseStats[stat];
+	const sp = (set.evs && set.evs[stat]) || 0;
+	if (stat === 'hp') return base + sp + 75;
+	let v = base + sp + 20;
+	const nat = dex.natures.get(set.nature || 'Serious');
+	if (nat.plus === stat) v = Math.floor(v * 1.1);
+	if (nat.minus === stat) v = Math.floor(v * 0.9);
+	return v;
+}
+
+function megaSpecies(set) {
+	const item = dex.items.get(set.item);
+	if (item && item.megaStone) {
+		const target = typeof item.megaStone === 'string' ? item.megaStone : Object.values(item.megaStone)[0];
+		const sp = dex.species.get(target);
+		if (sp.exists) return sp;
+	}
+	return null;
+}
+
+function staticReport(sets) {
+	const types = dex.types.names ? dex.types.names() : dex.types.all().map(t => t.name);
+	const mons = sets.map(s => {
+		const sp = dex.species.get(s.species);
+		const mega = megaSpecies(s);
+		const form = mega || sp;
+		return { set: s, species: sp, form, types: form.types, ability: mega ? Object.values(mega.abilities)[0] : s.ability,
+			speed: statValue(form, s, 'spe'), stats: Object.fromEntries(STATS.map(st => [st, statValue(form, s, st)])) };
+	});
+	const defensive = types.filter(t => t !== 'Stellar').map(atk => {
+		const row = { type: atk, weak: 0, resist: 0, immune: 0, mons: [] };
+		for (const m of mons) {
+			let mult = dex.getImmunity(atk, m.types) ? Math.pow(2, dex.getEffectiveness(atk, m.types)) : 0;
+			const ab = dex.abilities.get(m.ability).id;
+			if ((atk === 'Ground' && ab === 'levitate') || (atk === 'Fire' && ['flashfire', 'wellbakedbody'].includes(ab)) ||
+				(atk === 'Water' && ['waterabsorb', 'stormdrain', 'dryskin'].includes(ab)) ||
+				(atk === 'Electric' && ['voltabsorb', 'lightningrod', 'motordrive'].includes(ab)) || (atk === 'Grass' && ab === 'sapsipper')) mult = 0;
+			if (ab === 'thickfat' && (atk === 'Fire' || atk === 'Ice')) mult /= 2;
+			row.mons.push(mult);
+			if (mult === 0) row.immune++; else if (mult > 1) row.weak++; else if (mult < 1) row.resist++;
+		}
+		return row;
+	});
+	// speed tiers against the meta's most common spreads
+	const meta = loadMeta();
+	const tiers = [];
+	for (const p of meta.pokemon.slice(0, 40)) {
+		const sp = dex.species.get(p.species);
+		if (!sp.exists) continue;
+		const spread = p.spreads[0] ? p.spreads[0][0] : {};
+		const nature = p.natures[0] ? p.natures[0][0] : 'Serious';
+		const item = p.items[0] ? p.items[0][0] : '';
+		const set = { species: p.species, evs: spread, nature, item };
+		const form = megaSpecies(set) || sp;
+		tiers.push({ species: form.name, speed: statValue(form, set, 'spe'), scarf: item === 'Choice Scarf', meta: true, usage: p.weighted_usage });
+	}
+	for (const m of mons) tiers.push({ species: m.form.name, speed: m.speed, scarf: m.set.item === 'Choice Scarf', mine: true });
+	tiers.sort((a, b) => b.speed - a.speed);
+	return {
+		mons: mons.map(m => ({ species: m.species.name, form: m.form.name, types: m.types, ability: m.ability, stats: m.stats,
+			item: m.set.item || '', nature: m.set.nature || '', spe_sp: (m.set.evs && m.set.evs.spe) || 0 })),
+		defensive, speed_tiers: tiers,
+	};
+}
+
+// ------------------------------------------------------------------ meta ranking (round robin)
+/**
+ * Simulated ranking. The `teams` heaviest legal teams are ranked; each one plays EVERY legal team of the pool,
+ * and its win rate is the average weighted by each opponent's meta weight. Games are shared out by weight
+ * (heavy opponents get more games, every opponent at least one): `games` is the average per opponent.
+ */
+function rankPlan(opts = {}) {
+	const meta = loadMeta();
+	const all = meta.teams.filter(isLegal);
+	const K = Math.max(1, Math.min(opts.teams || 50, all.length));
+	const avg = Math.max(1, opts.games || 2);
+	const W = all.reduce((a, t) => a + t.weight, 0);
+	const per = all.map(t => Math.max(1, Math.min(avg * 6, Math.round(avg * all.length * t.weight / W))));
+	const tasks = [];
+	for (let i = 0; i < K; i++) {
+		for (let j = 0; j < all.length; j++) {
+			if (j === i || (j < K && j < i)) continue; // a pair of two ranked teams is played once, counted for both
+			tasks.push([i, j, j < K ? Math.max(per[i], per[j]) : per[j]]);
+		}
+	}
+	return { all, K, avg, tasks, games: tasks.reduce((a, t) => a + t[2], 0) };
+}
+
+async function rankMeta(pool, opts = {}, progress = () => {}) {
+	const { all, K, avg, tasks, games } = rankPlan(opts);
+	const t0 = Date.now();
+	const wr = all.slice(0, K).map(() => ({ w: 0, ww: 0, games: 0 }));
+	let done = 0, played = 0;
+	await Promise.all(tasks.map(async ([i, j, n], k) => {
+		const res = await pool.series(all[i].paste, all[j].paste, n, 50000 + k * 31);
+		const r = res.reduce((a, g) => a + g.win, 0) / res.length;
+		wr[i].w += all[j].weight; wr[i].ww += all[j].weight * r; wr[i].games += n;
+		if (j < K) { wr[j].w += all[i].weight; wr[j].ww += all[i].weight * (1 - r); wr[j].games += n; }
+		done++; played += n;
+		if (done % 20 === 0 || done === tasks.length) progress(played / games, `${played.toLocaleString('en')}/${games.toLocaleString('en')} games`);
+	}));
+	const meta = loadMeta();
+	const ranking = all.slice(0, K).map((t, i) => ({ id: t.id, label: t.label, species: t.species, items: t.items, player: t.player, event: t.event,
+		rank: t.rank, meta_rank: t.meta_rank, share: t.meta_share, win_rate: wr[i].ww / wr[i].w, games: wr[i].games, paste: t.paste }))
+		.sort((a, b) => b.win_rate - a.win_rate);
+	const out = { built: new Date().toISOString(), meta_built: meta.built, teams: K, opponents: all.length, games_avg: avg,
+		games_total: games, seconds: (Date.now() - t0) / 1000, ranking };
+	fs.writeFileSync(path.join(ROOT, 'data', 'ranking.json'), JSON.stringify(out, null, 1));
+	return out;
+}
+
+// ------------------------------------------------------------------ evolve
+function clone(sets) { return JSON.parse(JSON.stringify(sets)); }
+function fmtSpread(evs) { return STATS.filter(s => evs && evs[s]).map(s => `${evs[s]} ${{ hp: 'HP', atk: 'Atk', def: 'Def', spa: 'SpA', spd: 'SpD', spe: 'Spe' }[s]}`).join(' / ') || 'none'; }
+function pick(arr, rng) { return arr[Math.floor(rng() * arr.length)]; }
+
+function setFromMeta(p) {
+	const moves = p.moves.slice(0, 4).map(m => m[0]);
+	return { species: p.species, name: '', item: p.items[0]?.[0] || '', ability: p.abilities[0]?.[0] || '', nature: p.natures[0]?.[0] || 'Serious',
+		moves, evs: Object.assign({ hp: 0, atk: 0, def: 0, spa: 0, spd: 0, spe: 0 }, p.spreads[0]?.[0] || {}), level: 50 };
+}
+
+// sets no player would build: a Choice item locks into one move, so Protect-type moves are wasted; Assault Vest forbids status moves
+const PROTECTS = new Set(['protect', 'detect', 'spikyshield', 'kingsshield', 'banefulbunker', 'silktrap', 'burningbulwark', 'obstruct', 'maxguard', 'endure']);
+function nonsenseSet(s) {
+	const item = dex.items.get(s.item || '').id;
+	const moves = (s.moves || []).map(m => dex.moves.get(m));
+	if (['choicescarf', 'choiceband', 'choicespecs'].includes(item) && moves.some(m => PROTECTS.has(m.id))) return true;
+	if (item === 'assaultvest' && moves.some(m => m.category === 'Status')) return true;
+	return false;
+}
+
+function mutations(sets, rng, max = 40) {
+	const meta = loadMeta();
+	const bySpecies = Object.fromEntries(meta.pokemon.map(p => [p.species, p]));
+	const out = [];
+	const items = new Set(sets.map(s => s.item));
+	const species = new Set(sets.map(s => dex.species.get(s.species).baseSpecies));
+	sets.forEach((s, i) => {
+		const p = bySpecies[s.species] || bySpecies[dex.species.get(s.species).name];
+		// replace this Pokémon with a meta Pokémon (its most common set)
+		for (const cand of meta.pokemon.slice(0, 35)) {
+			const base = dex.species.get(cand.species).baseSpecies;
+			if (species.has(base)) continue;
+			const ns = setFromMeta(cand);
+			if (items.has(ns.item) && ns.item !== s.item) {
+				const alt = cand.items.map(x => x[0]).find(it => !items.has(it) || it === s.item);
+				if (!alt) continue;
+				ns.item = alt;
+			}
+			const t = clone(sets); t[i] = ns;
+			out.push({ sets: t, kind: 'pokemon', desc: `Replace ${s.species} with ${cand.species} (${ns.item}, ${ns.nature}, ${ns.moves.join(' / ')})` });
+		}
+		if (!p) return;
+		for (const [it] of p.items) {
+			if (it === s.item || (items.has(it) && it)) continue;
+			const t = clone(sets); t[i].item = it;
+			out.push({ sets: t, kind: 'item', desc: `${s.species}: ${s.item || 'no item'} → ${it}` });
+		}
+		for (const [mv] of p.moves) {
+			if (s.moves.includes(mv)) continue;
+			for (let k = 0; k < s.moves.length; k++) {
+				const t = clone(sets); t[i].moves[k] = mv;
+				out.push({ sets: t, kind: 'move', desc: `${s.species}: ${s.moves[k]} → ${mv}` });
+			}
+		}
+		for (const [nat] of p.natures) {
+			if (nat === s.nature) continue;
+			const t = clone(sets); t[i].nature = nat;
+			out.push({ sets: t, kind: 'nature', desc: `${s.species}: ${s.nature} → ${nat} nature` });
+		}
+		for (const [sp] of p.spreads) {
+			const evs = Object.assign({ hp: 0, atk: 0, def: 0, spa: 0, spd: 0, spe: 0 }, sp);
+			if (STATS.every(st => (s.evs[st] || 0) === evs[st])) continue;
+			const t = clone(sets); t[i].evs = evs;
+			out.push({ sets: t, kind: 'spread', desc: `${s.species}: stat points ${fmtSpread(s.evs)} → ${fmtSpread(evs)}` });
+		}
+		// local stat point shifts (4 or 8 points from one stat to another; 66 total, 32 max per stat)
+		for (let k = 0; k < 4; k++) {
+			const from = pick(STATS.filter(st => (s.evs[st] || 0) >= 4), rng), to = pick(STATS.filter(st => (s.evs[st] || 0) <= 28), rng);
+			if (!from || !to || from === to) continue;
+			const amount = Math.min(pick([4, 8], rng), s.evs[from], 32 - (s.evs[to] || 0));
+			const t = clone(sets); t[i].evs = Object.assign({}, s.evs); t[i].evs[from] -= amount; t[i].evs[to] = (t[i].evs[to] || 0) + amount;
+			out.push({ sets: t, kind: 'spread', desc: `${s.species}: ${amount} stat points ${from.toUpperCase()} → ${to.toUpperCase()} (${fmtSpread(t[i].evs)})` });
+		}
+	});
+	// keep a varied, capped sample: every kind is represented
+	const byKind = {};
+	for (const m of out) if (!m.sets.some(nonsenseSet)) (byKind[m.kind] = byKind[m.kind] || []).push(m);
+	for (const k in byKind) byKind[k].sort(() => rng() - 0.5);
+	const quota = { pokemon: 0.3, item: 0.15, move: 0.3, nature: 0.1, spread: 0.15 };
+	const chosen = [];
+	for (const k in quota) chosen.push(...(byKind[k] || []).slice(0, Math.ceil(max * quota[k])));
+	return chosen.slice(0, max);
+}
+
+async function evalSets(pool, sets, opps, gamesPer, seed) {
+	const rs = await Promise.all(opps.map((o, k) => pool.series(sets, o.paste, gamesPer, seed + k * 7919)));
+	let w = 0, ww = 0, n = 0;
+	rs.forEach((games, k) => {
+		const r = games.reduce((a, g) => a + g.win, 0) / games.length;
+		w += opps[k].weight; ww += opps[k].weight * r; n += games.length;
+	});
+	return { wr: ww / w, n };
+}
+
+async function evolveTeam(pool, paste, opts = {}, progress = () => {}) {
+	let rngState = opts.seed || 12345;
+	const rng = () => { rngState = (rngState * 1103515245 + 12345) % 2147483648; return rngState / 2147483648; };
+	let current = toSets(paste).map(s => Object.assign({ evs: {} }, s, { evs: Object.assign({ hp: 0, atk: 0, def: 0, spa: 0, spd: 0, spe: 0 }, s.evs || {}) }));
+	const opps = opponents(opts.opponents || 30);
+	const generations = opts.generations || 4;
+	const history = [];
+	const baseSeed = 900000;
+	progress(0, 'Measuring your team');
+	let base = await evalSets(pool, current, opps, opts.baseGames || 16, baseSeed);
+	const start = base.wr;
+	for (let gen = 1; gen <= generations; gen++) {
+		const cands = mutations(current, rng, opts.candidates || 40).filter(c => validate(c.sets).length === 0);
+		progress((gen - 1) / generations, `Generation ${gen}: testing ${cands.length} changes`);
+		// successive halving: many candidates on few games, the best ones on more games
+		let pool1 = await Promise.all(cands.map(async c => ({ c, r: await evalSets(pool, c.sets, opps, 2, baseSeed + gen * 100) })));
+		pool1.sort((a, b) => b.r.wr - a.r.wr);
+		let survivors = pool1.slice(0, 8);
+		progress((gen - 0.6) / generations, `Generation ${gen}: ${survivors.length} best changes, more games`);
+		survivors = await Promise.all(survivors.map(async s => {
+			const r2 = await evalSets(pool, s.c.sets, opps, 6, baseSeed + gen * 100 + 50);
+			return { c: s.c, r: { wr: (s.r.wr * 2 + r2.wr * 6) / 8, n: s.r.n + r2.n } };
+		}));
+		survivors.sort((a, b) => b.r.wr - a.r.wr);
+		const finals = survivors.slice(0, 3);
+		progress((gen - 0.3) / generations, `Generation ${gen}: confirming the top 3`);
+		const confirmed = await Promise.all(finals.map(async s => {
+			const r3 = await evalSets(pool, s.c.sets, opps, opts.baseGames || 16, baseSeed); // same seeds as the baseline
+			return { c: s.c, wr: r3.wr, n: r3.n };
+		}));
+		confirmed.sort((a, b) => b.wr - a.wr);
+		const best = confirmed[0];
+		const se = Math.sqrt(0.25 / best.n + 0.25 / base.n);
+		const accepted = best && best.wr - base.wr > Math.max(0.01, 1.2 * se);
+		history.push({ generation: gen, tested: cands.length, best: best ? best.c.desc : null, kind: best?.c.kind,
+			before: base.wr, after: best ? best.wr : base.wr, accepted,
+			runners_up: confirmed.slice(1).map(x => ({ desc: x.c.desc, win_rate: x.wr })) });
+		if (accepted) { current = best.c.sets; base = { wr: best.wr, n: best.n }; }
+	}
+	// independent check on fresh games: the search picks the luckiest changes, so its own numbers run high
+	const original = toSets(paste);
+	let verified = null;
+	if (history.some(h => h.accepted)) {
+		progress(0.97, 'Checking the result on new games');
+		const vg = Math.max(12, Math.round((opts.baseGames || 16) * 1.5));
+		const [v0, v1] = await Promise.all([evalSets(pool, original, opps, vg, 4242000), evalSets(pool, current, opps, vg, 4242000)]);
+		verified = { start: v0.wr, final: v1.wr, games: v0.n };
+	}
+	progress(1, 'Done');
+	return { start_win_rate: start, final_win_rate: base.wr, verified, history, paste: Teams.export(current), opponents: opps.length };
+}
+
+module.exports = {
+	nonsenseSet,
+	rankPlan, testTeam, rankMeta, evolveTeam, staticReport, loadMeta, validate };

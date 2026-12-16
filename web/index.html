@@ -1,0 +1,869 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VGC Coach · Reg M-D</title>
+<style>
+:root {
+  --bg: #0f1218; --panel: #171b23; --panel2: #1e2330; --line: #2a3040; --text: #e6e9ef; --muted: #8b93a7;
+  --accent: #6ea8fe; --good: #3ecf8e; --bad: #ff6b6b; --warn: #f5b74f; --chip: #252b3a;
+}
+* { box-sizing: border-box; }
+body { margin: 0; font: 14px/1.45 system-ui, -apple-system, "Segoe UI", sans-serif; background: var(--bg); color: var(--text); }
+header { display: flex; align-items: center; gap: 18px; padding: 12px 22px; border-bottom: 1px solid var(--line); background: var(--panel); position: sticky; top: 0; z-index: 5; }
+header h1 { font-size: 17px; margin: 0; letter-spacing: .2px; }
+header h1 span { color: var(--muted); font-weight: 500; }
+nav { display: flex; gap: 4px; }
+nav button { background: none; border: 0; color: var(--muted); padding: 7px 12px; border-radius: 7px; cursor: pointer; font: inherit; }
+nav button.on { background: var(--panel2); color: var(--text); }
+.spacer { flex: 1; }
+.meta-info { color: var(--muted); font-size: 12px; text-align: right; }
+button.primary, button.ghost { font: inherit; border-radius: 8px; padding: 7px 14px; cursor: pointer; }
+button.primary { background: var(--accent); color: #0b1020; border: 0; font-weight: 600; }
+button.primary:disabled { opacity: .5; cursor: default; }
+button.ghost { background: var(--panel2); color: var(--text); border: 1px solid var(--line); }
+main { max-width: 1280px; margin: 0 auto; padding: 22px; }
+.view { display: none; } .view.on { display: block; }
+h2 { font-size: 18px; margin: 0 0 4px; } h3 { font-size: 14px; margin: 18px 0 8px; color: var(--muted); font-weight: 600; text-transform: uppercase; letter-spacing: .6px; }
+p.lead { color: var(--muted); margin: 0 0 16px; max-width: 860px; }
+.card { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 16px; }
+.grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; } .grid3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+@media (max-width: 900px) { .grid2, .grid3 { grid-template-columns: 1fr; } }
+@media (max-width: 700px) {  /* phone */
+  header { flex-wrap: wrap; gap: 8px; padding: 8px 10px; }
+  header h1 { font-size: 16px; } header h1 span, .meta-info { display: none; }
+  nav { order: 3; width: 100%; overflow-x: auto; flex-wrap: nowrap; scrollbar-width: none; }
+  nav button { white-space: nowrap; padding: 7px 10px; }
+  #btnUpdate { padding: 5px 10px; font-size: 13px; }
+  main { padding: 10px; } .card { padding: 10px; overflow-x: auto; }
+  .big { font-size: 34px; } p.lead { font-size: 13px; }
+  textarea { min-height: 200px; font-size: 12px; }
+  .mu-big .tile { min-width: 0; flex: 1 1 140px; }
+}
+table { width: 100%; border-collapse: collapse; }
+th, td { text-align: left; padding: 7px 8px; border-bottom: 1px solid var(--line); vertical-align: middle; }
+th { color: var(--muted); font-weight: 600; font-size: 12px; cursor: default; }
+th.sort { cursor: pointer; user-select: none; }
+th.sort:hover, th.sort.on { color: var(--text); }
+td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
+tr.click { cursor: pointer; } tr.click:hover { background: var(--panel2); }
+.mons { display: flex; gap: 2px; align-items: center; }
+.mon { width: 40px; height: 32px; position: relative; display: inline-flex; align-items: center; justify-content: center; }
+.mon img { width: 40px; height: 32px; image-rendering: pixelated; object-fit: contain; }
+.mon .fallback { font-size: 9px; color: var(--muted); text-align: center; line-height: 1; }
+.chip { display: inline-block; background: var(--chip); border-radius: 999px; padding: 1px 8px; font-size: 12px; color: var(--muted); margin: 1px 2px; }
+#monTable tr.open > td { background: var(--panel2); border-bottom-color: transparent; }
+#monTable tr.detail > td { background: var(--panel2); padding: 4px 16px 18px; }
+.det .tiles { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 14px; }
+.det .tile { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 10px 16px; min-width: 110px; }
+.det .tile .v { font-size: 24px; font-weight: 700; font-variant-numeric: tabular-nums; }
+.det .tile .l { font-size: 12px; color: var(--muted); }
+.det .detgrid { display: grid; grid-template-columns: minmax(300px, 1.3fr) minmax(260px, 1.2fr) minmax(220px, 1fr); gap: 22px; }
+.det h3 { margin: 0 0 6px; font-size: 13px; }
+.det table.mini td, .det table.mini th { padding: 3px 6px; font-size: 13px; }
+.det .moves { columns: 2; column-gap: 18px; }
+.det .li > span:first-child { white-space: nowrap; }
+.det .li { display: flex; justify-content: space-between; gap: 10px; font-size: 13px; padding: 2px 0; break-inside: avoid; }
+.det .detgrid > div > div { margin-bottom: 12px; }
+.ico { display: inline-flex; align-items: center; gap: 5px; }
+.det .itm { width: 24px; height: 24px; margin: -4px 0; background: url(https://play.pokemonshowdown.com/sprites/itemicons-sheet.png) no-repeat; image-rendering: pixelated; }
+.det .typ { width: 32px; height: 14px; }
+.chip.ico { display: inline-flex; align-items: center; gap: 4px; }
+.chip .itm { width: 24px; height: 24px; margin: -5px -2px -5px -6px; flex: none;
+  background: url(https://play.pokemonshowdown.com/sprites/itemicons-sheet.png) no-repeat; image-rendering: pixelated; }
+.chip .typ { width: 32px; height: 14px; margin-left: -4px; flex: none; }
+.chip.new { background: #1f3b2c; color: var(--good); }
+.up { color: var(--good); } .down { color: var(--bad); } .muted { color: var(--muted); }
+.bar { height: 8px; background: var(--panel2); border-radius: 4px; overflow: hidden; min-width: 80px; }
+.bar > i { display: block; height: 100%; background: var(--accent); }
+.wr { font-weight: 700; font-variant-numeric: tabular-nums; }
+.big { font-size: 46px; font-weight: 800; letter-spacing: -1px; font-variant-numeric: tabular-nums; }
+textarea { width: 100%; min-height: 300px; background: #0b0e13; color: var(--text); border: 1px solid var(--line); border-radius: 10px; padding: 12px; font: 12.5px/1.45 ui-monospace, Consolas, monospace; resize: vertical; }
+.row { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+label.opt { color: var(--muted); font-size: 12px; display: inline-flex; gap: 6px; align-items: center; }
+input[type=number], select { background: var(--panel2); color: var(--text); border: 1px solid var(--line); border-radius: 6px; padding: 4px 6px; width: 70px; font: inherit; }
+select { width: auto; }
+.progress { height: 6px; background: var(--panel2); border-radius: 3px; overflow: hidden; margin: 10px 0 4px; }
+.progress > i { display: block; height: 100%; background: var(--accent); transition: width .3s; }
+.log { font: 11.5px/1.4 ui-monospace, Consolas, monospace; color: var(--muted); max-height: 160px; overflow: auto; white-space: pre-wrap; background: #0b0e13; border-radius: 8px; padding: 8px; margin-top: 8px; }
+.problems { color: var(--bad); margin: 8px 0; }
+.heat td.cell { text-align: center; font-weight: 600; font-size: 12px; }
+.c4 { background: #5a1f24; color: #ffb3b3; } .c2 { background: #46282a; color: #ffc9c9; } .c05 { background: #1d3a2e; color: #9ff0c6; } .c025 { background: #17463a; color: #b8f7da; } .c0 { background: #22324d; color: #a9c8ff; }
+.diff { border-left: 3px solid var(--line); padding: 8px 12px; margin: 8px 0; background: var(--panel2); border-radius: 0 8px 8px 0; }
+.diff.ok { border-left-color: var(--good); } .diff.no { border-left-color: var(--line); opacity: .75; }
+.overlay { position: fixed; inset: 0; background: rgba(0,0,0,.55); display: none; align-items: center; justify-content: center; z-index: 10; }
+.overlay.on { display: flex; }
+.modal { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 20px; width: min(760px, 94vw); max-height: 88vh; overflow: auto; }
+#metaTable tr.open > td { background: var(--panel2); border-bottom-color: transparent; }
+#metaTable tr.tdetail > td { background: var(--panel2); padding: 2px 12px 14px; }
+.tdet .thead { display: flex; align-items: flex-start; gap: 10px; margin-bottom: 10px; font-size: 13px; }
+.tdet .tgrid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+@media (max-width: 1100px) { .tdet .tgrid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.tcard { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 6px 10px 8px; font-size: 12.5px; min-width: 0; }
+.tcard .top { display: flex; align-items: center; gap: 6px; }
+.tcard .top b { font-size: 13.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.tcard .top .mon { width: 40px; height: 32px; flex: none; }
+.tcard .itemline { margin-left: auto; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; color: var(--muted); }
+.tcard .meta { color: var(--muted); font-size: 12px; margin: 1px 0 5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.tcard .mv { display: grid; grid-template-columns: 1fr 1fr; gap: 2px 10px; }
+.tcard .mv span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.tcard .itm { width: 24px; height: 24px; margin: -4px 0; background: url(https://play.pokemonshowdown.com/sprites/itemicons-sheet.png) no-repeat; image-rendering: pixelated; flex: none; }
+.tcard .typ { width: 32px; height: 14px; vertical-align: -2px; }
+pre.paste { white-space: pre-wrap; font: 12px/1.4 ui-monospace, Consolas, monospace; background: #0b0e13; padding: 12px; border-radius: 8px; }
+.toast { position: fixed; bottom: 18px; right: 18px; background: var(--panel2); border: 1px solid var(--line); padding: 12px 16px; border-radius: 10px; display: none; max-width: 420px; z-index: 20; }
+.toast.on { display: block; }
+.pill-tabs { display: inline-flex; background: var(--panel2); border-radius: 8px; padding: 3px; gap: 2px; }
+.pill-tabs button { background: none; border: 0; color: var(--muted); padding: 5px 10px; border-radius: 6px; cursor: pointer; font: inherit; font-size: 13px; }
+.pill-tabs button.on { background: var(--panel); color: var(--text); }
+#v-matchup textarea { min-height: 220px; }
+.mu-big { display: flex; gap: 14px; flex-wrap: wrap; margin: 10px 0 4px; }
+.mu-big .tile { background: var(--panel2); border: 1px solid var(--line); border-radius: 10px; padding: 10px 16px; min-width: 150px; }
+.mu-big .tile .v { font-size: 30px; font-weight: 800; font-variant-numeric: tabular-nums; }
+.mu-big .tile .l { font-size: 12px; color: var(--muted); }
+.mu-keys li { margin: 5px 0; }
+.mu-t td, .mu-t th { padding: 4px 6px; font-size: 13px; }
+.mu-t .mons .mon { width: 34px; height: 28px; } .mu-t .mons .mon img { width: 34px; height: 28px; }
+.tagA { color: #8fb8ff; } .tagB { color: #ffb38a; }
+.mu-matrix td { text-align: center; font-size: 11px; font-weight: 600; padding: 2px; min-width: 34px; }
+.mu-matrix th { font-size: 10px; padding: 2px; }
+.mu-matrix .mons .mon { width: 26px; height: 22px; } .mu-matrix .mons .mon img { width: 26px; height: 22px; }
+.mu-speed .chip { font-size: 12.5px; }
+#spdTable td, #spdTable th { padding: 4px 8px; }
+#spdTable th { position: sticky; top: var(--hdr, 58px); background: var(--panel); z-index: 2; }
+#spdTable tr.g1 > td { background: rgba(255,255,255,.025); }
+#spdTable tr.mine > td { background: #1d2a44; }
+#spdTable tr.flash > td { animation: flash 2.4s ease-out; }
+@keyframes flash { 0%, 30% { background: #4a3d12; } 100% { background: transparent; } }
+#spdTable tr.marker > td { background: #13301f; color: var(--good); font-weight: 600; border-top: 2px solid var(--good); border-bottom: 2px solid var(--good); }
+#spdTable tr.marker.cmp > td { background: #3a2a10; color: var(--warn); border-color: var(--warn); }
+#spdTable td.key { font-weight: 700; color: var(--text); }
+#spdTable td.v { font-variant-numeric: tabular-nums; text-align: right; color: var(--muted); }
+#spdTable .mbadge { font-size: 10px; background: #3b2c5c; color: #d9c8ff; border-radius: 4px; padding: 0 4px; margin-left: 4px; }
+input.txt { background: var(--panel2); color: var(--text); border: 1px solid var(--line); border-radius: 6px; padding: 5px 8px; font: inherit; }
+.spdteam { display: flex; flex-wrap: wrap; gap: 8px; }
+.spdteam .tile { background: var(--panel2); border: 1px solid var(--line); border-radius: 10px; padding: 4px 10px 4px 4px; display: flex; align-items: center; gap: 6px; cursor: pointer; font-size: 13px; }
+.spdteam .tile b { font-size: 16px; font-variant-numeric: tabular-nums; }
+</style>
+</head>
+<body>
+<header>
+  <h1>VGC Coach <span>· Pokémon Champions · Reg M-D</span></h1>
+  <nav id="nav">
+    <button data-v="meta" class="on">Meta</button>
+    <button data-v="pokemon">Pokémon</button>
+    <button data-v="speed">Speed tiers</button>
+    <button data-v="test">Test your team</button>
+    <button data-v="matchup">Matchup</button>
+    <button data-v="evolve">Evolve</button>
+    <button data-v="sources">Sources &amp; method</button>
+  </nav>
+  <div class="spacer"></div>
+  <div class="meta-info" id="metaInfo">Loading…</div>
+  <button class="ghost" id="btnPublish" title="Send this PC's meta, trained AI and code to the phone app (GitHub), after taking the changes made there">Publish to phone</button>
+  <button class="primary" id="btnUpdate" title="Look for new Reg M-D tournaments and re-weight the team pool">Update meta</button>
+</header>
+
+<main>
+  <!-- META -->
+  <section class="view on" id="v-meta">
+    <div class="row" style="justify-content: space-between; align-items: flex-end;">
+      <div>
+        <h2>Best teams</h2>
+        <p class="lead" id="metaLead">Teams from the top 32 of every big Reg M-D tournament, plus the VGCPastes repository, weighted by result, event size, recency and how well their Pokémon win across the whole field.</p>
+      </div>
+      <div class="pill-tabs" id="metaMode">
+        <button data-m="weight">By meta weight</button>
+        <button data-m="sim" class="on">By simulated win rate</button>
+      </div>
+    </div>
+    <div class="card" id="rankBox" style="display:none; margin-bottom: 14px;"></div>
+    <div class="card"><table id="metaTable"></table></div>
+  </section>
+
+  <!-- POKEMON -->
+  <section class="view" id="v-pokemon">
+    <h2>Pokémon</h2>
+    <p class="lead">Usage in the weighted team pool, share of all registered players (recency-weighted), win rate across every recorded game of those players (shrunk towards 50% when there are few games), and trend since the last update.</p>
+    <div class="card"><table id="monTable"></table></div>
+  </section>
+
+  <!-- SPEED -->
+  <section class="view" id="v-speed">
+    <h2>Speed tiers</h2>
+    <p class="lead">Every Pokémon legal in Reg M-D (Megas on their own row), Level 50. <b>Max</b>: +Spe nature and 32 stat points · <b>Neutral</b>: neutral nature, 32 points · <b>Min</b>: −Spe nature, 0 points (the Trick Room floor) · <b>Scarf</b>: Max ×1.5 with a Choice Scarf (a Mega cannot hold one) · <b>Meta</b>: its most common spread in the pool. Click a column to sort.</p>
+    <div class="card" style="margin-bottom:14px">
+      <div class="row">
+        <input class="txt" id="spdFind" list="spdNames" placeholder="Find a Pokémon…" style="width:220px" autocomplete="off">
+        <datalist id="spdNames"></datalist>
+        <label class="opt" title="Show a line at this speed in the table">Compare a speed <input type="number" id="spdCmp" min="1" max="999" placeholder="e.g. 150"></label>
+        <label class="opt" title="Tailwind doubles speed: ×2 on every speed in the table">Tailwind ×2 <input type="checkbox" id="spdTw"></label>
+        <div class="spacer"></div>
+        <div class="pill-tabs" id="spdScope"><button data-s="all" class="on">All legal</button><button data-s="meta">Used in the meta</button></div>
+      </div>
+      <div id="spdTeam" style="margin-top:10px"></div>
+    </div>
+    <div class="card"><table id="spdTable"></table></div>
+  </section>
+
+  <!-- TEST -->
+  <section class="view" id="v-test">
+    <h2>Test your team against the meta</h2>
+    <p class="lead">Paste your team in Showdown format (Level 50, stat points written as EVs, 66 in total, 32 max per stat), or a vrpastes.com / pokepast.es link. The coach plays it against the most weighted meta teams with open team sheets and reports where you win and lose.</p>
+    <div class="grid2">
+      <div class="card">
+        <textarea id="paste" spellcheck="false" placeholder="https://www.vrpastes.com/…  or a Showdown paste:&#10;&#10;Garchomp @ Choice Scarf&#10;Ability: Rough Skin&#10;Level: 50&#10;EVs: 2 HP / 32 Atk / 32 Spe&#10;Jolly Nature&#10;- Earthquake&#10;- Rock Slide&#10;- Dragon Claw&#10;- Stomping Tantrum&#10;&#10;…"></textarea>
+        <div class="problems" id="problems"></div>
+        <div class="row">
+          <label class="opt">Opponents <input type="number" id="optOpp" value="60" min="10" max="300"></label>
+          <label class="opt">Games each <input type="number" id="optGames" value="12" min="2" max="100" step="2"></label>
+          <div class="spacer"></div>
+          <select id="saved"><option value="">Saved teams…</option></select>
+          <button class="ghost" id="btnSave">Save</button>
+          <button class="primary" id="btnTest">Test vs meta</button>
+        </div>
+        <div id="testJob"></div>
+      </div>
+      <div class="card" id="staticBox"><div class="muted">Type chart and speed tiers appear here once a team is pasted.</div></div>
+    </div>
+    <div id="testResult"></div>
+  </section>
+
+  <!-- MATCHUP -->
+  <section class="view" id="v-matchup">
+    <h2>Matchup analysis</h2>
+    <p class="lead">Paste two teams (Showdown paste or vrpastes / pokepast.es link). Closed team sheets keep their stat points; on an open team sheet (no "EVs" line) each Pokémon gets the spread tournament players use most with the same nature and item, or a standard spread if it was never seen. The coach plays every lead pair of A against every lead pair of B (the AI picks the two in the back), plus games where both sides choose freely.</p>
+    <div class="grid2">
+      <div class="card"><div class="row" style="margin-bottom:6px"><b class="tagA">Team A</b><div class="spacer"></div><button class="ghost" id="muUseTest" style="padding:3px 10px;font-size:12px">Use my team from Test</button></div>
+        <textarea id="muA" spellcheck="false" placeholder="Team A: Showdown paste or link"></textarea></div>
+      <div class="card"><div class="row" style="margin-bottom:6px"><b class="tagB">Team B</b><div class="spacer"></div><button class="ghost" id="muSwap" style="padding:3px 10px;font-size:12px">Swap A ↔ B</button></div>
+        <textarea id="muB" spellcheck="false" placeholder="Team B: Showdown paste or link (open team sheet is fine)"></textarea></div>
+    </div>
+    <div class="card" style="margin-top:14px">
+      <div class="row">
+        <label class="opt" title="Games for each lead pairing (225 pairings with 6 Pokémon each)">Depth <select id="muDepth"><option value="8">Quick (~1,800 games, ~10 s)</option><option value="16" selected>Standard (~3,600 games, ~20 s)</option><option value="40">Deep (~9,000 games, ~1 min)</option></select></label>
+        <div class="spacer"></div><button class="primary" id="btnMatchup">Analyse matchup</button>
+      </div>
+      <div id="muJob"></div>
+    </div>
+    <div id="muResult"></div>
+  </section>
+
+  <!-- EVOLVE -->
+  <section class="view" id="v-evolve">
+    <h2>Evolve your team</h2>
+    <p class="lead">Starting from the team in the Test tab, the coach tries changes taken from what works in the meta (other Pokémon and their common sets, items, moves, natures, stat point spreads and small stat point shifts). Each generation keeps a change only when it raises the win rate against the meta beyond noise.</p>
+    <div class="card">
+      <div class="row">
+        <label class="opt">Generations <input type="number" id="evoGen" value="4" min="1" max="20"></label>
+        <label class="opt">Opponents <input type="number" id="evoOpp" value="30" min="10" max="120"></label>
+        <label class="opt">Changes per generation <input type="number" id="evoCand" value="40" min="10" max="150"></label>
+        <label class="opt">Games for each check <input type="number" id="evoGames" value="16" min="6" max="60" step="2"></label>
+        <div class="spacer"></div>
+        <button class="primary" id="btnEvolve">Evolve</button>
+      </div>
+      <div id="evoJob"></div>
+    </div>
+    <div id="evoResult"></div>
+  </section>
+
+  <!-- SOURCES -->
+  <section class="view" id="v-sources">
+    <h2>Sources &amp; method</h2>
+    <div class="grid2">
+      <div class="card"><h3 style="margin-top:0">Events in the pool</h3><table id="eventTable"></table></div>
+      <div class="card" id="methodBox"></div>
+    </div>
+    <div class="card" id="trainBox" style="margin-top:16px"></div>
+  </section>
+</main>
+
+<div class="overlay" id="overlay"><div class="modal" id="modal"></div></div>
+<div class="toast" id="toast"></div>
+
+<script>
+const $ = s => document.querySelector(s);
+const $$ = s => [...document.querySelectorAll(s)];
+let META = null;
+const pct = (x, d = 1) => x === null || x === undefined ? '–' : (100 * x).toFixed(d) + '%';
+const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const toId = s => String(s).toLowerCase().replace(/[^a-z0-9]/g, '');
+
+function spriteId(sp) {
+  let id = toId(sp);
+  const forms = { 'ninetalesalola': 'ninetales-alola', 'indeedeef': 'indeedee-f', 'basculegionf': 'basculegion-f', 'floetteeternal': 'floette-eternal',
+    'tatsugiristretchy': 'tatsugiri-stretchy', 'tatsugiridroopy': 'tatsugiri-droopy', 'arcaninehisui': 'arcanine-hisui', 'typhlosionhisui': 'typhlosion-hisui',
+    'zoroarkhisui': 'zoroark-hisui', 'goodrahisui': 'goodra-hisui', 'samurotthisui': 'samurott-hisui', 'decidueyehisui': 'decidueye-hisui',
+    'rotomwash': 'rotom-wash', 'rotomheat': 'rotom-heat', 'rotommow': 'rotom-mow', 'lycanrocdusk': 'lycanroc-dusk', 'slowkinggalar': 'slowking-galar',
+    'persianalola': 'persian-alola', 'maushold': 'maushold', 'mausholdfour': 'maushold-four', 'meowsticf': 'meowstic-f', 'taurospaldeablaze': 'tauros-paldeablaze' };
+  if (forms[id]) return forms[id];
+  const mg = id.match(/^(.+?)(mega[xyz]?)$/);  // Charizard-Mega-X -> charizard-megax
+  return mg ? mg[1] + '-' + mg[2] : id;
+}
+function mon(sp, item) {
+  const id = spriteId(sp);
+  return `<span class="mon" title="${esc(sp)}${item ? ' @ ' + esc(item) : ''}"><img loading="lazy" src="https://play.pokemonshowdown.com/sprites/gen5/${id}.png" onerror="this.replaceWith(Object.assign(document.createElement('span'),{className:'fallback',textContent:'${esc(sp).slice(0, 8)}'}))"></span>`;
+}
+const mons = (species, items = []) => `<span class="mons">${species.map((s, i) => mon(s, items[i])).join('')}</span>`;
+function toast(html, ms = 6000) { const t = $('#toast'); t.innerHTML = html; t.classList.add('on'); clearTimeout(t._h); t._h = setTimeout(() => t.classList.remove('on'), ms); }
+function modal(html) { $('#modal').innerHTML = html; $('#overlay').classList.add('on'); }
+$('#overlay').onclick = e => { if (e.target.id === 'overlay') $('#overlay').classList.remove('on'); };
+
+$$('#nav button').forEach(b => b.onclick = () => {
+  $$('#nav button').forEach(x => x.classList.toggle('on', x === b));
+  $$('.view').forEach(v => v.classList.toggle('on', v.id === 'v-' + b.dataset.v));
+});
+
+async function api(url, body) {
+  if (window.VGC_WEB) return WEBAPI.api(url, body);  // phone / web version: answered in the browser
+  const r = await fetch(url, body ? { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) } : {});
+  const j = await r.json();
+  if (!r.ok) throw Object.assign(new Error(j.error || r.statusText), { data: j });
+  return j;
+}
+
+async function runJob(type, payload, box, onDone) {
+  const el = typeof box === 'string' ? $(box) : box;
+  let id;
+  try { id = (await api('/api/jobs', { type, ...payload })).id; }
+  catch (e) { el.innerHTML = `<div class="problems">${esc(e.message)}${e.data?.problems ? '<br>' + e.data.problems.map(esc).join('<br>') : ''}</div>`; return; }
+  const t0 = Date.now();
+  const tick = async () => {
+    const j = await api('/api/jobs/' + id);
+    const secs = Math.round((Date.now() - t0) / 1000);
+    el.innerHTML = `<div class="progress"><i style="width:${(100 * (j.progress || 0)).toFixed(1)}%"></i></div>
+      <div class="row" style="gap:8px"><div class="muted" style="font-size:12px">${esc(j.status === 'queued' ? 'Waiting for another job (' + j.queue_position + ' in line)' : j.message || j.status)} · ${secs}s</div>
+      ${j.status === 'queued' || (j.status === 'running' && !j.cancelled) ? `<button class="ghost" data-cancel="${id}" style="padding:2px 10px;font-size:12px">Cancel</button>` : ''}</div>
+      ${j.log && j.log.length ? `<div class="log">${j.log.map(esc).join('\n')}</div>` : ''}`;
+    const cb = el.querySelector('[data-cancel]');
+    if (cb) cb.onclick = () => { cb.disabled = true; cb.textContent = 'Cancelling...'; api('/api/jobs/' + id + '/cancel', {}); };
+    if (j.status === 'done') { el.innerHTML = ''; onDone(j.result); }
+    else if (j.status === 'cancelled') { el.innerHTML = '<div class="muted" style="font-size:12px">Cancelled.</div>'; }
+    else if (j.status === 'error') { el.innerHTML = `<div class="problems">${esc(j.error)}</div>`; }
+    else setTimeout(tick, 900);
+  };
+  tick();
+}
+
+// ---------------------------------------------------------------- META
+let metaMode = 'sim'; // default view: the simulated ranking
+$$('#metaMode button').forEach(b => b.onclick = () => { metaMode = b.dataset.m; $$('#metaMode button').forEach(x => x.classList.toggle('on', x === b)); renderMeta(); });
+
+async function loadMeta() {
+  META = await api('/api/meta');
+  if (META.pool.temporary) $('#metaLead').innerHTML = `<b style="color:var(--warn)">Temporary pool:</b> Reg ${esc(META.regulation.name)} has ${META.pool.new_events} of ${META.pool.full_after_events} events so far, so the top ${META.pool.carried_over} teams of Reg ${esc(META.pool.previous_regulation)} are still in the pool with a shrinking weight.`;
+  $('#metaInfo').innerHTML = `${META.pool.teams} teams · ${META.events.length} events · ${META.field_players.toLocaleString()} players<br>updated ${esc(META.built)}`;
+  renderMeta(); renderMons(); renderSources(); refreshStatic(); renderTraining().catch(() => {});
+}
+
+function rankDelta(t) {
+  if (t.carryover) return `<span class="chip" title="Temporary: from the previous regulation">Reg ${esc(t.carryover)}</span>`;
+  if (t.is_new) return '<span class="chip new">new</span>';
+  if (!t.prev_rank || t.prev_rank === t.meta_rank) return '<span class="muted">=</span>';
+  const d = t.prev_rank - t.meta_rank;
+  return d > 0 ? `<span class="up">▲${d}</span>` : `<span class="down">▼${-d}</span>`;
+}
+
+function renderMeta() {
+  const box = $('#rankBox');
+  const R = META.ranking;
+  if (metaMode === 'sim') {
+    box.style.display = 'block';
+    const desc = R && R.opponents
+      ? `The top ${R.teams} teams by meta weight, each tested against all ${R.opponents} teams of the pool (${R.games_total.toLocaleString()} games): win rate weighted by each opponent's meta weight.`
+      : R ? `Older ranking: round robin of the top ${R.teams} teams.` : 'No simulated ranking yet.';
+    box.innerHTML = `<div class="row"><div>${desc} ${R?.stale ? '<span class="chip" style="color:var(--warn)">meta updated since this ranking</span>' : ''}</div></div>
+      <div class="row" style="margin-top:10px">
+        <label class="opt" title="How many of the heaviest teams get a place in the ranking">Teams to rank <input type="number" id="rkTeams" value="${R?.teams || 50}" min="5" max="600"></label>
+        <label class="opt" title="Average games per opponent; heavy opponents get more, every opponent at least one">Games per opponent (avg) <input type="number" id="rkGames" value="${R?.games_avg || 2}" min="1" max="20"></label>
+        <span class="muted" id="rkEst" style="font-size:12px"></span><div class="spacer"></div>
+        <button class="${R ? 'ghost' : 'primary'}" id="btnRank">${R ? 'Re-run ranking' : 'Run ranking'}</button></div><div id="rankJob"></div>`;
+    const est = async () => {
+      const q = await api(`/api/rank-plan?teams=${+$('#rkTeams').value}&games=${+$('#rkGames').value}`);
+      const min = q.games / q.games_per_second / 60;
+      $('#rkEst').textContent = `${q.teams} ranked × ${q.opponents} opponents · ${q.games.toLocaleString()} games · about ${min < 1.5 ? Math.max(1, Math.round(min * 60)) + ' s' : min < 90 ? Math.round(min) + ' min' : (min / 60).toFixed(1) + ' h'}`;
+    };
+    $('#rkTeams').oninput = $('#rkGames').oninput = () => { clearTimeout(est.t); est.t = setTimeout(est, 250); };
+    est();
+    $('#btnRank').onclick = () => runJob('rank', { options: { teams: +$('#rkTeams').value, games: +$('#rkGames').value } }, '#rankJob', () => loadMeta());
+    const rows = R ? R.ranking : [];
+    $('#metaTable').innerHTML = `<tr><th>#</th><th>Team</th><th>Archetype</th><th>Origin</th><th class="num">Meta share</th><th class="num">Sim win rate</th></tr>` +
+      rows.map((t, i) => `<tr class="click" data-id="${t.id}"><td>${i + 1}</td><td>${mons(t.species, t.items)}</td><td>${esc(t.label)}</td>
+        <td class="muted">${esc(t.player || '')}${t.rank ? ' · #' + t.rank : ''}<br><span style="font-size:12px">${esc(t.event)}</span></td>
+        <td class="num">${t.share.toFixed(2)}%</td><td class="num wr">${pct(t.win_rate)}</td></tr>`).join('');
+  } else {
+    box.style.display = 'none';
+    $('#metaTable').innerHTML = `<tr><th>#</th><th></th><th>Team</th><th>Archetype</th><th>Origin</th><th class="num">Age</th><th class="num">Meta share</th></tr>` +
+      META.teams.slice(0, 150).map(t => `<tr class="click" data-id="${t.id}"><td>${t.meta_rank}</td><td>${rankDelta(t)}</td><td>${mons(t.species, t.items)}</td>
+        <td>${esc(t.label)}</td><td class="muted">${esc(t.player || '')}${t.rank ? ' · #' + t.rank : ''}${t.record ? ' (' + t.record + ')' : ''}<br><span style="font-size:12px">${esc(t.event)}${t.sources.length > 1 ? ' +' + (t.sources.length - 1) : ''}</span></td>
+        <td class="num muted">${t.age_days}d</td><td class="num"><b>${t.meta_share.toFixed(2)}%</b></td></tr>`).join('');
+  }
+  // a click unfolds the team under its row (6 compact sets); stays open across re-renders
+  $$('#metaTable tr.click').forEach(tr => {
+    const id = tr.dataset.id;
+    if (TEAM_OPEN.has(id)) { tr.classList.add('open'); tr.after(teamDetail(id, tr.children.length)); }
+    tr.onclick = () => {
+      if (TEAM_OPEN.has(id)) {
+        TEAM_OPEN.delete(id); tr.classList.remove('open');
+        const next = tr.nextElementSibling;
+        if (next && next.classList.contains('tdetail')) next.remove();
+      } else { TEAM_OPEN.add(id); tr.classList.add('open'); tr.after(teamDetail(id, tr.children.length)); }
+    };
+  });
+}
+
+const TEAM_OPEN = new Set();
+const STAT_NAMES = { hp: 'HP', atk: 'Atk', def: 'Def', spa: 'SpA', spd: 'SpD', spe: 'Spe' };
+function teamDetail(id, cols) {
+  const full = META.teams.find(x => x.id === id) || (META.ranking?.ranking || []).find(x => x.id === id);
+  const row = document.createElement('tr');
+  row.className = 'tdetail';
+  if (!full) { row.innerHTML = `<td colspan="${cols}" class="muted">This team is no longer in the pool.</td>`; return row; }
+  const sets = full.mons || [];
+  const card = m => {
+    const ev = Object.entries(m.spread || {}).filter(([, v]) => v).map(([k, v]) => `${v} ${STAT_NAMES[k] || k}`).join(' / ');
+    return `<div class="tcard"><div class="top">${mon(m.species, m.item)}<b>${esc(m.species)}</b>
+        <span class="itemline ico">${m.item ? itemIcon(m.item) + esc(m.item) : 'No item'}</span></div>
+      <div class="meta" title="${esc(ev)}">${esc(m.ability || '')}${m.nature ? ' · ' + esc(m.nature) : ''}${ev ? ' · ' + esc(ev) : ''}</div>
+      <div class="mv">${(m.moves || []).map(x => `<span>${typeIcon(x)} ${esc(x)}</span>`).join('')}</div></div>`;
+  };
+  const src = (full.sources || []).map(s => `${esc(s.player || '')} — ${esc(s.event || 'VGCPastes')}${s.rank ? ' #' + s.rank : ''}${s.wins !== undefined && s.wins !== null ? ' (' + s.wins + '-' + s.losses + ')' : ''} <a href="${esc(s.paste_url)}" target="_blank" style="color:var(--accent)">source</a>`).join('<br>');
+  row.innerHTML = `<td colspan="${cols}"><div class="tdet">
+    <div class="thead"><div class="muted">${src}${full.spread_origin && !full.spread_origin.paste ? '<br><span style="font-size:11px">Open team sheet: stat points are not public, the most common spread of each set in the pool is used.</span>' : ''}</div>
+      <div class="spacer"></div><button class="ghost" data-act="copy">Copy paste</button><button class="ghost" data-act="test">Load in Test</button></div>
+    ${sets.length ? `<div class="tgrid">${sets.map(card).join('')}</div>` : `<pre class="paste">${esc(full.paste)}</pre>`}</div></td>`;
+  row.querySelector('[data-act=copy]').onclick = e => { e.stopPropagation(); navigator.clipboard.writeText(full.paste); toast('Showdown paste copied'); };
+  row.querySelector('[data-act=test]').onclick = e => { e.stopPropagation(); $('#paste').value = full.paste; $('#nav button[data-v=test]').click(); refreshStatic(); };
+  return row;
+}
+
+function showTeam(id) {
+  const t = META.teams.find(x => x.id === id) || (META.ranking?.ranking || []).find(x => x.id === id);
+  if (!t) return;
+  const full = META.teams.find(x => x.id === id) || t;
+  modal(`<div class="row"><h2 style="margin:0">${esc(full.label)}</h2><div class="spacer"></div>
+    <button class="ghost" id="mUse">Load in Test</button><button class="ghost" id="mCopy">Copy paste</button></div>
+    <p class="muted">${(full.sources || []).map(s => `${esc(s.player || '')} — ${esc(s.event || 'VGCPastes')}${s.rank ? ' #' + s.rank : ''}${s.wins !== undefined && s.wins !== null ? ' (' + s.wins + '-' + s.losses + ')' : ''} <a href="${esc(s.paste_url)}" target="_blank" style="color:var(--accent)">source</a>`).join('<br>')}</p>
+    ${full.spread_origin && !full.spread_origin.paste ? '<p class="muted" style="font-size:12px">Open team sheet: stat points are not public, so the most common spread of each set in the pool is used.</p>' : ''}
+    <pre class="paste">${esc(full.paste)}</pre>`);
+  $('#mUse').onclick = () => { $('#paste').value = full.paste; $('#overlay').classList.remove('on'); $('#nav button[data-v=test]').click(); refreshStatic(); };
+  $('#mCopy').onclick = () => { navigator.clipboard.writeText(full.paste); toast('Paste copied'); };
+}
+
+// ---------------------------------------------------------------- POKEMON
+// item icon = 24 px slot of Showdown's item sprite sheet (16 per row); move icon = Showdown's type badge
+function itemIcon(name) {
+  const n = ((META.icons || {}).items || {})[name];
+  return n == null ? '' : `<i class="itm" title="${esc(name)}" style="background-position:-${(n % 16) * 24}px -${Math.floor(n / 16) * 24}px"></i>`;
+}
+function typeIcon(move) {
+  const t = ((META.icons || {}).moves || {})[move];
+  return t ? `<img class="typ" src="https://play.pokemonshowdown.com/sprites/types/${t}.png" alt="${t}" title="${t}" onerror="this.remove()">` : '';
+}
+// sortable columns: click a header to sort, click again to reverse (empty values always last)
+let MON_SORT = { k: 'usage', dir: -1 };
+const MON_COLS = [
+  ['species', 'Pokémon', p => p.species, ''],
+  ['usage', 'Pool usage', p => p.weighted_usage, 'num'],
+  ['trend', 'Trend', p => p.prev_weighted_usage == null ? null : p.weighted_usage - p.prev_weighted_usage, 'num'],
+  ['players', 'Players', p => p.field_usage, 'num'],
+  ['last7', 'Last 7 days', p => p.last7_usage, 'num'],
+  ['wr', 'Win rate', p => p.win_rate, 'num'],
+  ['games', 'Games', p => p.games, 'num'],
+];
+function renderMons() {
+  const val = MON_COLS.find(c => c[0] === MON_SORT.k)[2];
+  const list = META.pokemon.slice().sort((a, b) => {
+    const x = val(a), y = val(b);
+    if (x == null || y == null) return (x == null) - (y == null);
+    return (typeof x === 'string' ? x.localeCompare(y) : x - y) * MON_SORT.dir || b.weighted_usage - a.weighted_usage;
+  });
+  $('#monTable').innerHTML = `<tr><th></th>${MON_COLS.map(c => `<th class="sort ${c[3]}${c[0] === MON_SORT.k ? ' on' : ''}" data-k="${c[0]}" title="Sort by ${c[1].toLowerCase()}">${c[1]}${c[0] === MON_SORT.k ? (MON_SORT.dir < 0 ? ' ▾' : ' ▴') : ''}</th>`).join('')}<th>Common items</th><th>Common moves</th></tr>` +
+    list.map(p => {
+      const tr = p.prev_weighted_usage == null ? '' : (p.weighted_usage - p.prev_weighted_usage);
+      return `<tr class="click" data-s="${esc(p.species)}"><td>${mon(p.species)}</td><td>${esc(p.species)}</td><td class="num"><b>${p.weighted_usage.toFixed(1)}%</b></td>
+      <td class="num ${tr > 0.2 ? 'up' : tr < -0.2 ? 'down' : 'muted'}">${tr === '' ? '–' : (tr > 0 ? '+' : '') + tr.toFixed(1)}</td>
+      <td class="num">${p.field_usage.toFixed(1)}%</td><td class="num muted">${p.last7_usage == null ? '–' : p.last7_usage.toFixed(1) + '%'}</td>
+      <td class="num wr ${p.win_rate >= 51 ? 'up' : p.win_rate <= 48.5 ? 'down' : ''}">${p.win_rate.toFixed(1)}%</td><td class="num muted">${p.games.toLocaleString()}</td>
+      <td>${p.items.slice(0, 3).map(i => `<span class="chip ico">${itemIcon(i[0])}${esc(i[0])} ${i[1]}%</span>`).join('')}</td>
+      <td>${p.moves.slice(0, 4).map(i => `<span class="chip ico">${typeIcon(i[0])}${esc(i[0])}</span>`).join('')}</td></tr>`;
+    }).join('');
+  $$('#monTable th.sort').forEach(th => th.onclick = () => {
+    const k = th.dataset.k;
+    MON_SORT = MON_SORT.k === k ? { k, dir: -MON_SORT.dir } : { k, dir: k === 'species' ? 1 : -1 };
+    renderMons();
+  });
+  // click a row: its detail unfolds below it (click again to fold); stays open when the table is re-sorted
+  $$('#monTable tr.click').forEach(tr => {
+    if (MON_OPEN.has(tr.dataset.s)) tr.after(monDetail(tr.dataset.s));
+    tr.onclick = () => {
+      const s = tr.dataset.s;
+      if (MON_OPEN.has(s)) { MON_OPEN.delete(s); tr.classList.remove('open'); tr.nextElementSibling?.classList.contains('detail') && tr.nextElementSibling.remove(); }
+      else { MON_OPEN.add(s); tr.classList.add('open'); tr.after(monDetail(s)); }
+    };
+    tr.classList.toggle('open', MON_OPEN.has(tr.dataset.s));
+  });
+}
+const MON_OPEN = new Set();
+function monDetail(species) {
+  const p = META.pokemon.find(x => x.species === species);
+  const tr = p.prev_weighted_usage == null ? null : p.weighted_usage - p.prev_weighted_usage;
+  const sp = o => Object.entries(o).map(([k, v]) => `${v} ${k.toUpperCase()}`).join(' / ');
+  const tile = (label, value, cls = '') => `<div class="tile"><div class="v ${cls}">${value}</div><div class="l">${label}</div></div>`;
+  const list = (title, rows) => rows.length ? `<div><h3>${title}</h3>${rows.map(i => `<div class="li"><span>${esc(i[0])}</span><span class="muted">${i[1]}%</span></div>`).join('')}</div>` : '';
+  const row = document.createElement('tr');
+  row.className = 'detail';
+  row.innerHTML = `<td colspan="${MON_COLS.length + 3}"><div class="det">
+    <div class="tiles">
+      ${tile('Pool usage', p.weighted_usage.toFixed(1) + '%')}
+      ${tile('Trend', tr == null ? '–' : (tr > 0 ? '+' : '') + tr.toFixed(1), tr > 0.2 ? 'up' : tr < -0.2 ? 'down' : '')}
+      ${tile('Players', p.field_usage.toFixed(1) + '%')}
+      ${tile('Last 7 days', p.last7_usage == null ? '–' : p.last7_usage.toFixed(1) + '%')}
+      ${tile('Win rate', p.win_rate.toFixed(1) + '%', p.win_rate >= 51 ? 'up' : p.win_rate <= 48.5 ? 'down' : '')}
+      ${tile('Games', p.games.toLocaleString())}
+    </div>
+    <div class="detgrid">
+      <div><h3>Items</h3><table class="mini"><tr><th></th><th class="num">Usage</th><th class="num" title="Win rate of the players who brought ${esc(p.species)} with this item (red: below its ${p.win_rate.toFixed(1)}%)">Win rate</th><th class="num">Games</th></tr>
+        ${p.items.map(i => `<tr><td><span class="ico">${itemIcon(i[0])}${esc(i[0])}</span></td><td class="num">${i[1]}%</td>
+          <td class="num ${i[2] != null && i[2] < p.win_rate ? 'down' : ''}">${i[2] == null ? '–' : i[2].toFixed(1) + '%'}</td><td class="num muted">${(i[3] || 0).toLocaleString()}</td></tr>`).join('')}</table>
+        <p class="muted" style="font-size:11px;margin:6px 0 0">Usage: share of the weighted team pool. Win rate: every recorded game of the players who brought this item (shrunk towards 50% like the Pokémon's), red when below the Pokémon's ${p.win_rate.toFixed(1)}%.</p></div>
+      <div><h3>Moves</h3><div class="moves">${p.moves.map(i => `<div class="li"><span class="ico">${typeIcon(i[0])}${esc(i[0])}</span><span class="muted">${i[1]}%</span></div>`).join('')}</div></div>
+      <div>${list('Abilities', p.abilities)}${list('Natures', p.natures)}
+        ${p.spreads.length ? `<h3>Stat points</h3>${p.spreads.map(i => `<div class="li"><span>${esc(sp(i[0]))}</span><span class="muted">${i[1]}%</span></div>`).join('')}` : ''}</div>
+    </div></div></td>`;
+  return row;
+}
+
+// ---------------------------------------------------------------- SPEED TIERS
+let SPEED = null, SPEED_TEAM = null, SPD_SORT = { k: 'max', dir: -1 }, SPD_SCOPE = 'all';
+const SPD_COLS = [  // key, label, value, is a speed (markers can be placed in it), title
+  ['base', 'Base', r => r.base, false, 'Base Speed stat'],
+  ['name', 'Pokémon', r => r.name, false, ''],
+  ['usage', 'Usage', r => r.usage, false, 'Share of the weighted team pool (a Mega: the teams holding its stone)'],
+  ['max', 'Max', r => r.max, true, '+Spe nature, 32 stat points'],
+  ['neutral', 'Neutral', r => r.neutral, true, 'Neutral nature, 32 stat points'],
+  ['min', 'Min', r => r.min, true, '−Spe nature, 0 stat points'],
+  ['scarf', 'Scarf', r => r.scarf, true, '+Spe nature, 32 stat points, Choice Scarf (×1.5)'],
+  ['common', 'Meta', r => r.common ? r.common.speed : null, true, 'Its most common spread and nature in the pool'],
+];
+const twMul = () => $('#spdTw')?.checked ? 2 : 1;
+function spdSprite(r) {
+  const fb = r.base_sprite !== r.sprite ? `if(!this.dataset.f){this.dataset.f=1;this.src='https://play.pokemonshowdown.com/sprites/gen5/${r.base_sprite}.png';return;}` : '';
+  return `<span class="mon" title="${esc(r.name)}"><img loading="lazy" src="https://play.pokemonshowdown.com/sprites/gen5/${r.sprite}.png" onerror="${fb}this.replaceWith(Object.assign(document.createElement('span'),{className:'fallback',textContent:'${esc(r.name).slice(0, 8)}'}))"></span>`;
+}
+async function loadSpeed() {
+  SPEED = await api('/api/speed');
+  $('#spdNames').innerHTML = SPEED.rows.map(r => `<option value="${esc(r.name)}">`).join('');
+  renderSpeed();
+}
+// your team (from the Test tab): its real speed with its own nature, stat points and item
+function teamSpeeds() {
+  return (SPEED_TEAM || []).map(m => {
+    const scarf = m.item === 'Choice Scarf';
+    return { name: m.form, species: m.species, item: m.item, nature: m.nature, sp: m.spe_sp, speed: m.stats.spe, eff: scarf ? Math.floor(m.stats.spe * 1.5) : m.stats.spe, scarf };
+  });
+}
+function renderSpeed() {
+  if (!SPEED) return;
+  document.documentElement.style.setProperty('--hdr', document.querySelector('header').offsetHeight + 'px');
+  const tw = twMul();
+  const col = SPD_COLS.find(c => c[0] === SPD_SORT.k), val = col[2];
+  const team = teamSpeeds(), mine = new Set(team.map(t => t.name));
+  let rows = SPEED.rows.filter(r => SPD_SCOPE === 'all' || r.usage > 0 || mine.has(r.name));
+  rows.sort((a, b) => {
+    const x = val(a), y = val(b);
+    if (x == null || y == null) return (x == null) - (y == null) || b.max - a.max;
+    return (typeof x === 'string' ? x.localeCompare(y) : x - y) * SPD_SORT.dir || (b.usage || 0) - (a.usage || 0) || a.name.localeCompare(b.name);
+  });
+  // markers: your Pokémon at their real speed, and the speed typed in "Compare", placed in the sorted speed column
+  const markers = [];
+  if (col[3]) {
+    for (const t of team) markers.push({ v: t.eff, html: `${t.name}${t.scarf ? ' (Scarf)' : ''} · ${t.nature || 'Serious'} ${t.sp} Spe`, cls: '' });
+    const c = +$('#spdCmp').value;
+    if (c > 0) markers.push({ v: c, html: 'Compared speed', cls: 'cmp' });
+  }
+  const sv = r => { const x = val(r); return x == null ? null : x * tw; };
+  const placeBefore = r => { const x = sv(r); return x == null ? -1 : x; };
+  const ms = markers.map(m => ({ ...m, v: m.v * (m.cls ? 1 : tw) })).sort((a, b) => SPD_SORT.dir < 0 ? b.v - a.v : a.v - b.v);
+  const cell = (r, k, x) => `<td class="v${SPD_SORT.k === k ? ' key' : ''}">${x == null ? '–' : x * tw}</td>`;
+  let html = `<tr>${SPD_COLS.map(c => `<th class="sort ${c[0] === 'name' ? '' : 'num'}${c[0] === SPD_SORT.k ? ' on' : ''}" data-k="${c[0]}" title="${esc(c[4] || 'Sort')}">${c[1]}${c[0] === SPD_SORT.k ? (SPD_SORT.dir < 0 ? ' ▾' : ' ▴') : ''}</th>`).join('')}<th class="num" title="Share of its sets holding a Choice Scarf">Scarf use</th></tr>`;
+  let g = 0, prev, mi = 0;
+  const desc = SPD_SORT.dir < 0;
+  const markerRow = m => `<tr class="marker ${m.cls}"><td class="v">▶</td><td colspan="${SPD_COLS.length}">${esc(m.html)}: <b>${m.v}</b>${tw > 1 && !m.cls ? ' (Tailwind)' : ''}</td></tr>`;
+  for (const r of rows) {
+    const x = placeBefore(r);
+    while (mi < ms.length && x >= 0 && (desc ? ms[mi].v > x : ms[mi].v < x)) html += markerRow(ms[mi++]);
+    if (x !== prev) { g ^= 1; prev = x; }
+    const ty = (r.types || []).map(t => `<img class="typ" style="width:32px;height:14px;vertical-align:-2px" src="https://play.pokemonshowdown.com/sprites/types/${t}.png" alt="${t}">`).join(' ');
+    html += `<tr class="${g ? 'g1' : ''}${mine.has(r.name) ? ' mine' : ''}" data-n="${esc(r.name)}">
+      <td class="v${SPD_SORT.k === 'base' ? ' key' : ''}">${r.base}</td>
+      <td><span class="ico">${spdSprite(r)}<span>${esc(r.name)}${r.mega ? '<span class="mbadge">Mega</span>' : ''}${mine.has(r.name) ? ' <b>(yours)</b>' : ''}<br>${ty}</span></span></td>
+      <td class="v${SPD_SORT.k === 'usage' ? ' key' : ''}">${r.usage ? r.usage.toFixed(1) + '%' : ''}</td>
+      ${cell(r, 'max', r.max)}${cell(r, 'neutral', r.neutral)}${cell(r, 'min', r.min)}${cell(r, 'scarf', r.scarf)}
+      <td class="v${SPD_SORT.k === 'common' ? ' key' : ''}" title="${r.common ? esc(r.common.nature + ', ' + r.common.sp + ' Spe') : ''}">${r.common ? r.common.speed * tw : ''}</td>
+      <td class="v">${r.scarf_use ? r.scarf_use + '%' : ''}</td></tr>`;
+  }
+  while (mi < ms.length) html += markerRow(ms[mi++]);
+  $('#spdTable').innerHTML = html;
+  $$('#spdTable th.sort').forEach(th => th.onclick = () => {
+    const k = th.dataset.k;
+    SPD_SORT = SPD_SORT.k === k ? { k, dir: -SPD_SORT.dir } : { k, dir: k === 'name' ? 1 : -1 };
+    renderSpeed();
+  });
+  // your team: real speed, and the share of the meta (by usage, at its common spread) it outspeeds
+  const metaRows = SPEED.rows.filter(r => r.usage > 0 && r.common);
+  const tot = metaRows.reduce((a, r) => a + r.usage, 0);
+  $('#spdTeam').innerHTML = team.length ? `<div class="muted" style="font-size:12px;margin-bottom:6px">Your team from the Test tab (click to find it). Outspeeds: share of the meta's usage it is faster than, each at its most common spread${tw > 1 ? ', both under Tailwind' : ''}.</div>
+    <div class="spdteam">${team.map(t => {
+      const faster = metaRows.reduce((a, r) => a + (t.eff > r.common.speed ? r.usage : 0), 0);
+      const row = SPEED.rows.find(r => r.name === t.name);
+      return `<div class="tile" data-n="${esc(t.name)}">${row ? spdSprite(row) : mon(t.name)}<span>${esc(t.name)}${t.scarf ? ' <span class="chip">Scarf</span>' : ''}<br><b>${t.eff * tw}</b> <span class="muted">· outspeeds ${tot ? Math.round(100 * faster / tot) : 0}%</span></span></div>`;
+    }).join('')}</div>` : `<div class="muted" style="font-size:12px">Paste a team in the Test tab to see where your Pokémon land.</div>`;
+  $$('#spdTeam .tile').forEach(el => el.onclick = () => spdFind(el.dataset.n));
+}
+function spdFind(name) {
+  if (!SPEED) return;
+  const r = SPEED.rows.find(x => x.name.toLowerCase() === String(name).trim().toLowerCase());
+  if (!r) return;
+  if (SPD_SCOPE === 'meta' && !(r.usage > 0)) { SPD_SCOPE = 'all'; $$('#spdScope button').forEach(b => b.classList.toggle('on', b.dataset.s === 'all')); renderSpeed(); }
+  const tr = [...$$('#spdTable tr[data-n]')].find(x => x.dataset.n === r.name);
+  if (!tr) return;
+  tr.scrollIntoView({ block: 'center' });
+  tr.classList.remove('flash'); void tr.offsetWidth; tr.classList.add('flash');
+}
+$('#spdFind').onchange = $('#spdFind').onkeydown = e => { if (e.type === 'change' || e.key === 'Enter') spdFind($('#spdFind').value); };
+$('#spdCmp').oninput = () => renderSpeed();
+$('#spdTw').onchange = () => renderSpeed();
+$$('#spdScope button').forEach(b => b.onclick = () => { SPD_SCOPE = b.dataset.s; $$('#spdScope button').forEach(x => x.classList.toggle('on', x === b)); renderSpeed(); });
+$('#nav button[data-v=speed]').addEventListener('click', () => { if (!SPEED) loadSpeed(); });
+
+// ---------------------------------------------------------------- MATCHUP
+$('#muA').value = localStorage.getItem('vgccoach.muA') || '';
+$('#muB').value = localStorage.getItem('vgccoach.muB') || '';
+$('#muA').oninput = () => localStorage.setItem('vgccoach.muA', $('#muA').value);
+$('#muB').oninput = () => localStorage.setItem('vgccoach.muB', $('#muB').value);
+$('#muUseTest').onclick = () => { $('#muA').value = $('#paste').value; $('#muA').oninput(); };
+$('#muSwap').onclick = () => { const a = $('#muA').value; $('#muA').value = $('#muB').value; $('#muB').value = a; $('#muA').oninput(); $('#muB').oninput(); };
+$('#btnMatchup').onclick = () => {
+  const a = $('#muA').value.trim(), b = $('#muB').value.trim();
+  if (!a || !b) return toast('Paste both teams first');
+  $('#muResult').innerHTML = '';
+  runJob('matchup', { input: { a, b }, options: { games: +$('#muDepth').value } }, '#muJob', renderMatchup);
+};
+const muHeat = w => { const x = Math.max(0, Math.min(1, w)); const g = x >= 0.5 ? (x - 0.5) * 2 : 0, r = x < 0.5 ? (0.5 - x) * 2 : 0;
+  return `background: rgba(${r ? '255,107,107' : '62,207,142'},${(0.12 + 0.55 * (r || g)).toFixed(2)})`; };
+const pp = x => x == null ? '–' : (100 * x).toFixed(0) + '%';
+function renderMatchup(R) {
+  const L = ['A', 'B'], tag = t => `<b class="tag${L[t]}">${L[t]}</b>`;
+  const team = t => R.teams[t];
+  const leadRows = (t, rows) => rows.map(l => `<tr><td>${mons(l.lead)}</td><td class="num"><b>${pp(l.mean)}</b></td><td class="num">${pp(l.vs_optimal)}</td>
+    <td>${mons(l.worst.lead)} <span class="${l.worst.win < 0.4 ? 'down' : ''}">${pp(l.worst.win)}</span></td>
+    <td>${l.backs[0] && l.backs[0].mons.length ? mons(l.backs[0].mons) + ' <span class="muted">' + pp(l.backs[0].win) + '</span>' : ''}</td>
+    <td class="num muted">${l.optimal_share >= 0.005 ? pp(l.optimal_share) : ''}</td><td class="num muted">${l.natural_share >= 0.005 ? pp(l.natural_share) : ''}</td></tr>`).join('');
+  const leadHead = `<tr><th>Lead</th><th class="num" title="Average win rate against every lead of the other team">Avg</th><th class="num" title="Win rate against the other team's optimal lead mix">vs best mix</th><th title="Their best reply to this lead">Their best reply</th><th title="The back two the AI brings most with this lead, and its win rate">Usual back</th><th class="num" title="Share of this lead in the optimal lead mix">Mix</th><th class="num" title="How often the AI leads this when it chooses freely">AI</th></tr>`;
+  const leadBox = t => `<div class="card"><h3 style="margin-top:0">${tag(t)} Top 5 leads</h3><table class="mu-t">${leadHead}${leadRows(t, R.leads[t].slice(0, 5))}</table>
+    <h3>${tag(t)} Worst 5 leads</h3><table class="mu-t">${leadHead}${leadRows(t, R.leads[t].slice(-5).reverse())}</table></div>`;
+  const monBox = t => `<div class="card"><h3 style="margin-top:0">${tag(t)} Pokémon</h3><table class="mu-t"><tr><th></th><th>Set</th><th class="num" title="Speed (Mega form, Choice Scarf included)">Spe</th>
+    <th class="num" title="How often the AI brings it when it chooses freely">Brought</th><th class="num" title="Win rate when it is in the four / when it is left out (forced-lead games)">Win in / out</th>
+    <th class="num" title="Win rate points gained when it plays instead of an average teammate (regression on who was brought, partners and opponents accounted for)">Value</th><th class="num" title="KOs per game it plays">KOs</th><th class="num" title="Foe HP removed per game it plays (1 = a full Pokémon)">Damage</th><th class="num" title="Still standing at the end of the games it plays">Survives</th></tr>
+    ${R.mons[t].map(m => `<tr><td>${mon(m.form, m.item)}</td><td><b>${esc(m.species)}</b> <span class="muted">@ ${esc(m.item || 'no item')}</span><br><span class="muted" style="font-size:11.5px">${esc(m.roles.join(' · '))}</span></td>
+      <td class="num">${m.speed}${m.scarf ? '<span class="muted" title="Choice Scarf"> S</span>' : ''}</td><td class="num">${pp(m.bring_rate)}</td>
+      <td class="num">${pp(m.win_brought)} / ${m.always ? '<span class="muted" title="Never left out">–</span>' : pp(m.win_left)}</td>
+      <td class="num wr ${m.impact > 0.03 ? 'up' : m.impact < -0.03 ? 'down' : ''}">${(m.impact > 0 ? '+' : '') + (100 * m.impact).toFixed(0)}</td>
+      <td class="num">${m.kos.toFixed(2)}</td><td class="num">${pp(m.dmg)}</td><td class="num">${pp(m.survival)}</td></tr>`).join('')}</table></div>`;
+  const filled = R.teams.map((t, i) => t.filled.length ? `<div style="font-size:12px" class="muted">${tag(i)} stat points filled in: ${t.filled.map(f => `${esc(f.species)} (${esc(f.nature)}${f.item ? ', ' + esc(f.item) : ''}): ${esc(f.spread)} — ${esc(f.origin)}`).join('; ')}</div>` : '').join('');
+  const problems = R.teams.map((t, i) => t.problems.length ? `<div class="problems">${tag(i)} not legal in Reg M-D: ${t.problems.map(esc).join('; ')}</div>` : '').join('');
+  const fav = R.win.optimal;
+  const M = R.matrix;
+  $('#muResult').innerHTML = `<div class="card" style="margin-top:14px">
+      <h3 style="margin-top:0">Verdict</h3><div style="font-size:16px">${esc(R.keys.verdict)}</div>
+      <div class="mu-big">
+        <div class="tile"><div class="v ${fav >= 0.52 ? 'up' : fav <= 0.48 ? 'down' : ''}">${pp(fav)}</div><div class="l">A win rate, both sides on their best lead mix</div></div>
+        <div class="tile"><div class="v">${pp(R.win.average_leads)}</div><div class="l">A win rate, all lead pairings equally</div></div>
+        <div class="tile"><div class="v">${pp(R.win.free_play)}</div><div class="l">A win rate when the AI chooses freely</div></div>
+      </div>
+      <div class="muted" style="font-size:12px">${R.games.total.toLocaleString()} games: ${R.games.pairings} lead pairings × ${R.games.per_pairing}, plus ${R.games.free_play} free games. The AI's free choices vary little from game to game, so the best-lead-mix figure is the one to trust.</div>
+      ${filled}${problems}
+    </div>
+    <div class="grid2" style="margin-top:14px">
+      ${[0, 1].map(t => `<div class="card"><h3 style="margin-top:0">${tag(t)} Keys</h3><ul class="mu-keys">${R.keys.teams[t].map(k => `<li>${esc(k)}</li>`).join('')}</ul></div>`).join('')}
+    </div>
+    <div class="card" style="margin-top:14px"><h3 style="margin-top:0">Speed</h3>
+      <div class="mu-speed">${R.speed.map(s => `<span class="chip ico">${mon(s.species)}<b class="tag${L[s.team]}">${s.speed}</b>${s.scarf ? ' Scarf' : ''}</span>`).join('')}</div>
+      <ul class="mu-keys">${R.keys.speed.map(k => `<li>${esc(k)}</li>`).join('')}</ul></div>
+    <div class="grid2" style="margin-top:14px">${leadBox(0)}${leadBox(1)}</div>
+    <div class="grid2" style="margin-top:14px">${monBox(0)}${monBox(1)}</div>
+    <div class="card" style="margin-top:14px"><details><summary style="cursor:pointer"><b>Lead matrix</b> <span class="muted">(A win rate for each lead of A, rows, against each lead of B, columns)</span></summary>
+      <div style="overflow:auto;margin-top:10px"><table class="mu-matrix"><tr><th></th>${M.b.map(l => `<th>${mons(l)}</th>`).join('')}</tr>
+      ${M.a.map((l, i) => `<tr><th>${mons(l)}</th>${M.m[i].map(w => `<td style="${muHeat(w)}">${(100 * w).toFixed(0)}</td>`).join('')}</tr>`).join('')}</table></div></details></div>`;
+}
+
+// ---------------------------------------------------------------- SOURCES
+function renderSources() {
+  $('#eventTable').innerHTML = `<tr><th>Date</th><th>Event</th><th class="num">Players</th><th class="num">Weight now</th></tr>` +
+    META.events.map(e => `<tr><td class="muted">${esc(e.date)}</td><td>${esc(e.name)} ${e.is_new ? '<span class="chip new">new</span>' : ''}<br><span class="muted" style="font-size:12px">${esc(e.source)} · ${e.kind} · top ${e.top_teams}</span></td>
+      <td class="num">${e.players}</td><td class="num">${pct(e.recency, 0)}</td></tr>`).join('');
+  const W = META.weighting;
+  const OB = META.official_bonus || { mode: 'fixed', value: W.official_bonus };
+  $('#methodBox').innerHTML = `<h3 style="margin-top:0">How the pool is built</h3>
+    <p>Regulation ${esc(META.regulation.name)}: ${esc(META.regulation.start)} → ${esc(META.regulation.end)}. <b>Update meta</b> looks for new events on its own: official events on pokedata.ovh (RK9 team lists), Victory Road circuit events, and online events on Limitless (the ones LabMaus lists) with “${esc(META.regulation.name)}” in the title and at least 100 players. Then it re-reads the VGCPastes repository. Finished events are cached, so an update only downloads what is new.</p>
+    <p><b>Team weight</b> = event size (log scale, ×${OB.value} for official events) × placement (1st 1.00 → 32nd 0.25) × run record × success of its Pokémon × recency.</p>
+    <p><b>Official vs online.</b> Online events are partly labs where players try teams; at official events everyone plays their best team. So an official result counts <b>×${OB.value}</b>, for teams and for Pokémon success.
+    ${OB.mode === 'auto' ? `This is measured: predicting the ${OB.games.toLocaleString()} games of the official events from Pokémon results, one official result was worth <b>${OB.measured}</b> online results (and ${OB.online_side} when predicting online games). Blended with a prior of ${OB.prior} because there ${OB.official_events === 1 ? 'is only 1 official event' : 'are only ' + OB.official_events + ' official events'} so far, kept between 1.5 and 4; recomputed by <b>Update meta</b>.
+    Online top 32s are more experimental: ${pct(OB.rare_slots.online)} of their team slots are Pokémon that are rare (&lt;2%) in official top 32s, against ${pct(OB.rare_slots.official)} the other way round, and 32 online top teams use ${OB.distinct.online.toFixed(0)} different Pokémon against ${OB.distinct.official} for 32 official ones.` : OB.mode === 'prior' ? `Default value: there is no official ${esc(META.regulation.name)} event in the pool yet to measure it on. It is measured again by <b>Update meta</b> once one is played.` : `Fixed in config.json.`}</p>
+    ${(META.excluded_events || []).length ? `<p><b>Left out</b>: ${META.excluded_events.map(e => esc(e.pattern) + ' (' + esc(e.why) + ')').join('; ')}. Set in config.json → sources.exclude_events.</p>` : ''}
+    <p><b>Recency</b>: a result loses half its weight every ${W.half_life_days} days. Teams never leave the pool because of age, their weight just keeps shrinking: new teams that do well climb on their own and teams nobody plays any more fade out.</p>
+    <p><b>New regulation</b>: teams are only removed when the format changes. The best teams of the previous regulation are then kept as a <i>temporary pool</i>, with a weight that shrinks as the new regulation's first events come in, and they leave once it has ${META.pool.full_after_events} events. To switch, edit <code>regulation</code> and <code>format</code> in config.json and set <code>previous</code> to the old regulation's name.</p>
+    <p><b>Pokémon success</b>: recency-weighted win rate of every player who brought it, over all ${META.field_players.toLocaleString()} players recorded (not only the top cut), shrunk towards 50% with ${W.prior_games} virtual games.</p>
+    <p><b>VGCPastes</b> teams count ${W.vgcpastes_no_result} (${W.vgcpastes_with_result} with a noted result) before the success factor. They also give exact stat points to tournament teams, whose open team sheets hide them.</p>
+    <h3>The simulator</h3>
+    <p>Games are played by the Pokémon Showdown engine (format gen9championsvgc2026regmd) with a heuristic doubles AI: it brings 4 of 6 from the matchup, estimates damage for every move and target, values KOs, speed order, Protect, Fake Out, Tailwind, Trick Room, redirection, sleep, burns and spread moves hitting its partner, then plays out the turn in its head for its best pairs of actions against the foe's likeliest choices (speed order, Protect, Fake Out, redirection, KOs before moving), and picks with a bit of randomness. Win rates are comparisons between teams played by the same AI, not a prediction against human players.</p>
+    <p class="muted">Pool: ${META.pool.teams} teams${META.pool.carried_over ? ` (${META.pool.carried_over} temporary from Reg ${esc(META.pool.previous_regulation)})` : ''}. Data collected ${esc(META.generated)}.</p>`;
+}
+
+// ---------------------------------------------------------------- AI training
+let trainTimer = null;
+async function renderTraining() {
+  const r = await api('/api/training');
+  const st = r.status, run = (st && st.session && st.session.running) || r.running_here;
+  const c0 = st?.baseline_check, c1 = st?.current_check;
+  const fmtCheck = c => c ? `${pct(c.accuracy)} right · log-loss ${c.log_loss.toFixed(4)}` : '–';
+  const changed = st ? Object.keys(st.defaults || {}).filter(k => st.params && st.params[k] !== st.defaults[k]) : [];
+  $('#trainBox').innerHTML = `<div class="row"><h3 style="margin:0">AI training</h3><div class="spacer"></div>
+      ${r.web ? '<span class="muted" style="font-size:12px">Training runs on the PC app; its result comes here with “Publish to phone”.</span>' : run ? `<span class="chip" style="color:var(--good)">running</span> <button class="ghost" id="trStop">Stop</button>`
+            : `<label class="opt">Hours <input type="number" id="trHours" value="8" min="0.5" max="24" step="0.5"></label><button class="primary" id="trStart">Train the AI</button>`}</div>
+    <p class="muted" style="margin:8px 0">Every game pair (same teams swapped, same luck) opposes two versions of the AI that differ on <i>all</i> its weights at once, and moves each weight a little towards the version that won: no game is wasted. Every 20 minutes the average of those weights must beat the saved AI clearly <i>and</i> predict the ${st?.current_check?.matches?.toLocaleString() || '1,500'} real tournament matches at least as well before it is saved. It uses every core: leave it running overnight (or run <code>train.cmd</code>). A stopped session resumes where it was. The app uses the improved AI as soon as it is saved.</p>
+    ${st ? `<table>
+      <tr><td>Sessions</td><td class="num">${st.sessions}</td><td>Game pairs</td><td class="num">${(st.total_pairs || 0).toLocaleString()}</td><td>Checks / kept</td><td class="num">${st.total_iterations.toLocaleString()} / <b>${st.total_accepted}</b></td></tr>
+      <tr><td colspan="2">Real matches, before training</td><td colspan="4">${fmtCheck(c0)}</td></tr>
+      <tr><td colspan="2">Real matches, now</td><td colspan="4"><b>${fmtCheck(c1)}</b> <span class="muted">(coin flip: 50% · ${Math.log(2).toFixed(4)})</span></td></tr>
+      <tr><td colspan="2">Last update</td><td colspan="4" class="muted">${esc(st.updated || '')}${st.session?.ends && run ? ' · ends ' + esc(st.session.ends) : ''}</td></tr></table>
+      ${st.last ? `<div class="log">${esc(st.last)}${r.log.length ? '\n' + r.log.slice(-6).map(esc).join('\n') : ''}</div>` : ''}
+      ${changed.length ? `<h3>Tuned settings</h3>${changed.map(k => `<span class="chip">${esc(k)} ${st.defaults[k]} → <b>${st.params[k]}</b></span>`).join('')}` : ''}
+      ${st.history.length ? `<h3>Kept changes</h3>${st.history.slice(-8).reverse().map(h => `<div class="muted" style="font-size:12px">${h.pairs ? 'Check' : 'Try'} #${h.iteration} · beat the previous AI ${pct(h.duel)} · ${esc(h.changed.join(', '))}</div>`).join('')}` : ''}`
+      : '<p class="muted">Not trained yet.</p>'}`;
+  if (r.web) return;
+  if (run) { $('#trStop').onclick = async () => { await api('/api/training', { action: 'stop' }); renderTraining(); }; }
+  else $('#trStart').onclick = async () => { await api('/api/training', { action: 'start', hours: +$('#trHours').value }); setTimeout(renderTraining, 1500); };
+  clearTimeout(trainTimer);
+  if (run) trainTimer = setTimeout(renderTraining, 15000);
+}
+
+// ---------------------------------------------------------------- update
+if (window.VGC_WEB) $('#btnPublish').remove();
+else $('#btnPublish').onclick = () => {
+  const box = document.createElement('div');
+  modal('<h2>Publish to phone</h2><p class="muted">Takes the changes made on GitHub (meta updates, edits from your phone), then sends this PC\'s data, trained AI and code. GitHub rebuilds the phone app in 2 to 3 minutes.</p>');
+  $('#modal').appendChild(box);
+  runJob('publish', {}, box, r => { box.innerHTML = `<p class="up">${esc(r.message)}</p>`; });
+};
+$('#btnUpdate').onclick = () => {
+  if (window.VGC_WEB) return modal(`<h2>Updating the meta</h2><p>On the phone app the meta is updated on GitHub: every morning on its own, or now with <b>Run workflow</b> on the “Update meta” page${window.VGC_WEB.repo ? ` (<a style="color:var(--accent)" target="_blank" href="https://github.com/${esc(window.VGC_WEB.repo)}/actions/workflows/update-meta.yml">open it</a>)` : ''}. The new data appears here a few minutes later.</p><p class="muted">This version: ${esc(window.VGC_WEB.version)} · meta built ${esc(META?.built || '')}</p>`);
+  const btn = $('#btnUpdate'); btn.disabled = true; btn.textContent = 'Updating…';
+  const box = document.createElement('div');
+  modal('<h2>Updating the meta</h2><p class="muted">Looking for new tournaments, downloading their team lists and re-weighting the pool.</p>');
+  $('#modal').appendChild(box);
+  runJob('update', {}, box, async r => {
+    btn.disabled = false; btn.textContent = 'Update meta';
+    await loadMeta();
+    $('#modal').innerHTML = `<h2>Meta updated</h2>
+      <p>${r.new_events.length ? `<b>${r.new_events.length} new event(s):</b><br>${r.new_events.map(esc).join('<br>')}` : 'No new event since the last update.'}</p>
+      <p>${r.after.pool.teams} teams in the pool (${r.new_teams} new). Weights now reflect today's date.</p>
+      ${r.after.pool.temporary ? `<p class="muted">Temporary pool: ${r.after.pool.carried_over} top teams from Reg ${esc(r.after.pool.previous_regulation)} are kept until Reg ${esc(META.regulation.name)} has ${r.after.pool.full_after_events} events (${r.after.pool.new_events} so far).</p>` : ''}
+      ${META.ranking ? '<p class="muted">The simulated ranking was made on the previous pool: re-run it in Meta → By simulated win rate.</p>' : ''}`;
+  });
+  setTimeout(() => { if (btn.disabled) { /* keep modal */ } }, 0);
+};
+
+// ---------------------------------------------------------------- TEST
+const SAVE_KEY = 'vgccoach.teams';
+function savedTeams() { try { return JSON.parse(localStorage.getItem(SAVE_KEY)) || {}; } catch { return {}; } }
+function renderSaved() { const s = savedTeams(); $('#saved').innerHTML = '<option value="">Saved teams…</option>' + Object.keys(s).map(k => `<option>${esc(k)}</option>`).join(''); }
+$('#saved').onchange = () => { const s = savedTeams(); if (s[$('#saved').value]) { $('#paste').value = s[$('#saved').value]; refreshStatic(); } };
+$('#btnSave').onclick = () => { const name = prompt('Name for this team'); if (!name) return; const s = savedTeams(); s[name] = $('#paste').value; localStorage.setItem(SAVE_KEY, JSON.stringify(s)); renderSaved(); };
+$('#paste').value = localStorage.getItem('vgccoach.current') || '';
+let staticTimer;
+$('#paste').oninput = () => { localStorage.setItem('vgccoach.current', $('#paste').value); clearTimeout(staticTimer); staticTimer = setTimeout(refreshStatic, 500); };
+
+async function refreshStatic() {
+  const paste = $('#paste').value.trim();
+  if (!paste) return;
+  const r = await api('/api/validate', { paste });
+  if (r.paste && r.source && r.source !== 'paste') {  // a link: show the team it points to
+    $('#paste').value = r.paste; localStorage.setItem('vgccoach.current', r.paste);
+    toast(`Imported ${esc(r.title || 'team')} from the link${r.hasStatPoints ? '' : ' (no stat points shared: common meta spreads will be used)'}`);
+  }
+  $('#problems').innerHTML = r.problems.length ? r.problems.map(esc).join('<br>') : '<span class="up">Legal in Reg M-D</span>';
+  if (r.static) { renderStatic(r.static, $('#staticBox')); SPEED_TEAM = r.static.mons; if (SPEED) renderSpeed(); }
+}
+
+function renderStatic(S, el) {
+  const cls = m => m >= 4 ? 'c4' : m >= 2 ? 'c2' : m === 0 ? 'c0' : m <= 0.25 ? 'c025' : m < 1 ? 'c05' : '';
+  const lbl = m => m === 1 ? '' : m === 0 ? '0' : m >= 1 ? '×' + m : '½'.repeat(m === 0.5 ? 1 : 2);
+  const rows = S.defensive.filter(r => r.weak || r.resist || r.immune);
+  const tiers = S.speed_tiers;
+  el.innerHTML = `<h3 style="margin-top:0">Defensive type chart</h3>
+    <table class="heat"><tr><th>Type</th>${S.mons.map(m => `<th>${mon(m.form)}</th>`).join('')}<th class="num">Weak</th><th class="num">Resist</th></tr>
+    ${rows.map(r => `<tr><td>${r.type}</td>${r.mons.map(m => `<td class="cell ${cls(m)}">${lbl(m)}</td>`).join('')}
+      <td class="num ${r.weak >= 3 ? 'down' : ''}">${r.weak}</td><td class="num">${r.resist + r.immune}</td></tr>`).join('')}</table>
+    <h3>Speed tiers (your Pokémon vs the meta's most common spreads)</h3>
+    <div style="max-height:260px; overflow:auto"><table>${tiers.map(t => `<tr style="${t.mine ? 'background:#1d2a44' : ''}"><td>${mon(t.species)}</td><td>${esc(t.species)}${t.scarf ? ' <span class="chip">Scarf ×1.5</span>' : ''}${t.mine ? ' <b>(yours)</b>' : ''}</td><td class="num">${t.speed}</td><td class="num muted">${t.usage ? t.usage.toFixed(1) + '%' : ''}</td></tr>`).join('')}</table></div>`;
+}
+
+$('#btnTest').onclick = () => {
+  const paste = $('#paste').value.trim();
+  if (!paste) return toast('Paste a team first');
+  $('#testResult').innerHTML = '';
+  runJob('test', { paste, options: { opponents: +$('#optOpp').value, games: +$('#optGames').value } }, '#testJob', r => renderTest(r));
+};
+
+function renderTest(r) {
+  const col = x => x >= 0.55 ? 'up' : x <= 0.45 ? 'down' : '';
+  const worst = r.matchups.slice(0, 12), best = r.matchups.slice(-8).reverse();
+  const row = m => `<tr class="click" data-id="${m.id}"><td>${mons(m.species, m.items)}</td><td>${esc(m.label)}<br><span class="muted" style="font-size:12px">meta #${m.meta_rank} · ${m.share.toFixed(2)}%</span></td><td class="num wr ${col(m.win_rate)}">${pct(m.win_rate, 0)}</td></tr>`;
+  $('#testResult').innerHTML = `
+    <div class="grid3" style="margin-top:16px">
+      <div class="card"><div class="muted">Win rate vs the meta (weighted)</div><div class="big ${col(r.win_rate)}">${pct(r.win_rate)}</div>
+        <div class="muted">${r.games.toLocaleString()} games vs ${r.opponents} teams · unweighted ${pct(r.unweighted_win_rate)} · 95% CI ${pct(r.ci95[0])}–${pct(r.ci95[1])}</div></div>
+      <div class="card"><div class="muted" style="margin-bottom:6px">Your Pokémon</div><table>${r.mons.map(m => `<tr><td>${mon(m.species)}</td><td>${esc(m.species)}</td>
+        <td class="num" title="brought">${pct(m.bring_rate, 0)}</td><td class="num muted" title="lead">${pct(m.lead_rate, 0)} lead</td><td class="num wr ${col(m.win_rate_brought)}" title="win rate when brought">${pct(m.win_rate_brought, 0)}</td></tr>`).join('')}</table>
+        <div class="muted" style="font-size:12px">brought · led · win rate when brought</div></div>
+      <div class="card"><div class="muted" style="margin-bottom:6px">By archetype</div><table>${r.by_archetype.slice(0, 9).map(a => `<tr><td>${esc(a.tag)}</td><td class="num muted">${pct(a.share, 0)} of meta</td>
+        <td style="width:90px"><div class="bar"><i style="width:${100 * a.win_rate}%; background:${a.win_rate >= .5 ? 'var(--good)' : 'var(--bad)'}"></i></div></td><td class="num wr">${pct(a.win_rate, 0)}</td></tr>`).join('')}</table></div>
+    </div>
+    <div class="grid2" style="margin-top:16px">
+      <div class="card"><h3 style="margin-top:0">Hardest matchups</h3><table>${worst.map(row).join('')}</table></div>
+      <div class="card"><h3 style="margin-top:0">Biggest threats</h3><p class="muted" style="font-size:12px; margin:0 0 6px">Opposing Pokémon that cost you the most win rate (how often they were brought × how much you lose when they are).</p>
+        <table><tr><th></th><th>Pokémon</th><th class="num">Brought vs you</th><th class="num">Your WR</th><th class="num">Cost</th></tr>${r.threats.map(t => `<tr><td>${mon(t.species)}</td><td>${esc(t.species)}</td><td class="num">${pct(t.seen, 0)}</td><td class="num wr ${col(t.win_rate)}">${pct(t.win_rate, 0)}</td><td class="num down">${(100 * t.impact).toFixed(1)} pts</td></tr>`).join('')}</table>
+        <h3>Easiest matchups</h3><table>${best.map(row).join('')}</table></div>
+    </div>
+    <div class="card" style="margin-top:16px"><h3 style="margin-top:0">All matchups</h3><table>${r.matchups.map(row).join('')}</table></div>`;
+  $$('#testResult tr.click').forEach(tr => tr.onclick = () => showTeam(tr.dataset.id));
+}
+
+// ---------------------------------------------------------------- EVOLVE
+$('#btnEvolve').onclick = () => {
+  const paste = $('#paste').value.trim();
+  if (!paste) return toast('Paste your team in the Test tab first');
+  $('#evoResult').innerHTML = '';
+  runJob('evolve', { paste, options: { generations: +$('#evoGen').value, opponents: +$('#evoOpp').value, candidates: +$('#evoCand').value, baseGames: +$('#evoGames').value } }, '#evoJob', r => {
+    const delta = r.final_win_rate - r.start_win_rate;
+    $('#evoResult').innerHTML = `<div class="grid2" style="margin-top:16px">
+      <div class="card"><div class="muted">Win rate vs the top ${r.opponents} meta teams</div>
+        <div class="big">${pct(r.start_win_rate)} → <span class="${delta > 0 ? 'up' : ''}">${pct(r.final_win_rate)}</span></div>
+        <div class="${delta > 0 ? 'up' : 'muted'}">${delta > 0 ? '+' + (100 * delta).toFixed(1) + ' points during the search' : 'No change beat your team by more than the noise.'}</div>
+        ${r.verified ? `<div style="margin-top:8px"><b>Checked on ${r.verified.games.toLocaleString()} new games:</b> ${pct(r.verified.start)} → <b class="${r.verified.final > r.verified.start ? 'up' : 'down'}">${pct(r.verified.final)}</b> (${r.verified.final >= r.verified.start ? '+' : ''}${(100 * (r.verified.final - r.verified.start)).toFixed(1)} points). <span class="muted">This is the number to trust: the search keeps the luckiest changes, so its own figures run high.</span></div>` : ''}
+        <h3>Generations</h3>${r.history.map(h => `<div class="diff ${h.accepted ? 'ok' : 'no'}"><b>Gen ${h.generation}</b> · ${h.tested} changes tested<br>
+          ${h.accepted ? '✔ ' : 'Best try, not kept: '}${esc(h.best || '–')} <span class="muted">(${pct(h.before)} → ${pct(h.after)})</span>
+          ${h.runners_up.length ? `<div class="muted" style="font-size:12px">Also good: ${h.runners_up.map(x => esc(x.desc) + ' ' + pct(x.win_rate)).join(' · ')}</div>` : ''}</div>`).join('')}</div>
+      <div class="card"><div class="row"><h3 style="margin:0">Evolved team</h3><div class="spacer"></div><button class="ghost" id="evoCopy">Copy</button><button class="ghost" id="evoUse">Use in Test</button></div><pre class="paste">${esc(r.paste)}</pre></div></div>`;
+    $('#evoCopy').onclick = () => { navigator.clipboard.writeText(r.paste); toast('Paste copied'); };
+    $('#evoUse').onclick = () => { $('#paste').value = r.paste; localStorage.setItem('vgccoach.current', r.paste); $('#nav button[data-v=test]').click(); refreshStatic(); };
+  });
+};
+
+renderSaved();
+loadMeta().catch(e => { $('#metaInfo').textContent = 'Could not load the meta: ' + e.message; });
+</script>
+</body>
+</html>

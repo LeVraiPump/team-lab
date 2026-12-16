@@ -1,0 +1,62 @@
+# VGC Coach (Pokémon Champions, Reg M-D)
+
+Local tool, in English, inspired by wispcoach.com: weighted meta of tournament teams, team testing against the meta,
+simulated ranking of the best teams, and an "Evolve" search that changes Pokémon, items, moves, natures and stat points
+when it raises the win rate.
+
+Run `start.cmd` (or `node engine/server.js` with `NODE_OPTIONS=--use-system-ca`), then open http://127.0.0.1:8777/.
+
+## Pieces
+
+| Path | Role |
+|---|---|
+| `config.json` | Regulation window, sources thresholds (100 players online, top 32), weighting (14-day half-life, 60-day max age) |
+| `scripts/collect.py` | Finds Reg M-D events (pokedata.ovh / RK9, Victory Road circuit, Limitless = the events LabMaus lists) and the VGCPastes sheet; caches finished events in `data/raw/` |
+| `scripts/build_meta.py` | Weights, merges and prunes teams -> `data/meta.json` (teams, Pokémon stats, common sets, trends) |
+| `engine/bot.js` | Doubles AI: heuristics (bring 4, damage estimates, KOs, speed, Protect, Fake Out, Tailwind/Trick Room, redirection...) plus a one-turn lookahead against the foe's likely choices |
+| `engine/sim.js`, `engine/pool.js` | Games in the Pokémon Showdown engine (`vendor/pokemon-showdown`), on all CPU cores |
+| `engine/analysis.js` | Test vs meta, round-robin ranking, Evolve, type chart and speed tiers |
+| `engine/speed.js` | **Speed tiers** tab: every Pokémon legal in the format (validator; Megas whose stone is legal on their own row), Level 50 speeds: Max (+Spe, 32 points), Neutral (32 points), Min (−Spe, 0 points), Scarf (Max ×1.5), plus meta usage and its most common spread. Champions stat = base + points + 20, nature ×1.1/×0.9, rounded down |
+| `engine/matchup.js`, `engine/spreads.js` | **Matchup** tab: every lead pair of A vs every lead pair of B (AI picks the back two) + free games; lead matrix, optimal lead mix (zero-sum game), top / worst leads, back lines, per-Pokémon value (ridge regression on who was brought), KOs, damage, speed, written keys. Open team sheets get the most used tournament spread for the same nature + item (else a standard spread) |
+| `engine/importer.js` | Showdown paste, vrpastes.com or pokepast.es link -> paste |
+| `engine/server.js`, `web/index.html` | Local web app; the **Update meta** button re-runs collect + build_meta |
+
+## Keeping the meta current
+
+Press **Update meta** whenever you want (e.g. after a weekend of tournaments). New events are picked up automatically,
+old results fade (half their weight every 14 days) but never leave the pool because of age, and Pokémon success is
+recency-weighted. Teams are only removed on a format change. When Reg M-D ends: in `config.json` set the new `format`, the new
+`regulation` (name, start, end) and `previous: "M-D"`. The top 60 M-D teams (from `data/archive/meta_M-D.json`) then form a
+temporary pool whose weight shrinks as the new regulation's first 3 events arrive, then they leave (`carry_over`).
+
+Command line: `python scripts/collect.py && python scripts/build_meta.py`.
+
+## How the AI plays
+
+1. Every action of each active Pokémon gets a value from heuristics (damage as a share of the target's HP, KO bonus, Protect, speed control...), and pairs of actions are scored together.
+2. **Lookahead** (since 2026-12-14): the AI scores the foe's options the same way and keeps its 8 likeliest pairs of actions. Then it plays out the turn in its head for its own 30 best pairs against each of them: priority and speed order (Trick Room aware), Protect, Fake Out flinches, Follow Me / Rage Powder, switches, a foe KO'd before it moves, and a move going to the other foe when its target is already down. It picks from the expected results.
+3. Measured on meta team pairs (same teams swapped, same luck): the lookahead AI wins 72.5% against the AI it replaced (600 pairs), and 68% against an AI with other settings that it models less well. It predicts the real matches about as well (52.8% vs 52.3%, inside the noise).
+4. **Rules it knows** (version 3, 2026-12-15): Focus Sash / Sturdy (no one-hit KO from full HP), No Guard, Fairy Aura, Lightning Rod / Storm Drain pulling Electric / Water moves, Good as Gold / Magic Bounce and Prankster-into-Dark blocking status moves, Blizzard / Thunder / Hurricane accuracy in weather, Sucker Punch failing when the target does not attack, Aurora Veil as soon as a Snow Warning Mega evolves, a Mega moving at its new Speed on the turn it evolves, no second Protect in a row. With two Mega Stone holders on the field, only the one that gains most is offered the Mega. Replacements after a KO weigh the HP left and whether the Pokémon will act before dropping. Together: 53.0% against version 2 (6,000 pairs, z 8.8); real matches unchanged within the noise (52.2% / log-loss 0.6914 vs 52.9% / 0.6907) until the weights are retrained.
+5. **Bring 4 and leads were measured, not changed**: for 200 matchups, all 15 groups of 4 (and then the 6 lead pairs) were played 40 times each. The choice matters a lot (best and worst group 75 points apart), the current choice beats a random group (54% vs 41%) and a random lead pair (53% vs 50%), and no scoring of the group as a whole, nor any refit of simple criteria, did better on matchups it had not seen. Bringing both Mega Stone holders is slightly worse on average, so the AI keeps bringing one. Doing better would take playing out games at team preview, ~40x slower per game.
+6. Switches in `DEFAULTS`: `lookahead` (0 = old AI), `look_mine` / `look_foe` (search widths: 30 / 8 gain 1.7% over 14 / 6, wider gains nothing). Training leaves them alone. A game costs ~30 ms on one core with the lookahead, against ~22 ms without.
+
+## Training the AI (overnight)
+
+`train.cmd [hours]` (default 8), or the **Train the AI** button in *Sources & method*. Stop any time (Ctrl+C or the Stop button): the best version so far is already saved.
+
+- The AI's judgment is a set of weights (`DEFAULTS` in `engine/bot.js`: value of a KO, of Protect, of Tailwind, bring-4 choices...).
+- `engine/train.js` uses SPSA, the method chess engines use to tune their settings from games. For every game pair a random +/- sign per weight gives two versions (each weight x e^(+-0.2)). They play each other on a random pair of meta teams, twice with the teams swapped and the same seed, and every weight moves a little towards the winning side. One pair says almost nothing, tens of thousands give a clear direction for each weight, and no game is thrown away. The pool is never idle: a new pair starts as soon as one ends.
+- The old method (change 1 to 3 weights, duel of 400 to 1,200 games) could not see the differences: in 296 tries the duels ranged 43-56% around 50%, which is the noise of a 200-game duel.
+- Every 20 minutes (`--validate`) the average of the weights over that period plays the saved AI on fixed team pairs (300, + 600 if unclear) and must win clearly (z > 2). It then has to predict the real tournament matches at least as well as the saved AI: 1,500 out of `data/matches.json`, which has the games where both teams are known (Limitless pairings, and the rounds of official events once there are some: the Las Vegas Regional was left out because it was played in Reg M-C). A candidate clearly worse sends the search back to the saved AI.
+- The search state is saved in `status.json` every minute: a stopped session resumes where it was. Options: `--c` (perturbation, 0.2), `--eta` (step, 0.0003, decays slowly), `--out dir` (test run in another folder).
+- Kept versions are written to `data/bot_params.json`, which every simulation reads (Test, Evolve, ranking). Progress is in `data/training/status.json` and `log.jsonl`.
+- Real matches are mostly decided by the players, so expect accuracy just above 50%. The useful sign is the log-loss going down.
+- A new way of playing (`AI_VERSION` in `engine/bot.js`) restarts the training with full-size steps; the tuned weights are kept as the starting point.
+- After a big meta update, run `collect.py` + `build_meta.py` (or *Update meta*) first: `data/matches.json` is rebuilt with them.
+
+## Speed
+
+- A game takes about 28 ms on one core with the lookahead AI (19 ms for the old AI after the optimisations of 2026-12-13, 29.8 ms before them). `node engine/bench.js` prints a checksum: a speed-only change must not change it.
+- The AI caches its damage estimates, speeds, types and weather for the length of a decision. Showdown's handler lookup (`getCallback`) is cached for static effects in `engine/sim.js`.
+- Workers: half the logical CPUs + 4 (12 on a 5800X). More workers are no faster because the cores share frequency and memory; each worker uses about 230 MB. Override with the `VGC_WORKERS` environment variable. Measure with `node engine/bench-pool.js [workers]`.
+- Training keeps every worker busy all the time (3 game pairs in flight per worker).
