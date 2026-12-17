@@ -30,7 +30,8 @@ const FORMAT = require('../config.json').format;
 }
 const fs = require('fs');
 const PARAMS_PATH = path.join(__dirname, '..', 'data', 'bot_params.json');
-let paramsCache = null, paramsMtime = -1, paramsChecked = 0;
+const MODEL_PATH = path.join(__dirname, '..', 'data', 'preview_model.json');
+let paramsCache = null, paramsMtime = -1, paramsChecked = 0, modelMtime = -2;
 /** Tuned AI weights (engine/train.js), re-read when the file changes (checked at most every 2 s, not every game). */
 function tunedParams() {
 	const now = Date.now();
@@ -41,6 +42,17 @@ function tunedParams() {
 	if (m !== paramsMtime) {
 		try { paramsCache = JSON.parse(fs.readFileSync(PARAMS_PATH, 'utf8')).params; } catch (e) { paramsCache = null; }
 		paramsMtime = m;
+		modelMtime = -2;
+	}
+	// learned team preview (engine/distill.js): part of the AI as soon as the file exists
+	let mm = -1;
+	try { mm = fs.statSync(MODEL_PATH).mtimeMs; } catch (e) {}
+	if (mm !== modelMtime) {
+		modelMtime = mm;
+		let model = null;
+		try { if (mm >= 0) model = JSON.parse(fs.readFileSync(MODEL_PATH, 'utf8')); } catch (e) {}
+		if (paramsCache || model) paramsCache = Object.assign({}, paramsCache || {}, { preview_model: model || undefined });
+		if (paramsCache && !model) delete paramsCache.preview_model;
 	}
 	return paramsCache;
 }

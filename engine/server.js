@@ -184,7 +184,9 @@ const server = http.createServer(async (req, res) => {
 			let st = null;
 			try { st = JSON.parse(fs.readFileSync(sp, 'utf8')); } catch (e) {}
 			if (st && st.session && st.session.running && !trainer && Date.parse(st.updated) < Date.now() - 10 * 60e3) st.session.running = false; // stale
-			return send(res, 200, { status: st, running_here: !!trainer, log: trainerLog.slice(-15) });
+			let distill = null;
+			try { distill = JSON.parse(fs.readFileSync(path.join(ROOT, 'data', 'training', 'distill_status.json'), 'utf8')); } catch (e) {}
+			return send(res, 200, { status: st, distill, running_here: !!trainer, log: trainerLog.slice(-15) });
 		}
 		if (req.method === 'GET' && url.pathname === '/api/rank-plan') {
 			const plan = A.rankPlan({ teams: +url.searchParams.get('teams'), games: +url.searchParams.get('games') });

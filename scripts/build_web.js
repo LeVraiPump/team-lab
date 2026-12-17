@@ -70,13 +70,15 @@ async function main() {
 	});
 	const size = fs.statSync(path.join(OUT, 'engine.js')).size;
 	console.log(`engine.js ${(size / 1e6).toFixed(1)} MB`);
-	for (const f of ['meta.json', 'ranking.json', 'bot_params.json']) {
+	for (const f of ['meta.json', 'ranking.json', 'bot_params.json', 'preview_model.json']) {
 		const src = path.join(ROOT, 'data', f);
 		if (fs.existsSync(src)) fs.copyFileSync(src, path.join(OUT, 'data', f));
 	}
 	fs.mkdirSync(path.join(OUT, 'data', 'training'), { recursive: true });
 	const ts = path.join(ROOT, 'data', 'training', 'status.json');
 	if (fs.existsSync(ts)) fs.copyFileSync(ts, path.join(OUT, 'data', 'training', 'status.json'));
+	const ds = path.join(ROOT, 'data', 'training', 'distill_status.json');
+	if (fs.existsSync(ds)) fs.copyFileSync(ds, path.join(OUT, 'data', 'training', 'distill_status.json'));
 	let html = fs.readFileSync(path.join(ROOT, 'web', 'index.html'), 'utf8');
 	const webapi = fs.readFileSync(path.join(ROOT, 'web', 'webapi.js'), 'utf8');
 	const version = new Date().toISOString().slice(0, 16).replace('T', ' ');

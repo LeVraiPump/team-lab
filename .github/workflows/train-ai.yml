@@ -1,0 +1,79 @@
+# Trains the AI's team preview on its own, every 6 hours, as long as it keeps improving (engine/distill.js):
+# public replays of the Showdown Reg M-D Bo3 ladder (top 100 level) + the deep AI's choices -> a learned model, kept
+# only when it beats the current one without predicting real tournament matches worse. After 3 rejections in a row
+# it pauses (each run then only collects replays, ~2 min) until there is enough new data or a new meta.
+# Free: public repository, standard GitHub runner. The training data lives on the ai-training branch (one commit,
+# replaced each run); the accepted model is data/preview_model.json on main, which redeploys the app.
+name: Train the AI
+on:
+  schedule:
+    - cron: '20 */6 * * *'
+  workflow_dispatch:
+    inputs:
+      minutes:
+        description: 'Minutes of training in this run (max ~320)'
+        required: false
+        default: '300'
+      force:
+        description: 'Run even on a plateau (yes / no)'
+        required: false
+        default: 'no'
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+concurrency:
+  group: train-ai
+  cancel-in-progress: false
+jobs:
+  train:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    outputs:
+      changed: ${{ steps.save.outputs.changed }}
+    steps:
+      - uses: actions/checkout@v4
+        with: { ref: main }
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - name: Training data (ai-training branch)
+        run: |
+          git config user.name "vgc-coach bot"
+          git config user.email "actions@users.noreply.github.com"
+          if git ls-remote --exit-code --heads origin ai-training >/dev/null; then
+            git fetch -q --depth 1 origin ai-training
+            git worktree add -q --detach train-data FETCH_HEAD
+          else
+            git worktree add -q --detach train-data HEAD
+            (cd train-data && git rm -q -rf . && git clean -qfd)
+          fi
+      - name: Collect Bo3 ladder replays
+        run: python scripts/collect_replays.py train-data --pages 300
+      - id: plan
+        name: Still improving?
+        run: |
+          R=$(node engine/distill.js should-run --data train-data)
+          echo "$R"
+          if [ "$R" = "run" ] || [ "${{ github.event.inputs.force }}" = "yes" ]; then echo "run=true" >> "$GITHUB_OUTPUT"; else echo "run=false" >> "$GITHUB_OUTPUT"; fi
+      - name: Pokémon Showdown (pinned version)
+        if: steps.plan.outputs.run == 'true'
+        run: bash scripts/setup_showdown.sh
+      - name: Train (deep AI choices + real players, then check against the champion)
+        if: steps.plan.outputs.run == 'true'
+        run: node engine/distill.js cycle --data train-data --minutes "${{ github.event.inputs.minutes || '300' }}"
+      - id: save
+        name: Save the data and, if accepted, the new model
+        if: always()
+        run: |
+          (cd train-data && git checkout -q --orphan snapshot && git add -A && git commit -q -m "AI training data $(date -u +%Y-%m-%dT%H:%M)" && git push -q -f origin HEAD:ai-training) || echo "training data not saved"
+          git add data/preview_model.json data/training/distill_status.json 2>/dev/null || true
+          if git diff --cached --quiet; then echo "changed=false" >> "$GITHUB_OUTPUT"; exit 0; fi
+          git commit -q -m "AI training $(date -u +%Y-%m-%d\ %H:%M)"
+          for i in 1 2 3; do git pull -q --rebase -X theirs origin main && git push -q origin HEAD:main && break; sleep 5; done
+          echo "changed=true" >> "$GITHUB_OUTPUT"
+  deploy:
+    needs: train
+    if: needs.train.outputs.changed == 'true'
+    uses: ./.github/workflows/deploy.yml

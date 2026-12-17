@@ -18,7 +18,7 @@ if (!isMainThread) {
 	};
 	parentPort.on('message', task => {
 		try {
-			const games = task.kind === 'detail' ? detailed(task.a, task.b, task.n, task.seed, task.opts || {}) : task.kind === 'duel'
+			const games = task.kind === 'label' || task.kind === 'feat' ? require('./distill_core')[task.kind](task) : task.kind === 'detail' ? detailed(task.a, task.b, task.n, task.seed, task.opts || {}) : task.kind === 'duel'
 				? playDuel(task.a, task.b, task.opts.challenger, task.opts.champion, task.seed)
 				: playSeries(task.a, task.b, task.n, task.seed, task.opts || {});
 			parentPort.postMessage({ id: task.id, games });
@@ -81,6 +81,14 @@ if (!isMainThread) {
 		duel(a, b, challenger, champion, seed) {
 			return new Promise((resolve, reject) => {
 				this.queue.push({ task: { id: this.nextId++, kind: 'duel', a, b, n: 2, seed, opts: { challenger, champion } }, resolve, reject });
+				this.pump();
+			});
+		}
+
+		/** Training data for the learned team preview (engine/distill_core.js): kind 'label' or 'feat'. */
+		job(kind, payload) {
+			return new Promise((resolve, reject) => {
+				this.queue.push({ task: { id: this.nextId++, kind, ...payload }, resolve, reject });
 				this.pump();
 			});
 		}

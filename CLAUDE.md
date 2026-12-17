@@ -18,6 +18,7 @@ Every push to `main` rebuilds and redeploys the phone app (`.github/workflows/de
   `matchup.js`, `speed.js`, `spreads.js`, `sim.js`, `bot.js` require (fs/path go through `web/shims/`).
 - Check before pushing: `bash scripts/setup_showdown.sh` (once, gets the pinned simulator into `vendor/`), then
   `node scripts/build_web.js` must succeed. Quick engine test: `node -e "require('./engine/matchup')"`.
-- `data/bot_params.json` = the AI weights trained on the PC; do not edit by hand.
+- `data/bot_params.json` = the AI weights trained on the PC, `data/preview_model.json` = the team preview learned by
+  `train-ai.yml` on GitHub (README: "Automatic training on GitHub"); do not edit either by hand.
 - Data sources and weighting rules: see README.md ("Keeping the meta current"). Do not spoof headers to get around
   an API that refuses non-browser calls.

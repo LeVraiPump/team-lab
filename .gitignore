@@ -4,3 +4,5 @@ node_modules/
 __pycache__/
 *.pyc
 data/training/log.jsonl
+train-data/
+train-test/

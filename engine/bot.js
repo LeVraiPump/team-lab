@@ -52,6 +52,7 @@ const DEFAULTS = {
 };
 /** Settings that are switches, not weights: engine/train.js leaves them alone. */
 const FIXED = new Set(['lookahead', 'look_mine', 'look_foe', 'preview_sims', 'search_turns', 'search_mine', 'search_foe', 'search_rolls', 'search_depth']);
+const PM = require('./preview_model');
 const PREVIEW_CACHE = new Map(); // both teams + settings -> team preview choice found by simulation
 
 const MEGA_CACHE = new Map(); // species|item -> Mega preview (depends on nothing else)
@@ -368,6 +369,8 @@ class Bot {
 		if (this.pick) return this.pick;
 		const P = this.P;
 		const mine = side.pokemon;
+		// learned team preview (data/preview_model.json, engine/distill.js); the deep AI keeps its own search below
+		if (P.preview_model && !(P.preview_sims > 0) && mine.length > 4) return PM.modelPreview(P.preview_model, this, battle, side, this.lead, this.rng);
 		const foes = side.foe.pokemon;
 		const scores = mine.map(p => {
 			let off = 0, def = 0;
@@ -426,7 +429,7 @@ class Bot {
 	smartPreview(battle, side, scores, leadScore, rule) {
 		const P = this.P;
 		const pack = t => t.map(x => [x.species, x.item, x.ability, x.nature, (x.moves || []).join('/'), JSON.stringify(x.evs || {})].join(':')).join(';');
-		const key = pack(side.team) + '||' + pack(side.foe.team) + '||' + P.preview_sims + '|' + JSON.stringify(P);
+		const key = pack(side.team) + '||' + pack(side.foe.team) + '||' + P.preview_sims + '|' + JSON.stringify({ ...P, preview_model: P.preview_model ? P.preview_model.id : null });
 		if (PREVIEW_CACHE.has(key)) return PREVIEW_CACHE.get(key);
 		const { playGame } = require('./sim'); // loaded here: sim.js requires this file
 		const byPos = new Map(scores.map(s => [s.p.position, s]));
@@ -440,7 +443,9 @@ class Bot {
 		const cands = new Map();
 		const add = order => { const k = 'team ' + order.map(i => i + 1).join(''); if (!cands.has(k)) cands.set(k, { pick: k, n: 0, w: 0 }); };
 		add(rule.slice(5).split('').map(c => +c - 1));
-		for (const { f } of fours.slice(0, 5)) {
+		// with a learned preview, its best choices are candidates too (each generation searches around the last one)
+		if (P.preview_model) for (const c of PM.topChoices(P.preview_model, PM.monFeatures(this, battle, side), 8)) add(c.lead.concat(c.four.filter(i => !c.lead.includes(i))));
+		for (const { f } of fours.slice(0, P.preview_model ? 3 : 5)) {
 			const leads = [];
 			for (let i = 0; i < 4; i++) for (let j = i + 1; j < 4; j++) leads.push({ l: [f[i], f[j]], v: leadScore(byPos.get(f[i])) + leadScore(byPos.get(f[j])) });
 			leads.sort((x, y) => y.v - x.v);

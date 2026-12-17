@@ -10,7 +10,7 @@ const WEBAPI = (() => {
 		if (ready) return ready;
 		ready = (async () => {
 			await new Promise((res, rej) => { const s = document.createElement('script'); s.src = 'engine.js'; s.onload = res; s.onerror = () => rej(new Error('Could not load the engine')); document.head.appendChild(s); });
-			for (const f of ['meta.json', 'ranking.json', 'bot_params.json', 'training/status.json']) {
+			for (const f of ['meta.json', 'ranking.json', 'bot_params.json', 'preview_model.json', 'training/status.json', 'training/distill_status.json']) {
 				try { const r = await fetch('data/' + f, { cache: 'no-cache' }); if (r.ok) files['data/' + f] = await r.text(); } catch (e) {}
 			}
 			VGC.loadFiles(files);
@@ -95,7 +95,7 @@ const WEBAPI = (() => {
 				return { ...team, problems: A.validate(team.paste), static: A.staticReport(VGC.sim.toSets(team.paste)) };
 			} catch (e) { return { problems: [String(e.message || e)] }; }
 		}
-		if (p === '/api/training') return { status: json(files['data/training/status.json']), running_here: false, log: [], web: true };
+		if (p === '/api/training') return { status: json(files['data/training/status.json']), distill: json(files['data/training/distill_status.json']), running_here: false, log: [], web: true };
 		if (p === '/api/rank-plan') {
 			const plan = A.rankPlan({ teams: +u.searchParams.get('teams'), games: +u.searchParams.get('games') });
 			return { teams: plan.K, opponents: plan.all.length, games: plan.games, games_per_second: 12 * (pool ? pool.size : 4) };
