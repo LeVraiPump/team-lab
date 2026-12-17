@@ -17,7 +17,7 @@
  *     accepted when it wins the duel clearly (z >= 2) without predicting real matches worse (+0.002 log-loss at most),
  *     or predicts real matches clearly better (-0.002) without losing the duel (>= 48%).
  *  5. accepted -> data/preview_model.json (the app's AI, phone included) + data/training/distill_status.json
- *     Rejected 3 times in a row -> plateau: cycles stop until there is enough new data (200 new top games or a new meta).
+ *     Rejected 3 times in a row -> plateau: the workflow opens an issue and disables itself (train-ai.yml).
  */
 const fs = require('fs');
 const path = require('path');

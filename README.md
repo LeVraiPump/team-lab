@@ -58,7 +58,8 @@ both full teams, the four each player brought, the leads, the winner and the rat
 5. kept -> `data/preview_model.json` (loaded by `tunedParams()`, phone app included; without it the bot uses its
    hand-written rule) and `data/training/distill_status.json` (shown in *Sources & method*); main is redeployed.
 
-Three rejections in a row = plateau: each run then only collects replays (~2 min) until 200 new games or a new meta.
+Three rejections in a row = plateau: the workflow opens an issue (GitHub notifies the owner) and disables itself, so
+nothing runs any more. To start again: *Actions → Train the AI → Enable workflow*.
 The training data is on the `ai-training` branch (a single commit, replaced at each run). Run by hand:
 *Actions → Train the AI → Run workflow* (`force: yes` to run on a plateau). Locally:
 `node engine/distill.js cycle --data train-data --minutes 30 --dry` (nothing saved).

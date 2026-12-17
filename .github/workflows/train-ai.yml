@@ -1,7 +1,8 @@
 # Trains the AI's team preview on its own, every 6 hours, as long as it keeps improving (engine/distill.js):
 # public replays of the Showdown Reg M-D Bo3 ladder (top 100 level) + the deep AI's choices -> a learned model, kept
-# only when it beats the current one without predicting real tournament matches worse. After 3 rejections in a row
-# it pauses (each run then only collects replays, ~2 min) until there is enough new data or a new meta.
+# only when it beats the current one without predicting real tournament matches worse. After 3 versions in a row
+# that are not kept, it stops for good: it opens an issue (GitHub notifies the owner) and disables this workflow.
+# To start again: Actions -> Train the AI -> "Enable workflow" (then Run workflow, or wait for the schedule).
 # Free: public repository, standard GitHub runner. The training data lives on the ai-training branch (one commit,
 # replaced each run); the accepted model is data/preview_model.json on main, which redeploys the app.
 name: Train the AI
@@ -22,6 +23,8 @@ permissions:
   contents: write
   pages: write
   id-token: write
+  actions: write
+  issues: write
 concurrency:
   group: train-ai
   cancel-in-progress: false
@@ -73,6 +76,16 @@ jobs:
           git commit -q -m "AI training $(date -u +%Y-%m-%d\ %H:%M)"
           for i in 1 2 3; do git pull -q --rebase -X theirs origin main && git push -q origin HEAD:main && break; sleep 5; done
           echo "changed=true" >> "$GITHUB_OUTPUT"
+      - name: Stop when it no longer improves
+        if: steps.plan.outputs.run == 'true'
+        env: { GH_TOKEN: '${{ github.token }}' }
+        run: |
+          N=$(node -e "try{console.log(require('./train-data/state.json').rejects||0)}catch(e){console.log(0)}")
+          echo "versions not kept in a row: $N"
+          if [ "$N" -ge 3 ]; then
+            gh issue create --title "AI training stopped: no more improvement" --body "The last $N training runs found no better version of the AI's team preview, so the automatic training is stopped (workflow disabled, no more runs). The app keeps the best version found. Details: Sources & method in the app, or data/training/distill_status.json. To start again: Actions > Train the AI > Enable workflow."
+            gh workflow disable train-ai.yml
+          fi
   deploy:
     needs: train
     if: needs.train.outputs.changed == 'true'
