@@ -138,7 +138,7 @@ pre.paste { white-space: pre-wrap; font: 12px/1.4 ui-monospace, Consolas, monosp
 .mu-moves { font-size: 11.5px; margin-top: 2px; min-width: 190px; }
 .mu-moves > span { white-space: nowrap; }
 .mu-deep { margin-top: 10px; padding: 10px 12px; border: 1px solid var(--line, #2a3140); border-radius: 10px; font-size: 13px; }
-#v-matchup .mu-deep textarea { min-height: 0; height: 54px; font-size: 11px; margin: 6px 0; }
+#v-matchup .mu-deep textarea, #v-evolve .mu-deep textarea { min-height: 0; height: 54px; font-size: 11px; margin: 6px 0; }
 .mu-deep ol { margin: 6px 0; padding-left: 20px; }
 .mu-saved { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; margin-top: 10px; font-size: 13px; }
 .mu-t td, .mu-t th { padding: 4px 6px; font-size: 13px; }
@@ -281,10 +281,12 @@ input.txt { background: var(--panel2); color: var(--text); border: 1px solid var
         <label class="opt">Opponents <input type="number" id="evoOpp" value="30" min="10" max="120"></label>
         <label class="opt">Changes per generation <input type="number" id="evoCand" value="40" min="10" max="150"></label>
         <label class="opt">Games for each check <input type="number" id="evoGames" value="16" min="6" max="60" step="2"></label>
+        <label class="opt" id="evoWhereBox" title="This device: the search runs in this browser, on this device's processor. GitHub: it runs on a free GitHub runner, so the phone does no work; the result shows up here when it is done, even if you close the app.">Run on <select id="evoWhere"><option value="here">This device</option><option value="github">GitHub</option></select></label>
         <div class="spacer"></div>
         <button class="primary" id="btnEvolve">Evolve</button>
       </div>
       <div id="evoJob"></div>
+      <div id="evoGh"></div>
     </div>
     <div id="evoResult"></div>
   </section>
@@ -1001,14 +1003,10 @@ function renderTest(r) {
 }
 
 // ---------------------------------------------------------------- EVOLVE
-$('#btnEvolve').onclick = () => {
-  const paste = $('#paste').value.trim();
-  if (!paste) return toast('Paste your team in the Test tab first');
-  $('#evoResult').innerHTML = '';
-  runJob('evolve', { paste, options: { generations: +$('#evoGen').value, opponents: +$('#evoOpp').value, candidates: +$('#evoCand').value, baseGames: +$('#evoGames').value } }, '#evoJob', r => {
+function renderEvolve(r) {
     const delta = r.final_win_rate - r.start_win_rate;
     $('#evoResult').innerHTML = `<div class="grid2" style="margin-top:16px">
-      <div class="card"><div class="muted">Win rate vs the top ${r.opponents} meta teams</div>
+      <div class="card"><div class="muted">Win rate vs the top ${r.opponents} meta teams${r.ran_on === 'github' ? ' · run on GitHub' : ''}</div>
         <div class="big">${pct(r.start_win_rate)} → <span class="${delta > 0 ? 'up' : ''}">${pct(r.final_win_rate)}</span></div>
         <div class="${delta > 0 ? 'up' : 'muted'}">${delta > 0 ? '+' + (100 * delta).toFixed(1) + ' points during the search' : 'No change beat your team by more than the noise.'}</div>
         ${r.verified ? `<div style="margin-top:8px"><b>Checked on ${r.verified.games.toLocaleString()} new games:</b> ${pct(r.verified.start)} → <b class="${r.verified.final > r.verified.start ? 'up' : 'down'}">${pct(r.verified.final)}</b> (${r.verified.final >= r.verified.start ? '+' : ''}${(100 * (r.verified.final - r.verified.start)).toFixed(1)} points). <span class="muted">This is the number to trust: the search keeps the luckiest changes, so its own figures run high.</span></div>` : ''}
@@ -1018,8 +1016,98 @@ $('#btnEvolve').onclick = () => {
       <div class="card"><div class="row"><h3 style="margin:0">Evolved team</h3><div class="spacer"></div><button class="ghost" id="evoCopy">Copy</button><button class="ghost" id="evoUse">Use in Test</button></div><pre class="paste">${esc(r.paste)}</pre></div></div>`;
     $('#evoCopy').onclick = () => { navigator.clipboard.writeText(r.paste); toast('Paste copied'); };
     $('#evoUse').onclick = () => { $('#paste').value = r.paste; localStorage.setItem('vgccoach.current', r.paste); $('#nav button[data-v=test]').click(); refreshStatic(); };
-  });
+}
+// Run on: the PC app always runs here; the web app can send the search to GitHub Actions (workflow evolve.yml, result
+// on the deep-results branch, folder evolve/), like Deep matchup. Default: GitHub on a phone, this device on a computer.
+const EVO_WHERE = 'vgccoach.evoWhere', EVO_PENDING = 'vgccoach.evoPending';
+const EVO_WF_URL = `https://github.com/${GH_REPO}/actions/workflows/evolve.yml`;
+if (!window.VGC_WEB || !GH_REPO) $('#evoWhereBox').remove();
+else {
+  $('#evoWhere').value = localStorage.getItem(EVO_WHERE) || (matchMedia('(pointer: fine)').matches ? 'here' : 'github');
+  $('#evoWhere').onchange = () => localStorage.setItem(EVO_WHERE, $('#evoWhere').value);
+}
+const evoList = () => { try { return JSON.parse(localStorage.getItem(EVO_PENDING) || '[]'); } catch (e) { return []; } };
+const evoSet = l => localStorage.setItem(EVO_PENDING, JSON.stringify(l));
+$('#btnEvolve').onclick = async () => {
+  const paste = $('#paste').value.trim();
+  if (!paste) return toast('Paste your team in the Test tab first');
+  $('#evoResult').innerHTML = '';
+  const options = { generations: +$('#evoGen').value, opponents: +$('#evoOpp').value, candidates: +$('#evoCand').value, baseGames: +$('#evoGames').value };
+  if ($('#evoWhere') && $('#evoWhere').value === 'github') return evolveOnGithub(paste, options);
+  runJob('evolve', { paste, options }, '#evoJob', renderEvolve);
 };
+async function evolveOnGithub(paste, options) {
+  // resolve links and check the team here, so a bad team does not cost a GitHub run
+  let team;
+  try { team = await api('/api/validate', { paste }); } catch (e) { return toast(e.message); }
+  if (!team.paste || (team.problems && team.problems.length)) { $('#evoJob').innerHTML = `<div class="problems">${(team.problems || ['This team could not be read']).map(esc).join('<br>')}</div>`; return; }
+  $('#evoJob').innerHTML = '';
+  const id = Math.random().toString(36).slice(2, 10) + Date.now().toString(36).slice(-4);
+  const name = team.title || shortName(paste);
+  const request = b64url(JSON.stringify({ id, paste: team.paste, options }));
+  const p = { id, name, options, created: Date.now(), request };
+  evoSet([p, ...evoList()].slice(0, 5));
+  if (localStorage.getItem(GH_KEY)) {
+    const r = await gh('/actions/workflows/evolve.yml/dispatches', { method: 'POST', body: JSON.stringify({ ref: 'main', inputs: { request, label: name } }) });
+    if (r.status === 204) { p.started = true; evoSet(evoList().map(x => x.id === id ? p : x)); toast('Evolve started on GitHub'); }
+    else toast(`GitHub refused the run (${r.status}): check your GitHub key, or paste the request by hand`, 9000);
+  } else {
+    try { await navigator.clipboard.writeText(request); p.copied = true; evoSet(evoList().map(x => x.id === id ? p : x)); } catch (e) {}
+    window.open(EVO_WF_URL, '_blank', 'noopener');
+  }
+  renderEvoGh(); evoPoll(true);
+}
+function renderEvoGh() {
+  const list = evoList(), box = $('#evoGh');
+  if (!list.length) return box.innerHTML = '';
+  const hasKey = !!localStorage.getItem(GH_KEY);
+  box.innerHTML = list.map(p => {
+    const min = Math.round((Date.now() - p.created) / 60000);
+    const steps = p.started ? '' : `<ol><li>${p.copied ? 'The request is copied.' : 'Copy the request below.'}</li><li>On the GitHub page (<a style="color:var(--accent)" target="_blank" href="${EVO_WF_URL}">open it</a>), press <b>Run workflow</b>, paste it into <b>request</b>, then the green <b>Run workflow</b>.</li><li>Come back here: the result shows up on its own, even if you close the app.</li></ol>
+      <textarea readonly onclick="this.select()">${esc(p.request)}</textarea>`;
+    return `<div class="mu-deep"><div class="row" style="gap:8px"><b>Evolve on GitHub</b> <span class="muted">${esc(p.name)} · ${p.options.generations} gen · ${min} min ago</span><div class="spacer"></div>
+      <span class="muted">${esc(p.status || 'waiting for the result')}</span><button class="ghost" data-forget="${p.id}" style="padding:2px 10px;font-size:12px">Forget</button></div>${steps}</div>`;
+  }).join('') + `<details class="muted" style="font-size:12px;margin-top:6px"><summary style="cursor:pointer">One-tap runs: GitHub key ${hasKey ? '(saved in this browser)' : '(optional)'}</summary>
+    <p>With a key the app starts the run itself (the same key as Deep matchup). Create it on GitHub: Settings → Developer settings → Fine-grained tokens → <b>Only select repositories</b>: ${esc(GH_REPO.split('/')[1] || '')} → Permissions: <b>Actions: Read and write</b>. It stays in this browser only.</p>
+    <div class="row" style="gap:6px"><input id="evoKey" type="password" placeholder="github_pat_…" style="flex:1"><button class="ghost" id="evoKeySave" style="padding:3px 10px;font-size:12px">${hasKey ? 'Replace' : 'Save'}</button>${hasKey ? '<button class="ghost" id="evoKeyDel" style="padding:3px 10px;font-size:12px">Remove</button>' : ''}</div></details>`;
+  box.querySelectorAll('[data-forget]').forEach(x => x.onclick = () => { evoSet(evoList().filter(p => p.id !== x.dataset.forget)); renderEvoGh(); });
+  $('#evoKeySave').onclick = () => { const v = $('#evoKey').value.trim(); if (!v) return; localStorage.setItem(GH_KEY, v); toast('GitHub key saved in this browser'); renderEvoGh(); renderDeep(); };
+  if ($('#evoKeyDel')) $('#evoKeyDel').onclick = () => { localStorage.removeItem(GH_KEY); renderEvoGh(); renderDeep(); };
+}
+let evoTimer = null, evoTicks = 0;
+async function evoPoll(soon) {
+  clearTimeout(evoTimer);
+  if (!evoList().length || !GH_REPO) return;
+  if (!soon) {
+    evoTicks++;
+    for (const p of evoList()) {
+      try {
+        const r = await gh(`/contents/evolve/${p.id}.json?ref=deep-results`, { raw: true });
+        if (r.status !== 200) continue;
+        const d = await r.json();
+        evoSet(evoList().filter(x => x.id !== p.id));
+        if (d.ok) { renderEvolve(d.result); toast(`Evolve ready: ${esc(p.name)}`, 9000); }
+        else toast(`Evolve failed: ${esc(d.error)}`, 12000);
+      } catch (e) {}
+    }
+    // without a key GitHub allows 60 calls an hour: look at the run itself only every 4th check
+    if (evoTicks % 4 === 1 || localStorage.getItem(GH_KEY)) {
+      try {
+        const runs = (await (await gh('/actions/workflows/evolve.yml/runs?per_page=10')).json()).workflow_runs || [];
+        const l = evoList();
+        for (const p of l) {
+          const run = runs.filter(r => Date.parse(r.created_at) > p.created - 120e3).pop();
+          p.status = !run ? (p.started ? 'starting' : 'not started yet') : run.status !== 'completed' ? (run.status === 'in_progress' ? 'running on GitHub' : 'queued on GitHub')
+            : run.conclusion === 'success' ? 'finished, fetching' : 'the run failed: open it on GitHub';
+        }
+        evoSet(l);
+      } catch (e) {}
+    }
+    renderEvoGh();
+  }
+  if (evoList().length) evoTimer = setTimeout(() => evoPoll(false), localStorage.getItem(GH_KEY) ? 20e3 : 60e3);
+}
+renderEvoGh(); evoPoll(false);
 
 renderSaved();
 loadMeta().catch(e => { $('#metaInfo').textContent = 'Could not load the meta: ' + e.message; });

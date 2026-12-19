@@ -41,6 +41,15 @@ Command line: `python scripts/collect.py && python scripts/build_meta.py`.
 6. **Deep AI** (2026-12-16, Matchup option on the PC): `preview_sims` = team preview by simulation (best fours of the rule, two lead pairs each, 60 quick games with successive halving, cached per pair of teams), `search_turns` = on turns 1-2 its 4 best pairs of actions are played out in copies of the battle against the foe's 3 likeliest answers (fresh random numbers, 3 turns, then HP / Pokémon left). Duels on meta pairs: preview 69.2% vs the normal AI (600 pairs; 30 games 66.6%, 120 vs 60 games 52.5%), search 55.6% vs normal, preview + search 55.1% vs preview alone. Real matches: no better (accuracy 50.4% vs 53.3% on 1500, 51.3% / 50.0% / 53.0% on 600 for both / preview / normal), so the normal AI stays the default. Cost: ~40x per game. Where it runs: PC server (Matchup → AI "Deep, on this computer", ~6 min at Quick), the web app on a computer with 8+ cores (same option, in the browser; any computer, since Brave hides the real core count), or any device with "Deep, on GitHub": the app copies a one-line request (base64url of JSON `{id, a, b, games}`) to paste into *Run workflow* of `.github/workflows/deep-matchup.yml` (or starts it itself with a fine-grained GitHub key, Actions read/write on this repo only, kept in the browser). `scripts/deep_matchup.js` runs it on the 4-core runner (~20 min at Quick) and the workflow commits `deep/<id>.json` to the `deep-results` branch (30 newest kept, not main: no redeploy), which the app polls through the GitHub API. Note: the repo is public, so these teams and results can be read by anyone.
 7. Switches in `DEFAULTS`: `lookahead` (0 = old AI), `look_mine` / `look_foe` (search widths: 30 / 8 gain 1.7% over 14 / 6, wider gains nothing). Training leaves them alone. A game costs ~30 ms on one core with the lookahead, against ~22 ms without.
 
+## Evolve on GitHub (phone app)
+
+In the phone / web app, the Evolve tab has **Run on: This device / GitHub** (GitHub by default on a phone). On GitHub
+the search runs in `.github/workflows/evolve.yml` (`scripts/evolve_job.js`, standard runner, free on a public repo)
+instead of on the phone's processor. Like Deep matchup: the app checks the team, then copies a one-line request
+(base64url of JSON `{id, paste, options}`) to paste into *Run workflow*, or starts it itself with the same GitHub key.
+The result is committed to `evolve/<id>.json` on the `deep-results` branch (30 newest kept, no redeploy) and the app
+polls for it, even after being closed. The team and its result can be read by anyone, as the repo is public.
+
 ## Automatic training on GitHub (learned team preview)
 
 `.github/workflows/train-ai.yml`, every 6 hours, free (public repository, standard runner): `scripts/collect_replays.py`

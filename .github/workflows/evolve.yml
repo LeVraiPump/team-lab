@@ -1,0 +1,59 @@
+# Evolve for the web / phone app (Evolve tab, "Run on: GitHub"): the search runs here instead of on the phone.
+# The app copies a one-line request; paste it into "request" and press Run workflow (or the app starts it itself with
+# a GitHub key). The result is committed to the deep-results branch, folder evolve/ (not main: no redeploy), and the
+# app shows it as soon as it is there. Free: public repository, standard runner.
+name: Evolve
+run-name: Evolve ${{ github.event.inputs.label }}
+on:
+  workflow_dispatch:
+    inputs:
+      request:
+        description: 'Request line copied by the app'
+        required: true
+        type: string
+      label:
+        description: 'Name shown in the run list (optional)'
+        required: false
+        type: string
+permissions:
+  contents: write
+concurrency:
+  group: evolve
+  cancel-in-progress: false
+jobs:
+  evolve:
+    runs-on: ubuntu-latest
+    timeout-minutes: 240
+    steps:
+      - uses: actions/checkout@v4
+        with: { ref: main }
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - name: Pokémon Showdown (pinned version)
+        run: bash scripts/setup_showdown.sh
+      - name: Evolve
+        run: node scripts/evolve_job.js "$REQUEST" "$RUNNER_TEMP/evolve"
+        env: { REQUEST: '${{ github.event.inputs.request }}' }
+      - name: Publish the result on the deep-results branch
+        run: |
+          git config user.name "vgc-coach bot"
+          git config user.email "actions@users.noreply.github.com"
+          for i in 1 2 3; do
+            rm -rf "$RUNNER_TEMP/res"; git worktree prune
+            if git ls-remote --exit-code --heads origin deep-results >/dev/null; then
+              git fetch -q --depth 1 origin deep-results
+              git worktree add -q "$RUNNER_TEMP/res" FETCH_HEAD
+              (cd "$RUNNER_TEMP/res" && git checkout -q -B deep-results)
+            else
+              git worktree add -q --orphan -b deep-results "$RUNNER_TEMP/res"
+            fi
+            cd "$RUNNER_TEMP/res"
+            mkdir -p evolve
+            # keep the 30 newest results
+            ls -t evolve/*.json 2>/dev/null | tail -n +30 | xargs -r git rm -q
+            cp "$RUNNER_TEMP"/evolve/*.json evolve/
+            git add evolve
+            git commit -q -m "Evolve result"
+            git push -q origin deep-results && break
+            cd "$GITHUB_WORKSPACE"; sleep 5
+          done

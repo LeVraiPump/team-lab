@@ -9,6 +9,7 @@ Two versions of the same app, same code:
   browser (Web Workers), `web/webapi.js` answers the `/api/...` calls the server answers on the PC. No server.
 
 Every push to `main` rebuilds and redeploys the phone app (`.github/workflows/deploy.yml`, ~2–3 min).
+`evolve.yml` / `deep-matchup.yml` run Evolve and Deep matchup for the phone app (results on the `deep-results` branch).
 `update-meta.yml` refreshes the meta every morning (05:00 UTC) or on demand, commits `data/`, redeploys.
 
 ## Rules for changes (also from Claude Code on the web / phone)
