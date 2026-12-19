@@ -59,7 +59,9 @@ function pickTeam(r = rnd) { const v = r() * tot; return pool[cum.findIndex(c =>
 
 const real = JSON.parse(fs.readFileSync(path.join(ROOT, 'data', 'matches.json'), 'utf8'));
 const checkSet = (() => {
-	const r = seeded(987654321), m = real.matches.slice();
+	// a team with a Pokémon the simulator does not know (a source's own spelling of a form) would crash the games
+	const { knownSpecies } = require('./sim'), ok = new Map(), known = k => { if (!ok.has(k)) ok.set(k, !!real.teams[k] && knownSpecies(real.teams[k])); return ok.get(k); };
+	const r = seeded(987654321), m = real.matches.filter(([a, b]) => known(a) && known(b));
 	for (let i = m.length - 1; i > 0; i--) { const j = Math.floor(r() * (i + 1)); [m[i], m[j]] = [m[j], m[i]]; }
 	return m.slice(0, CHECK);
 })();

@@ -274,4 +274,9 @@ function playDuel(teamX, teamY, challenger, champion, seed) {
 const DEEP_AI = { preview_sims: 60, search_turns: 2 };
 const SMART_AI = {}; // settings added to the analyses people read (Test your team, Matchup): none for now
 
-module.exports = { SMART_AI, DEEP_AI, playGame, playSeries, playDuel, playDetailed, validate, toSets, tunedParams, seedFrom, Battle, PRNG, Teams, Dex, FORMAT };
+/** True when every Pokémon of the team is one the simulator knows (a source may spell a form its own way). */
+function knownSpecies(team) {
+	try { const sets = toSets(team); return sets.length > 0 && sets.every(st => Dex.species.get(st.species).exists); } catch (e) { return false; }
+}
+
+module.exports = { knownSpecies, SMART_AI, DEEP_AI, playGame, playSeries, playDuel, playDetailed, validate, toSets, tunedParams, seedFrom, Battle, PRNG, Teams, Dex, FORMAT };

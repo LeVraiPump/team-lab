@@ -113,11 +113,65 @@ def to_id(s):
 
 
 _DEX = ROOT / "vendor" / "pokemon-showdown" / "data" / "pokedex.ts"
-DEX_NAMES = {to_id(n): n for n in re.findall(r'\bname: "([^"]+)"', _DEX.read_text(encoding="utf-8"))} if _DEX.exists() else {}
+_ALIASES = ROOT / "vendor" / "pokemon-showdown" / "data" / "aliases.ts"
+_unesc = lambda n: re.sub(r"\\u([0-9a-fA-F]{4})", lambda m: chr(int(m.group(1), 16)), n)  # "Sirfetch\u2019d"
+DEX_NAMES = {to_id(n): n for n in map(_unesc, re.findall(r'\bname: "([^"]+)"', _DEX.read_text(encoding="utf-8")))} if _DEX.exists() else {}
+# Showdown's own short names for a form ("Tauros-Paldea" = Tauros-Paldea-Combat): accepted like the full name
+if _ALIASES.exists():
+    for _a, _n in re.findall(r'^\t"?([a-z0-9]+)"?: "([^"]+)",', _ALIASES.read_text(encoding="utf-8"), re.M):
+        if to_id(_unesc(_n)) in DEX_NAMES and _a not in DEX_NAMES:
+            DEX_NAMES[_a] = DEX_NAMES[to_id(_unesc(_n))]
 PREFIX_FORMS = {"Alolan": "Alola", "Hisuian": "Hisui", "Galarian": "Galar", "Paldean": "Paldea"}
+
+# Last resort for a form spelt a source's own way ("Tauros Blaze Breed-Paldea", "Low Key Toxtricity", "Paldean Tauros
+# Blaze Breed"): the same words in any order as one Showdown name, ignoring filler words and with regional
+# adjectives as Showdown writes them. Only an unambiguous match is used.
+_WORD = {"alolan": "alola", "galarian": "galar", "hisuian": "hisui", "paldean": "paldea", "female": "f", "male": ""}
+_FILLER = {"form", "forme", "breed", "the", "of", "style", "mode", "flower"}
+
+
+def _words(name):
+    out = []
+    for w in re.split(r"[\s\-\[\]()_/,]+", name.lower()):
+        w = to_id(w)
+        w = _WORD.get(w, w)
+        if w and w not in _FILLER:
+            out.append(w)
+    return frozenset(out)
+
+
+_BY_WORDS = {}
+for _n in set(DEX_NAMES.values()):
+    _BY_WORDS.setdefault(_words(_n), set()).add(_n)
+
+
+def resolve_species(s):
+    """Showdown name for s, or None when no Showdown Pokémon matches."""
+    if to_id(s) in DEX_NAMES:
+        return DEX_NAMES[to_id(s)]
+    hits = _BY_WORDS.get(_words(s), set())
+    if len(hits) == 1:
+        return next(iter(hits))
+    # a bare regional form ("Paldean Tauros"): Showdown's short name for it
+    w = sorted(_words(s), key=lambda x: x in _WORD.values())
+    if len(w) == 2:
+        return DEX_NAMES.get(w[0] + w[1])
+    return None
 
 
 def norm_species(s):
+    """Showdown name for a species as a source writes it (unknown names are returned as they are)."""
+    n = _norm_species(s)
+    if not DEX_NAMES or to_id(n) in DEX_NAMES:
+        return DEX_NAMES.get(to_id(n), n)
+    return resolve_species(n) or resolve_species(s) or n
+
+
+def known_species(s):
+    return not DEX_NAMES or to_id(s) in DEX_NAMES
+
+
+def _norm_species(s):
     s = s.strip().replace("♀", "-F").replace("♂", "")
     if s in FORM_MAP:
         return FORM_MAP[s]
@@ -139,6 +193,9 @@ def norm_species(s):
         return m.group(1) + "-" + {"Hisuian": "Hisui", "Alolan": "Alola", "Galarian": "Galar", "Paldean": "Paldea"}[m.group(2)]
     m = re.match(r"(.+?) \[(.+?)\]$", s)
     if m:
+        r = resolve_species(s)  # "Rotom [Heat Form]", "Toxtricity [Low Key Form]"
+        if r:
+            return r
         print("  ! unknown form, kept base species:", s)
         return m.group(1)
     m = re.match(r"(.+?) (Dusk|Midnight)$", s)
@@ -199,8 +256,12 @@ def collect_vr():
             name, _, country, rank, record, icons, link = row[:7]
             w, l = [int(x) for x in re.findall(r"\d+", record)[:2]]
             species = [ic[1] for ic in icons]
+            sp = [clean_species(norm_species(s)) for s in species]
+            if not all(known_species(s) for s in sp):  # a broken row (e.g. an HTML page instead of a team)
+                log(f"  ! {name}: unknown Pokémon left out of the field: {[s[:40] for s in sp if not known_species(s)]}")
+                sp = [s for s in sp if known_species(s)]
             field.append({"event": ev["name"], "date": ev["date"], "player": name, "rank": rank, "wins": w, "losses": l,
-                          "species": [clean_species(norm_species(s)) for s in species]})
+                          "species": sp})
             if rank > TOP_N or not link:
                 continue
             pid = link.rstrip("/").split("/")[-1]
@@ -310,9 +371,13 @@ def collect_limitless():
             mons = [mon(m["name"], m.get("item"), m.get("ability"), m.get("nature"), m.get("attacks", [])) for m in dl]
             rec = p.get("record") or {}
             w, l = rec.get("wins", 0), rec.get("losses", 0)
-            field.append({"event": ev["name"], "date": ev["date"][:10], "player": p["name"], "rank": p.get("placing") or 999,
-                          "wins": w, "losses": l, "species": [m["species"] for m in mons],
-                          "key": f"lim{ev['id'][-6:]}:{p['player']}", "mons": mons})
+            entry = {"event": ev["name"], "date": ev["date"][:10], "player": p["name"], "rank": p.get("placing") or 999,
+                     "wins": w, "losses": l, "species": [m["species"] for m in mons if known_species(m["species"])]}
+            if valid_team(mons):  # its games can be replayed (real matches): six Pokémon the simulator knows
+                entry.update({"key": f"lim{ev['id'][-6:]}:{p['player']}", "mons": mons})
+            else:
+                log(f"  ! {p['name']}: team left out of the real matches: {[m['species'] for m in mons if not known_species(m['species'])]}")
+            field.append(entry)
             if p.get("placing") and p["placing"] <= TOP_N:
                 teams.append({"id": f"lim-{ev['id'][-6:]}-{p['placing']}", "source": "limitless", "event": ev["name"], "kind": "online",
                               "date": ev["date"][:10], "players": ev["players"], "player": p["name"], "country": p.get("country", ""),

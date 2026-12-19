@@ -285,7 +285,10 @@ async function duel(pool, chal, champ, pairs) {
 
 async function reality(pool, params, n) {
 	const real = JSON.parse(fs.readFileSync(path.join(ROOT, 'data', 'matches.json'), 'utf8'));
-	const r = seeded(987654321), m = real.matches.slice();
+	// a team with a Pokémon the simulator does not know (a source's own spelling of a form) would crash the games
+	const { knownSpecies } = require('./sim'), ok = new Map(), known = k => { if (!ok.has(k)) ok.set(k, !!real.teams[k] && knownSpecies(real.teams[k])); return ok.get(k); };
+	const r = seeded(987654321), m = real.matches.filter(([a, b]) => known(a) && known(b));
+	if (m.length < real.matches.length) log(`real matches: ${real.matches.length - m.length} left out (a Pokémon the simulator does not know)`);
 	for (let i = m.length - 1; i > 0; i--) { const j = Math.floor(r() * (i + 1)); [m[i], m[j]] = [m[j], m[i]]; }
 	const set = m.slice(0, n), G = 6;
 	const res = await Promise.all(set.map(([a, b], i) => pool.series(real.teams[a], real.teams[b], G, 777000 + i * 7, { params: [params, params] })));
