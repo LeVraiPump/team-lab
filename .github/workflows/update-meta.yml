@@ -1,10 +1,25 @@
 # Looks for new Reg M-D tournaments and re-weights the team pool (same steps as the PC app's "Update meta"),
-# commits the new data, then redeploys the phone app. Every morning, or on demand ("Run workflow").
+# re-runs the simulated ranking of the meta (scripts/rank_job.js, ~15-30 min, free on a public repo),
+# commits the new data, then redeploys the phone app. Every morning, or on demand ("Run workflow", also started by
+# the phone app's "Re-run on GitHub" button with the ranking settings).
 name: Update meta
 on:
   schedule:
     - cron: '0 5 * * *'
   workflow_dispatch:
+    inputs:
+      teams:
+        description: 'Ranking: teams to rank (empty = 100)'
+        required: false
+        default: ''
+      games:
+        description: 'Ranking: games per opponent, average (empty = 3)'
+        required: false
+        default: ''
+      ranking:
+        description: 'Re-run the simulated ranking (yes / no)'
+        required: false
+        default: 'yes'
 permissions:
   contents: write
   pages: write
@@ -30,6 +45,11 @@ jobs:
           python scripts/build_meta.py
           python scripts/official_weight.py 10
           python scripts/build_meta.py
+      - name: Simulated ranking of the meta
+        if: github.event.inputs.ranking != 'no'
+        timeout-minutes: 150
+        run: node scripts/rank_job.js "$TEAMS" "$GAMES"
+        env: { TEAMS: '${{ github.event.inputs.teams }}', GAMES: '${{ github.event.inputs.games }}' }
       - id: commit
         name: Commit the new data
         run: |

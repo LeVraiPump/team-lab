@@ -10,7 +10,8 @@ Two versions of the same app, same code:
 
 Every push to `main` rebuilds and redeploys the phone app (`.github/workflows/deploy.yml`, ~2–3 min).
 `evolve.yml` / `deep-matchup.yml` run Evolve and Deep matchup for the phone app (results on the `deep-results` branch).
-`update-meta.yml` refreshes the meta every morning (05:00 UTC) or on demand, commits `data/`, redeploys.
+`update-meta.yml` refreshes the meta every morning (05:00 UTC) or on demand, re-runs the simulated ranking (top 100,
+3 games per opponent), commits `data/`, redeploys.
 
 ## Rules for changes (also from Claude Code on the web / phone)
 - One UI file for both versions: `web/index.html`. Server-only features must also work, or be hidden, when

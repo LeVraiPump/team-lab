@@ -398,10 +398,12 @@ function renderMeta() {
       : R ? `Older ranking: round robin of the top ${R.teams} teams.` : 'No simulated ranking yet.';
     box.innerHTML = `<div class="row"><div>${desc} ${R?.stale ? '<span class="chip" style="color:var(--warn)">meta updated since this ranking</span>' : ''}</div></div>
       <div class="row" style="margin-top:10px">
-        <label class="opt" title="How many of the heaviest teams get a place in the ranking">Teams to rank <input type="number" id="rkTeams" value="${R?.teams || 50}" min="5" max="600"></label>
-        <label class="opt" title="Average games per opponent; heavy opponents get more, every opponent at least one">Games per opponent (avg) <input type="number" id="rkGames" value="${R?.games_avg || 2}" min="1" max="20"></label>
+        <label class="opt" title="How many of the heaviest teams get a place in the ranking">Teams to rank <input type="number" id="rkTeams" value="${R?.teams || 100}" min="5" max="600"></label>
+        <label class="opt" title="Average games per opponent; heavy opponents get more, every opponent at least one">Games per opponent (avg) <input type="number" id="rkGames" value="${R?.games_avg || 3}" min="1" max="20"></label>
         <span class="muted" id="rkEst" style="font-size:12px"></span><div class="spacer"></div>
-        <button class="${R ? 'ghost' : 'primary'}" id="btnRank">${R ? 'Re-run ranking' : 'Run ranking'}</button></div><div id="rankJob"></div>`;
+        ${window.VGC_WEB && GH_REPO ? `<button class="primary" id="btnRankGh" title="Runs on a free GitHub runner, not on this device (with a new meta update first): about 30 min, then the app is republished">Re-run on GitHub</button>` : ''}
+        <button class="${R && !(window.VGC_WEB && GH_REPO) ? 'ghost' : window.VGC_WEB && GH_REPO ? 'ghost' : 'primary'}" id="btnRank">${window.VGC_WEB && GH_REPO ? 'Run on this device' : R ? 'Re-run ranking' : 'Run ranking'}</button></div><div id="rankJob"></div>
+        ${window.VGC_WEB && GH_REPO ? `<div class="muted" style="font-size:12px;margin-top:6px">On GitHub the ranking is also re-run every morning after the meta update (top 100, 3 games per opponent).</div>` : ''}`;
     const est = async () => {
       const q = await api(`/api/rank-plan?teams=${+$('#rkTeams').value}&games=${+$('#rkGames').value}`);
       const min = q.games / q.games_per_second / 60;
@@ -409,6 +411,7 @@ function renderMeta() {
     };
     $('#rkTeams').oninput = $('#rkGames').oninput = () => { clearTimeout(est.t); est.t = setTimeout(est, 250); };
     est();
+    if ($('#btnRankGh')) $('#btnRankGh').onclick = () => rankOnGithub(+$('#rkTeams').value, +$('#rkGames').value);
     $('#btnRank').onclick = () => runJob('rank', { options: { teams: +$('#rkTeams').value, games: +$('#rkGames').value } }, '#rankJob', () => loadMeta());
     const rows = R ? R.ranking : [];
     $('#metaTable').innerHTML = `<tr><th>#</th><th>Team</th><th>Archetype</th><th>Origin</th><th class="num">Meta share</th><th class="num">Sim win rate</th></tr>` +
@@ -698,6 +701,17 @@ async function gh(path, opts = {}) {
   const r = await fetch('https://api.github.com/repos/' + GH_REPO + path, { ...opts, cache: 'no-store',
     headers: { Accept: opts.raw ? 'application/vnd.github.raw+json' : 'application/vnd.github+json', ...(key ? { Authorization: 'Bearer ' + key } : {}), ...(opts.headers || {}) } });
   return r;
+}
+// Simulated ranking on GitHub: the "Update meta" workflow (new meta, then the ranking, then the app is republished)
+async function rankOnGithub(teams, games) {
+  const url = `https://github.com/${GH_REPO}/actions/workflows/update-meta.yml`;
+  if (localStorage.getItem(GH_KEY)) {
+    const r = await gh('/actions/workflows/update-meta.yml/dispatches', { method: 'POST', body: JSON.stringify({ ref: 'main', inputs: { teams: String(teams), games: String(games), ranking: 'yes' } }) });
+    if (r.status === 204) return $('#rankJob').innerHTML = `<div class="muted" style="font-size:12px;margin-top:6px">Ranking started on GitHub (top ${teams}, ${games} games per opponent). The new ranking appears in the app in about 30 min (reload it then). <a style="color:var(--accent)" target="_blank" href="${url}">Follow the run</a></div>`;
+    toast(`GitHub refused the run (${r.status}): check your GitHub key`, 9000);
+  }
+  window.open(url, '_blank', 'noopener');
+  $('#rankJob').innerHTML = `<div class="muted" style="font-size:12px;margin-top:6px">On the GitHub page press <b>Run workflow</b>, put <b>${teams}</b> in teams and <b>${games}</b> in games (empty = 100 and 3), then the green <b>Run workflow</b>. The new ranking appears in the app in about 30 min. With a GitHub key (Matchup or Evolve tab, "One-tap runs") the app starts it itself.</div>`;
 }
 async function deepOnGithub(a, b, games) {
   if (games > 16) return toast('Deep on GitHub: use Quick or Standard depth');
