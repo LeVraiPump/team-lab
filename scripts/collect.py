@@ -265,7 +265,11 @@ def collect_vr():
             if rank > TOP_N or not link:
                 continue
             pid = link.rstrip("/").split("/")[-1]
-            data = json.loads(get(f"https://vrpaste-backend.vercel.app/api/paste/{pid}?lang=english", f"vrpaste_{pid}.json"))
+            try:
+                data = json.loads(get(f"https://vrpaste-backend.vercel.app/api/paste/{pid}?lang=english", f"vrpaste_{pid}.json"))
+            except Exception as e:  # noqa  a deleted or private paste: skip this team, not the whole update
+                log(f"  ! {name}: team paste not readable ({e}), skipped")
+                continue
             mons = [mon(p["species"], p.get("item"), p.get("ability"), p.get("nature"), p.get("moves", [])) for p in data["teams"]]
             teams.append({"id": f"{ev['slug']}-{rank}", "source": "victoryroad", "event": ev["name"], "kind": ev["kind"],
                           "date": ev["date"], "players": n_players, "player": name, "country": country, "rank": rank,
