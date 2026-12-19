@@ -203,8 +203,9 @@ input.txt { background: var(--panel2); color: var(--text); border: 1px solid var
   <!-- POKEMON -->
   <section class="view" id="v-pokemon">
     <h2>Pokémon</h2>
-    <p class="lead">Usage in the weighted team pool, share of all registered players (recency-weighted), win rate across every recorded game of those players (shrunk towards 50% when there are few games), and trend since the last update.</p>
+    <p class="lead">Usage in the weighted team pool, share of all registered players (recency-weighted), win rate across every recorded game of those players (shrunk towards 50% when there are few games), and trend since the last update. VR columns: Victory Road's own Metagame tables (finished events of the regulation, recency-weighted), which weigh more in how strong a Pokémon counts for the team pool.</p>
     <div class="card"><table id="monTable"></table></div>
+    <div class="card" id="megaCard" style="margin-top:14px;display:none"><h3 style="margin-top:0">Megas at Victory Road</h3><p class="muted" style="font-size:12px;margin:4px 0 8px" id="megaLead"></p><table id="megaTable"></table></div>
   </section>
 
   <!-- SPEED -->
@@ -497,8 +498,19 @@ const MON_COLS = [
   ['last7', 'Last 7 days', p => p.last7_usage, 'num'],
   ['wr', 'Win rate', p => p.win_rate, 'num'],
   ['games', 'Games', p => p.games, 'num'],
+  ['vrusage', 'VR usage', p => p.vr_usage, 'num'],
+  ['vrwr', 'VR win rate', p => p.vr_win_rate, 'num'],
 ];
+function renderMegas() {
+  const V = META.victory_road;
+  if (!V || !V.megas || !V.megas.length) return $('#megaCard').style.display = 'none';
+  $('#megaCard').style.display = '';
+  $('#megaLead').textContent = `A Pokémon counts as its Mega when it holds its own Mega Stone (VR's rule). ${V.events.map(e => e.event + ' (' + e.teams + ' teams)').join(', ')}. In the team pool a Mega holder is judged on its Mega's results, with ${Math.round(100 * V.share)}% of the weight on Victory Road.`;
+  $('#megaTable').innerHTML = `<tr><th></th><th>Mega</th><th class="num">VR usage</th><th class="num">VR win rate</th><th class="num">Games</th></tr>` + V.megas.map(m =>
+    `<tr><td>${mon(m.mega)}</td><td>${esc(m.mega)}</td><td class="num">${m.vr_usage.toFixed(1)}%</td><td class="num wr ${m.vr_win_rate >= 51 ? 'up' : m.vr_win_rate <= 48.5 ? 'down' : ''}">${m.vr_win_rate.toFixed(1)}%</td><td class="num muted">${m.vr_games.toLocaleString()}</td></tr>`).join('');
+}
 function renderMons() {
+  renderMegas();
   const val = MON_COLS.find(c => c[0] === MON_SORT.k)[2];
   const list = META.pokemon.slice().sort((a, b) => {
     const x = val(a), y = val(b);
@@ -512,6 +524,8 @@ function renderMons() {
       <td class="num ${tr > 0.2 ? 'up' : tr < -0.2 ? 'down' : 'muted'}">${tr === '' ? '–' : (tr > 0 ? '+' : '') + tr.toFixed(1)}</td>
       <td class="num">${p.field_usage.toFixed(1)}%</td><td class="num muted">${p.last7_usage == null ? '–' : p.last7_usage.toFixed(1) + '%'}</td>
       <td class="num wr ${p.win_rate >= 51 ? 'up' : p.win_rate <= 48.5 ? 'down' : ''}">${p.win_rate.toFixed(1)}%</td><td class="num muted">${p.games.toLocaleString()}</td>
+      <td class="num">${p.vr_usage == null ? '<span class="muted">–</span>' : p.vr_usage.toFixed(1) + '%'}</td>
+      <td class="num wr ${p.vr_win_rate == null ? '' : p.vr_win_rate >= 51 ? 'up' : p.vr_win_rate <= 48.5 ? 'down' : ''}" title="${p.vr_games ? p.vr_games.toLocaleString() + ' games at Victory Road events' : ''}">${p.vr_win_rate == null ? '<span class="muted">–</span>' : p.vr_win_rate.toFixed(1) + '%'}</td>
       <td>${p.items.slice(0, 3).map(i => `<span class="chip ico">${itemIcon(i[0])}${esc(i[0])} ${i[1]}%</span>`).join('')}</td>
       <td>${p.moves.slice(0, 4).map(i => `<span class="chip ico">${typeIcon(i[0])}${esc(i[0])}</span>`).join('')}</td></tr>`;
     }).join('');

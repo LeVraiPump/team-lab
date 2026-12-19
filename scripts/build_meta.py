@@ -27,7 +27,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 D = json.loads((ROOT / "data" / "teams.json").read_text(encoding="utf-8"))
-from names import clean_mon, clean_species, legal_ability, SPECIES_ABILITIES, ITEM_SPRITE, MOVE_TYPE  # official spellings
+from names import clean_mon, clean_species, mega_form, legal_ability, SPECIES_ABILITIES, ITEM_SPRITE, MOVE_TYPE  # official spellings
 for _t in D["teams"]:
     _t["mons"] = [clean_mon(m) for m in _t["mons"]]
 for _f in D["field"]:
@@ -133,8 +133,51 @@ for s, e in field.items():
     success[s] = wr / 0.5
 
 
+# ---------------------------------------------------------------- Victory Road's Metagame and Megas tables
+# For each VR event, the usage and game win rate of every Pokémon and every Mega (a Pokémon holding its own Mega
+# Stone), as VR's own Metagame / Megas pages show them (scripts/collect.py rebuilds them from the event page).
+# Pump trusts these more than the rest: they get their own weight in the success of a Pokémon (config.json
+# weighting.vr_metagame: share of the success taken from them), and a Mega's own results replace its species' for
+# the Pokémon that holds its stone. Recency-weighted like the rest; an event still running is left out until it is over.
+VR_SHARE = float(W.get("vr_metagame", 0.6))
+vr_events, vr_sp, vr_mega, vr_teams_w = [], {}, {}, 0.0
+for ev in D.get("vr_metagame", []):
+    if not ev.get("finished"):  # still running: its tables move every round, it counts once it is over
+        continue
+    r = recency(ev["date"])
+    if r <= 0 or not ev.get("teams"):
+        continue
+    vr_teams_w += r * ev["teams"]
+    vr_events.append({"event": ev["event"], "date": ev["date"], "teams": ev["teams"], "finished": bool(ev.get("finished")),
+                      "rounds_played": ev.get("rounds_played"), "weight": round(r, 3)})
+    for table, out in ((ev["species"], vr_sp), (ev["megas"], vr_mega)):
+        for name, (n, w, l) in table.items():
+            e = out.setdefault(clean_species(name) if table is ev["species"] else name, {"teams": 0.0, "wins": 0.0, "losses": 0.0, "games_raw": 0})
+            e["teams"] += r * n; e["wins"] += r * w; e["losses"] += r * l; e["games_raw"] += w + l
+
+
+def vr_succ(e):
+    return ((e["wins"] + PRIOR_GAMES / 2) / (e["wins"] + e["losses"] + PRIOR_GAMES)) / 0.5
+
+
+def blend(field_s, vr_e):
+    return math.exp((1 - VR_SHARE) * math.log(field_s) + VR_SHARE * math.log(vr_succ(vr_e))) if vr_e else field_s
+
+
+field_success = dict(success)
+for s_ in set(success) | set(vr_sp):
+    success[s_] = blend(field_success.get(s_, 1.0), vr_sp.get(s_))
+
+
+def mon_success(m):
+    mg = mega_form(m["species"], m.get("item"))
+    if mg and mg in vr_mega:  # the Mega's own VR results instead of its species'
+        return blend(field_success.get(m["species"], 1.0), vr_mega[mg])
+    return success.get(m["species"], 1.0)
+
+
 def team_success(mons):
-    vals = [success.get(m["species"], 1.0) for m in mons]
+    vals = [mon_success(m) for m in mons]
     gm = math.exp(sum(math.log(v) for v in vals) / len(vals))
     return gm ** 2
 
@@ -340,6 +383,17 @@ def item_wr(species, item):
     w, l, g = item_field.get((species, item), (0, 0, 0))
     return [round(100 * (w + PRIOR_GAMES / 2) / (w + l + PRIOR_GAMES), 1), g] if g else [None, 0]
 
+def vr_cols(name, table=None):
+    """Victory Road columns: weighted share of VR teams that brought it, game win rate (shrunk like the field's)."""
+    e = (table or vr_sp).get(name)
+    if not e or not vr_teams_w:
+        return {"vr_usage": None, "vr_win_rate": None, "vr_games": 0}
+    return {"vr_usage": round(100 * e["teams"] / vr_teams_w, 2),
+            "vr_win_rate": round(100 * (e["wins"] + PRIOR_GAMES / 2) / (e["wins"] + e["losses"] + PRIOR_GAMES), 1),
+            "vr_raw_win_rate": round(100 * e["wins"] / (e["wins"] + e["losses"]), 1) if e["wins"] + e["losses"] else None,
+            "vr_games": e["games_raw"]}
+
+
 pokemon = []
 for s in usage:
     e = field.get(s, {"wins": 0, "losses": 0, "entries": 0, "games_raw": 0, "recent": 0})
@@ -356,6 +410,7 @@ for s in usage:
         "last7_usage": round(100 * e["recent"] / n_recent, 2) if n_recent else None,
         "raw_win_rate": round(100 * e["wins"] / g, 1) if g else None,
         "win_rate": round(100 * (e["wins"] + PRIOR_GAMES / 2) / (g + PRIOR_GAMES), 1),
+        **vr_cols(s),
         "items": [i + item_wr(s, i[0]) for i in top(sets[s]["item"], 8)], "abilities": top(sets[s]["ability"], 3), "natures": top(sets[s]["nature"], 4),
         "moves": [[k, round(100 * v / tot, 1)] for k, v in sets[s]["moves"].most_common(16)],
         "spreads": [[json.loads(k), round(100 * v / tot, 1)] for k, v in sets[s]["spread"].most_common(4)],
@@ -379,6 +434,8 @@ out = {
     "pool": {"teams": len(teams), "temporary": temporary, "carried_over": carried, "previous_regulation": prev_reg,
              "new_events": n_events_now, "full_after_events": CO.get("until_events", 3)},
     "teams": teams, "pokemon": pokemon, "baseline": BASE,
+    "victory_road": {"share": VR_SHARE, "events": vr_events,
+                     "megas": sorted([{"mega": k, **vr_cols(k, vr_mega)} for k in vr_mega], key=lambda x: -(x["vr_usage"] or 0))},
     # icons on the page: item -> slot in Showdown's item sprite sheet, move -> type
     "icons": {"items": {k: ITEM_SPRITE[k] for k in {i[0] for p in pokemon for i in p["items"]} | {m.get("item") for t in teams for m in t["mons"]} if k in ITEM_SPRITE},
               "moves": {k: MOVE_TYPE[k] for k in {i[0] for p in pokemon for i in p["moves"]} | {mv for t in teams for m in t["mons"] for mv in m["moves"]} if k in MOVE_TYPE}},

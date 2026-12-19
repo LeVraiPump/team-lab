@@ -13,11 +13,12 @@ event is over, so an update only downloads what is new. Settings: config.json (r
 Output: data/raw/* (cached downloads) and data/teams.json (every team, normalised, with metadata).
 Run:   python scripts/collect.py [--refresh]      (--refresh re-downloads everything)
 """
-import json, re, sys, time, csv, io, ssl, datetime, urllib.request
+import json
+import math, re, sys, time, csv, io, ssl, datetime, urllib.request
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from names import clean_mon, clean_species  # official item / move / ability / nature spellings
+from names import clean_mon, clean_species, mega_form  # official item / move / ability / nature spellings
 
 ROOT = Path(__file__).resolve().parent.parent
 RAW = ROOT / "data" / "raw"
@@ -242,6 +243,42 @@ def discover_vr():
     return events
 
 
+VR_METAGAME = []
+
+
+def vr_metagame(ev, html, rows):
+    """Victory Road's own Metagame and Megas tables for one event, rebuilt from the data of its page: per Pokémon (and
+    per Mega: a Pokémon holding its own Mega Stone) the teams that brought it and their game wins / losses, byes left
+    out (VR's rule). An event still running is marked finished: false (build_meta weighs it by the rounds played)."""
+    hist = []
+    if '"h":[' in html:
+        i = html.index('"h":[')
+        hist, _ = json.JSONDecoder().raw_decode(html[i + 4:])
+    species, megas, n_teams, rounds = {}, {}, 0, 0
+    for k, row in enumerate(rows):
+        icons = row[5] or []
+        if not icons:
+            continue  # no known team: VR leaves these players out too
+        n_teams += 1
+        h = hist[k] if k < len(hist) else []
+        w, l = sum(1 for r in h if r[2] == "V"), sum(1 for r in h if r[2] == "D")
+        if not h:  # no round detail: the record, which may count byes
+            w, l = [int(x) for x in re.findall(r"\d+", row[4])[:2]]
+        rounds = max(rounds, sum(1 for r in h if isinstance(r[0], int) and r[2] in "VDB"))
+        for ic in icons:
+            sp = clean_species(norm_species(ic[1]))
+            if not known_species(sp):
+                continue
+            for table, name in ((species, sp), (megas, mega_form(sp, ic[3] if len(ic) > 3 else ""))):
+                if name:
+                    e = table.setdefault(name, [0, 0, 0])
+                    e[0] += 1; e[1] += w; e[2] += l
+    total = math.ceil(math.log2(max(len(rows), 2))) + 2  # VR's Swiss length: 252 players -> 10 rounds, 277 -> 11
+    return {"event": ev["name"], "slug": ev["slug"], "date": ev["date"], "players": len(rows), "teams": n_teams,
+            "finished": finished(ev["date"], 1), "rounds_played": rounds, "swiss_rounds": total,
+            "species": species, "megas": megas}
+
+
 def collect_vr():
     teams, field = [], []
     for ev in discover_vr():
@@ -251,6 +288,7 @@ def collect_vr():
         n_players = len(rows)
         if n_players < CFG["sources"]["online_min_players"]:
             continue
+        VR_METAGAME.append(vr_metagame(ev, html, rows))
         log(f"Victory Road {ev['date']} {ev['name']}: {n_players} players")
         for row in rows:
             name, _, country, rank, record, icons, link = row[:7]
@@ -482,7 +520,8 @@ if __name__ == "__main__":
             print(f"  ! dropped {name} team {t['id']} ({t['paste_url']}): {[m['species'] for m in t['mons']]}")
             lst.remove(t)
     out = {"generated": time.strftime("%Y-%m-%d %H:%M"), "format": "gen9championsvgc2026regmd",
-           "teams": vr + pd + lim + sheet, "field": vr_field + pd_field + lim_field, "matches": MATCHES}
+           "teams": vr + pd + lim + sheet, "field": vr_field + pd_field + lim_field, "matches": MATCHES,
+           "vr_metagame": VR_METAGAME}
     (ROOT / "data" / "teams.json").write_text(json.dumps(out, ensure_ascii=False, indent=1), encoding="utf-8")
     print(f"teams: {len(out['teams'])} (top {TOP_N}: {len(vr) + len(pd) + len(lim)}, VGCPastes: {len(sheet)}); "
-          f"field entries: {len(out['field'])}; real matches: {len(MATCHES)}")
+          f"field entries: {len(out['field'])}; real matches: {len(MATCHES)}; VR metagame tables: {len(VR_METAGAME)}")

@@ -58,6 +58,20 @@ for i, b in _ITEMS.items():
         STONE_VARIANTS.setdefault(m.group(1), []).append((ITEMS[i], _STATS.get(mega.group(1), (0, 0))))
 
 
+# Mega Stone -> {holder species: Mega form} ("Raichunite Y" -> {"Raichu": "Raichu-Mega-Y"}): a Pokémon is a Mega when it
+# holds its own stone (Victory Road's rule on its Megas page)
+MEGA_OF_STONE = {}
+for i, b in _ITEMS.items():
+    ms = re.search(r"megaStone: \{([^}]*)\}", b)
+    if ms and i in ITEMS:
+        MEGA_OF_STONE[ITEMS[i]] = dict(re.findall(r'"([^"]+)": "([^"]+)"', ms.group(1)))
+
+
+def mega_form(species, item):
+    """The Mega form when this Pokémon holds its own Mega Stone, else None."""
+    return MEGA_OF_STONE.get(_canon(item, ITEMS) if item else "", {}).get(species)
+
+
 # Mega form written as the species ("Charizard-Mega-Y", "Tatsugiri-Curly-Mega") -> the Pokémon brought to the game
 MEGA_BASE = {}
 for b in _DEX.values():

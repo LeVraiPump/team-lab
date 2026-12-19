@@ -28,7 +28,9 @@
   "_official_doc": "Official (RK9) results count this many times an online one, for teams AND Pokémon success. 'auto' = measured by scripts/official_weight.py (how well official results predict official games, vs online ones), blended with official_bonus_prior (worth 2 events) and kept between 1.5 and 4. A number forces it.",
   "vgcpastes_with_result": 0.3,
   "vgcpastes_no_result": 0.12,
-  "prior_games": 20
+  "prior_games": 20,
+  "vr_metagame": 0.6,
+  "_vr_doc": "Share of a Pokémon's success taken from Victory Road's Metagame / Megas tables (usage and game win rate per Pokémon and per Mega, every VR event of the regulation), the rest from the whole field. A Pokémon holding its own Mega Stone uses its Mega's VR results. 0 = ignore them, 1 = only them."
  },
  "carry_over": {
   "_doc": "When 'regulation' changes, set 'previous' to the old name: the old top teams stay as a temporary pool until the new regulation has this many events, with a weight that shrinks as new events arrive.",

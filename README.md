@@ -41,6 +41,18 @@ Command line: `python scripts/collect.py && python scripts/build_meta.py`.
 6. **Deep AI** (2026-12-16, Matchup option on the PC): `preview_sims` = team preview by simulation (best fours of the rule, two lead pairs each, 60 quick games with successive halving, cached per pair of teams), `search_turns` = on turns 1-2 its 4 best pairs of actions are played out in copies of the battle against the foe's 3 likeliest answers (fresh random numbers, 3 turns, then HP / Pokémon left). Duels on meta pairs: preview 69.2% vs the normal AI (600 pairs; 30 games 66.6%, 120 vs 60 games 52.5%), search 55.6% vs normal, preview + search 55.1% vs preview alone. Real matches: no better (accuracy 50.4% vs 53.3% on 1500, 51.3% / 50.0% / 53.0% on 600 for both / preview / normal), so the normal AI stays the default. Cost: ~40x per game. Where it runs: PC server (Matchup → AI "Deep, on this computer", ~6 min at Quick), the web app on a computer with 8+ cores (same option, in the browser; any computer, since Brave hides the real core count), or any device with "Deep, on GitHub": the app copies a one-line request (base64url of JSON `{id, a, b, games}`) to paste into *Run workflow* of `.github/workflows/deep-matchup.yml` (or starts it itself with a fine-grained GitHub key, Actions read/write on this repo only, kept in the browser). `scripts/deep_matchup.js` runs it on the 4-core runner (~20 min at Quick) and the workflow commits `deep/<id>.json` to the `deep-results` branch (30 newest kept, not main: no redeploy), which the app polls through the GitHub API. Note: the repo is public, so these teams and results can be read by anyone.
 7. Switches in `DEFAULTS`: `lookahead` (0 = old AI), `look_mine` / `look_foe` (search widths: 30 / 8 gain 1.7% over 14 / 6, wider gains nothing). Training leaves them alone. A game costs ~30 ms on one core with the lookahead, against ~22 ms without.
 
+## Victory Road's Metagame and Megas tables
+
+For every Victory Road event of the regulation, `scripts/collect.py` rebuilds the tables of its *Metagame* and *Megas*
+pages from the event page it already reads (players, their six Pokémon and items, round results): per Pokémon and per
+Mega (a Pokémon holding its own Mega Stone, VR's rule), the teams that brought it and their game wins / losses, byes
+left out. They match VR's pages to within a game or a team. They go to `teams.json` (`vr_metagame`).
+`scripts/build_meta.py` gives them their own weight: a Pokémon's success (which scales the weight of every team that
+uses it) is taken `weighting.vr_metagame` (0.6) from these VR tables and the rest from the whole field, and a Pokémon
+holding its own Mega Stone is judged on its Mega's VR results. Recency-weighted (14-day half-life); an event still
+running is left out until it is over. `meta.json` gets `vr_usage` / `vr_win_rate` per Pokémon and
+`victory_road.megas`, shown in the Pokémon tab.
+
 ## Simulated ranking on GitHub
 
 `update-meta.yml` re-runs the simulated ranking every morning right after the new meta (`scripts/rank_job.js`:
