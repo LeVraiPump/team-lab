@@ -1,7 +1,7 @@
 'use strict';
 /**
  * Evolve on GitHub Actions (workflow evolve.yml), for the web / phone app: the search runs on the GitHub runner
- * instead of the phone. The app packs the request into one line: base64url of JSON { id, paste, options }.
+ * instead of the phone. The app packs the request into one line: base64url of JSON { id, paste, options, name }.
  * This script runs analysis.evolveTeam and writes evolve/<id>.json (the same result the app shows), which the
  * workflow commits to the deep-results branch where the app picks it up.
  *   node scripts/evolve_job.js <request> [out dir]
@@ -28,6 +28,8 @@ async function main() {
 	const pool = new Pool(Number(process.env.VGC_WORKERS) || require('os').cpus().length);
 	const t0 = Date.now();
 	let last = 0;
+	// kept with the result: the Evolve history in the app lists and searches them
+	const about = { id: req.id, name: String(req.name || '').slice(0, 80) || undefined, start_paste: req.paste, options: req.options || null, started: new Date(t0).toISOString() };
 	try {
 		const paste = (await require('../engine/importer').resolveTeam(req.paste)).paste;
 		const problems = A.validate(paste);
@@ -45,11 +47,11 @@ async function main() {
 		});
 		R.ran_on = 'github';
 		R.seconds = Math.round((Date.now() - t0) / 1000);
-		fs.writeFileSync(file, JSON.stringify({ id: req.id, ok: true, finished: new Date().toISOString(), result: R }));
+		fs.writeFileSync(file, JSON.stringify({ ...about, options, ok: true, finished: new Date().toISOString(), result: R }));
 		console.log(`Done in ${R.seconds} s -> ${file}`);
 	} catch (e) {
 		// the app shows this message instead of waiting forever
-		fs.writeFileSync(file, JSON.stringify({ id: req.id, ok: false, finished: new Date().toISOString(), error: String(e && e.message || e) }));
+		fs.writeFileSync(file, JSON.stringify({ ...about, ok: false, finished: new Date().toISOString(), error: String(e && e.message || e) }));
 		console.error(e);
 	} finally {
 		await pool.close?.();

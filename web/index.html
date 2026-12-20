@@ -138,6 +138,9 @@ pre.paste { white-space: pre-wrap; font: 12px/1.4 ui-monospace, Consolas, monosp
 .mu-moves { font-size: 11.5px; margin-top: 2px; min-width: 190px; }
 .mu-moves > span { white-space: nowrap; }
 .mu-deep { margin-top: 10px; padding: 10px 12px; border: 1px solid var(--line, #2a3140); border-radius: 10px; font-size: 13px; }
+#evoHistList .eh { display:flex; gap:10px; align-items:center; padding:7px 4px; border-bottom:1px solid var(--line, rgba(127,127,127,.18)); cursor:pointer; }
+#evoHistList .eh:hover, #evoHistList .eh.on { background: rgba(127,127,127,.08); }
+#evoHistList .eh .n { flex:1; min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
 #v-matchup .mu-deep textarea, #v-evolve .mu-deep textarea { min-height: 0; height: 54px; font-size: 11px; margin: 6px 0; }
 .mu-deep ol { margin: 6px 0; padding-left: 20px; }
 .mu-saved { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; margin-top: 10px; font-size: 13px; }
@@ -288,6 +291,11 @@ input.txt { background: var(--panel2); color: var(--text); border: 1px solid var
       </div>
       <div id="evoJob"></div>
       <div id="evoGh"></div>
+      <div class="card" id="evoHist" style="margin-top:14px;display:none">
+        <div class="row" style="gap:8px"><h3 style="margin:0">Past runs on GitHub</h3><span class="muted" id="evoHistCount" style="font-size:12px"></span><div class="spacer"></div>
+          <input id="evoHistQ" type="search" placeholder="Search a team, a Pokémon, a change" style="max-width:260px;flex:1"></div>
+        <div id="evoHistList" style="margin-top:8px"></div>
+      </div>
     </div>
     <div id="evoResult"></div>
   </section>
@@ -1031,9 +1039,9 @@ function renderTest(r) {
 }
 
 // ---------------------------------------------------------------- EVOLVE
-function renderEvolve(r) {
+function renderEvolve(r, title) {
     const delta = r.final_win_rate - r.start_win_rate;
-    $('#evoResult').innerHTML = `<div class="grid2" style="margin-top:16px">
+    $('#evoResult').innerHTML = (title ? `<div class="muted" style="margin-top:14px">${title}</div>` : '') + `<div class="grid2" style="margin-top:${title ? 6 : 16}px">
       <div class="card"><div class="muted">Win rate vs the top ${r.opponents} meta teams${r.ran_on === 'github' ? ' · run on GitHub' : ''}</div>
         <div class="big">${pct(r.start_win_rate)} → <span class="${delta > 0 ? 'up' : ''}">${pct(r.final_win_rate)}</span></div>
         <div class="${delta > 0 ? 'up' : 'muted'}">${delta > 0 ? '+' + (100 * delta).toFixed(1) + ' points during the search' : 'No change beat your team by more than the noise.'}</div>
@@ -1072,7 +1080,7 @@ async function evolveOnGithub(paste, options) {
   $('#evoJob').innerHTML = '';
   const id = Math.random().toString(36).slice(2, 10) + Date.now().toString(36).slice(-4);
   const name = team.title || shortName(paste);
-  const request = b64url(JSON.stringify({ id, paste: team.paste, options }));
+  const request = b64url(JSON.stringify({ id, paste: team.paste, options, name }));
   const p = { id, name, options, created: Date.now(), request };
   evoSet([p, ...evoList()].slice(0, 5));
   if (localStorage.getItem(GH_KEY)) {
@@ -1114,8 +1122,9 @@ async function evoPoll(soon) {
         if (r.status !== 200) continue;
         const d = await r.json();
         evoSet(evoList().filter(x => x.id !== p.id));
-        if (d.ok) { renderEvolve(d.result); toast(`Evolve ready: ${esc(p.name)}`, 9000); }
+        if (d.ok) { renderEvolve(d.result, `${esc(p.name)} · just finished on GitHub`); toast(`Evolve ready: ${esc(p.name)}`, 9000); }
         else toast(`Evolve failed: ${esc(d.error)}`, 12000);
+        evoHistory(true);
       } catch (e) {}
     }
     // without a key GitHub allows 60 calls an hour: look at the run itself only every 4th check
@@ -1135,7 +1144,64 @@ async function evoPoll(soon) {
   }
   if (evoList().length) evoTimer = setTimeout(() => evoPoll(false), localStorage.getItem(GH_KEY) ? 20e3 : 60e3);
 }
-renderEvoGh(); evoPoll(false);
+// History: every Evolve run on GitHub (deep-results branch, evolve/index.json written by the workflow), newest first,
+// 10 at a time with a search box, so it stays short however many runs there are. Read from raw.githubusercontent.com
+// (no API quota; up to ~5 min behind).
+const EVO_RAW = `https://raw.githubusercontent.com/${GH_REPO}/deep-results/evolve/`;
+let EVO_HIST = null, evoShown = 10, evoOpen = null;
+async function evoHistory(fresh) {
+  if (!window.VGC_WEB || !GH_REPO) return;
+  try {
+    const r = await fetch(EVO_RAW + 'index.json' + (fresh ? '?t=' + Date.now() : ''), { cache: 'no-store' });
+    if (r.ok) EVO_HIST = (await r.json()).runs || [];
+  } catch (e) {}
+  renderEvoHistory();
+}
+function evoDate(t) {
+  if (!t) return '';
+  const d = new Date(t);
+  return d.toLocaleDateString('en-GB', { day: 'numeric', month: 'short' }) + ' ' + d.toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' });
+}
+function renderEvoHistory() {
+  const box = $('#evoHist');
+  if (!EVO_HIST || !EVO_HIST.length) return box.style.display = 'none';
+  box.style.display = '';
+  const q = $('#evoHistQ').value.trim().toLowerCase();
+  const words = q.split(/\s+/).filter(Boolean);
+  const hits = EVO_HIST.filter(h => {
+    const text = [h.name, ...(h.mons || []), ...(h.changes || []), evoDate(h.finished)].join(' ').toLowerCase();
+    return words.every(w => text.includes(w));
+  });
+  $('#evoHistCount').textContent = q ? `${hits.length} of ${EVO_HIST.length}` : `${EVO_HIST.length}`;
+  const shown = hits.slice(0, evoShown);
+  const gain = h => {
+    const a = h.verified ? h.verified.start : h.start, b = h.verified ? h.verified.final : h.final;
+    if (a == null || b == null) return '';
+    const d = 100 * (b - a);
+    return `<span class="${d > 0 ? 'up' : 'muted'}" title="${h.verified ? 'checked on new games' : 'during the search'}">${pct(a)} → ${pct(b)}</span>`;
+  };
+  $('#evoHistList').innerHTML = (shown.length ? shown.map(h => `<div class="eh${evoOpen === h.id ? ' on' : ''}" data-id="${esc(h.id)}">
+      <span class="muted" style="font-size:12px;width:92px;flex:none">${evoDate(h.finished)}</span>
+      <span class="n"><b>${esc(h.name)}</b>${h.options ? ` <span class="muted" style="font-size:12px">· ${h.options.generations} gen</span>` : ''}</span>
+      ${h.ok ? gain(h) : '<span class="down" style="font-size:12px">failed</span>'}</div>`).join('')
+    : '<div class="muted" style="padding:8px 4px">No run matches this search.</div>')
+    + (hits.length > shown.length ? `<div style="margin-top:8px"><button class="ghost" id="evoMore" style="padding:3px 12px;font-size:12px">Show ${Math.min(10, hits.length - shown.length)} more</button></div>` : '');
+  $('#evoHistList').querySelectorAll('.eh').forEach(x => x.onclick = () => openEvoRun(x.dataset.id));
+  if ($('#evoMore')) $('#evoMore').onclick = () => { evoShown += 10; renderEvoHistory(); };
+}
+async function openEvoRun(id) {
+  const h = EVO_HIST.find(x => x.id === id);
+  if (!h.ok) return toast(`This run failed: ${esc(h.error || 'no result')}`, 9000);
+  evoOpen = id; renderEvoHistory();
+  try {
+    const r = await fetch(EVO_RAW + id + '.json', { cache: 'no-store' });
+    const d = await r.json();
+    renderEvolve(d.result, `<b>${esc(h.name)}</b> · ${evoDate(h.finished)} · run on GitHub`);
+    $('#evoResult').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  } catch (e) { toast('Could not load this run: try again in a moment'); }
+}
+$('#evoHistQ').oninput = () => { evoShown = 10; renderEvoHistory(); };
+renderEvoGh(); evoPoll(false); evoHistory(true);
 
 renderSaved();
 loadMeta().catch(e => { $('#metaInfo').textContent = 'Could not load the meta: ' + e.message; });

@@ -1,7 +1,7 @@
 # Evolve for the web / phone app (Evolve tab, "Run on: GitHub"): the search runs here instead of on the phone.
 # The app copies a one-line request; paste it into "request" and press Run workflow (or the app starts it itself with
-# a GitHub key). The result is committed to the deep-results branch, folder evolve/ (not main: no redeploy), and the
-# app shows it as soon as it is there. Free: public repository, standard runner.
+# a GitHub key). The result is committed to the deep-results branch, folder evolve/ (not main: no redeploy), with
+# evolve/index.json listing every run for the app's Evolve history; the app shows it as soon as it is there. Free: public repository, standard runner.
 name: Evolve
 run-name: Evolve ${{ github.event.inputs.label }}
 on:
@@ -49,9 +49,9 @@ jobs:
             fi
             cd "$RUNNER_TEMP/res"
             mkdir -p evolve
-            # keep the 30 newest results
-            ls -t evolve/*.json 2>/dev/null | tail -n +30 | xargs -r git rm -q
+            # every result is kept (a few KB each): the app's Evolve history lists them through evolve/index.json
             cp "$RUNNER_TEMP"/evolve/*.json evolve/
+            node "$GITHUB_WORKSPACE/scripts/evolve_index.js" evolve
             git add evolve
             git commit -q -m "Evolve result"
             git push -q origin deep-results && break

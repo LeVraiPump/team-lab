@@ -67,8 +67,9 @@ In the phone / web app, the Evolve tab has **Run on: This device / GitHub** (Git
 the search runs in `.github/workflows/evolve.yml` (`scripts/evolve_job.js`, standard runner, free on a public repo)
 instead of on the phone's processor. Like Deep matchup: the app checks the team, then copies a one-line request
 (base64url of JSON `{id, paste, options}`) to paste into *Run workflow*, or starts it itself with the same GitHub key.
-The result is committed to `evolve/<id>.json` on the `deep-results` branch (30 newest kept, no redeploy) and the app
-polls for it, even after being closed. The team and its result can be read by anyone, as the repo is public.
+The result is committed to `evolve/<id>.json` on the `deep-results` branch (every run kept, no redeploy) and the app
+polls for it, even after being closed. `scripts/evolve_index.js` keeps `evolve/index.json` (every run, newest first),
+which the app's **Past runs on GitHub** list reads: 10 at a time, with a search box (team, Pokémon, change). The team and its result can be read by anyone, as the repo is public.
 
 ## Automatic training on GitHub (learned team preview)
 
