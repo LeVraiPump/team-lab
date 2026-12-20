@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-19 21:59",
+ "generated": "2026-12-20 00:42",
  "format": "gen9championsvgc2026regmd",
  "teams": [
   {
@@ -291642,7 +291642,7 @@
    "date": "2026-12-19",
    "players": 252,
    "teams": 250,
-   "finished": false,
+   "finished": true,
    "rounds_played": 8,
    "swiss_rounds": 10,
    "species": {
