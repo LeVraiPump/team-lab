@@ -56,7 +56,8 @@ running is left out until it is over. `meta.json` gets `vr_usage` / `vr_win_rate
 ## Simulated ranking on GitHub
 
 `update-meta.yml` re-runs the simulated ranking every morning right after the new meta (`scripts/rank_job.js`:
-top 100 teams, 3 games per opponent on average, ~20-30 min on the 4-core runner, free on a public repo), so
+500 teams ranked, 2 games per opponent on average, ~1.5-2 h on the 4-core runner, free on a public repo: nearly
+the whole pool, so the best team of the whole meta comes out, not only the best of the most played), so
 `data/ranking.json` always matches the meta the phone app shows. In the phone app, **Re-run on GitHub** (Meta tab)
 starts the same workflow with the chosen settings (with the GitHub key, or by opening *Run workflow*);
 **Run on this device** still runs it in the browser. `ranking: no` in *Run workflow* skips it.

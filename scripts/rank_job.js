@@ -1,7 +1,8 @@
 'use strict';
 /**
  * Simulated ranking of the meta on GitHub Actions (step of update-meta.yml): the same as "Run ranking" in the app,
- * written to data/ranking.json. Settings: the arguments, else Pump's standard: top 100 teams, 3 games per opponent on average.
+ * written to data/ranking.json. Settings: the arguments, else Pump's standard: 500 teams ranked (nearly the whole pool, so the best team
+ * of the whole meta comes out, not only the best of the most played), 2 games per opponent on average (~1.5-2 h).
  *   node scripts/rank_job.js [teams] [games per opponent]
  */
 const fs = require('fs');
@@ -11,8 +12,8 @@ const ROOT = path.join(__dirname, '..');
 const clamp = (v, lo, hi) => { v = Math.round(+v); return Number.isFinite(v) && v > 0 ? Math.max(lo, Math.min(hi, v)) : null; };
 
 async function main() {
-	const teams = clamp(process.argv[2], 5, 600) || 100;
-	const games = clamp(process.argv[3], 1, 20) || 3;
+	const teams = clamp(process.argv[2], 5, 1000) || 500;
+	const games = clamp(process.argv[3], 1, 20) || 2;
 	const A = require('../engine/analysis');
 	const { Pool } = require('../engine/pool');
 	const pool = new Pool(Number(process.env.VGC_WORKERS) || require('os').cpus().length);
