@@ -1,6 +1,6 @@
 {
- "generated": "2026-12-20 00:42",
- "built": "2026-12-20 00:42",
+ "generated": "2026-12-20 10:35",
+ "built": "2026-12-20 10:35",
  "format": "gen9championsvgc2026regmd",
  "regulation": {
   "name": "M-D",
@@ -426,7 +426,7 @@
    ],
    "meta_share": 2.28,
    "meta_rank": 1,
-   "prev_rank": 2,
+   "prev_rank": 1,
    "is_new": false
   },
   {
@@ -652,7 +652,7 @@
    ],
    "meta_share": 2.227,
    "meta_rank": 2,
-   "prev_rank": 1,
+   "prev_rank": 2,
    "is_new": false
   },
   {
@@ -1114,7 +1114,7 @@
    ],
    "meta_share": 1.443,
    "meta_rank": 4,
-   "prev_rank": 5,
+   "prev_rank": 4,
    "is_new": false
   },
   {
@@ -1338,7 +1338,7 @@
    ],
    "meta_share": 1.436,
    "meta_rank": 5,
-   "prev_rank": 4,
+   "prev_rank": 5,
    "is_new": false
   },
   {
@@ -2221,7 +2221,7 @@
    ],
    "meta_share": 0.816,
    "meta_rank": 10,
-   "prev_rank": 11,
+   "prev_rank": 10,
    "is_new": false
   },
   {
@@ -2390,7 +2390,7 @@
    ],
    "meta_share": 0.816,
    "meta_rank": 11,
-   "prev_rank": 10,
+   "prev_rank": 11,
    "is_new": false
   },
   {
@@ -2572,7 +2572,7 @@
    ],
    "meta_share": 0.784,
    "meta_rank": 12,
-   "prev_rank": 13,
+   "prev_rank": 12,
    "is_new": false
   },
   {
@@ -2753,7 +2753,7 @@
    ],
    "meta_share": 0.781,
    "meta_rank": 13,
-   "prev_rank": 12,
+   "prev_rank": 13,
    "is_new": false
   },
   {
@@ -3103,7 +3103,7 @@
    ],
    "meta_share": 0.695,
    "meta_rank": 15,
-   "prev_rank": 16,
+   "prev_rank": 15,
    "is_new": false
   },
   {
@@ -3282,7 +3282,7 @@
    ],
    "meta_share": 0.681,
    "meta_rank": 16,
-   "prev_rank": 17,
+   "prev_rank": 16,
    "is_new": false
   },
   {
@@ -3445,7 +3445,7 @@
    ],
    "meta_share": 0.669,
    "meta_rank": 17,
-   "prev_rank": 15,
+   "prev_rank": 17,
    "is_new": false
   },
   {
@@ -4134,7 +4134,7 @@
    ],
    "meta_share": 0.593,
    "meta_rank": 21,
-   "prev_rank": 24,
+   "prev_rank": 21,
    "is_new": false
   },
   {
@@ -4293,7 +4293,7 @@
    ],
    "meta_share": 0.592,
    "meta_rank": 22,
-   "prev_rank": 23,
+   "prev_rank": 22,
    "is_new": false
   },
   {
@@ -4477,7 +4477,7 @@
    ],
    "meta_share": 0.586,
    "meta_rank": 23,
-   "prev_rank": 27,
+   "prev_rank": 23,
    "is_new": false
   },
   {
@@ -4647,7 +4647,7 @@
    ],
    "meta_share": 0.582,
    "meta_rank": 24,
-   "prev_rank": 21,
+   "prev_rank": 24,
    "is_new": false
   },
   {
@@ -4808,7 +4808,7 @@
    ],
    "meta_share": 0.581,
    "meta_rank": 25,
-   "prev_rank": 26,
+   "prev_rank": 25,
    "is_new": false
   },
   {
@@ -4968,7 +4968,7 @@
    ],
    "meta_share": 0.569,
    "meta_rank": 26,
-   "prev_rank": 25,
+   "prev_rank": 26,
    "is_new": false
   },
   {
@@ -5139,7 +5139,7 @@
    ],
    "meta_share": 0.565,
    "meta_rank": 27,
-   "prev_rank": 28,
+   "prev_rank": 27,
    "is_new": false
   },
   {
@@ -5301,7 +5301,7 @@
    ],
    "meta_share": 0.557,
    "meta_rank": 28,
-   "prev_rank": 22,
+   "prev_rank": 28,
    "is_new": false
   },
   {
@@ -5471,7 +5471,7 @@
    ],
    "meta_share": 0.547,
    "meta_rank": 29,
-   "prev_rank": 32,
+   "prev_rank": 29,
    "is_new": false
   },
   {
@@ -5815,7 +5815,7 @@
    ],
    "meta_share": 0.541,
    "meta_rank": 31,
-   "prev_rank": 29,
+   "prev_rank": 31,
    "is_new": false
   },
   {
@@ -5995,7 +5995,7 @@
    ],
    "meta_share": 0.528,
    "meta_rank": 32,
-   "prev_rank": 31,
+   "prev_rank": 32,
    "is_new": false
   },
   {
@@ -6176,7 +6176,7 @@
    ],
    "meta_share": 0.521,
    "meta_rank": 33,
-   "prev_rank": 38,
+   "prev_rank": 33,
    "is_new": false
   },
   {
@@ -6526,7 +6526,7 @@
    ],
    "meta_share": 0.512,
    "meta_rank": 35,
-   "prev_rank": 33,
+   "prev_rank": 35,
    "is_new": false
   },
   {
@@ -6732,7 +6732,7 @@
    ],
    "meta_share": 0.508,
    "meta_rank": 36,
-   "prev_rank": 35,
+   "prev_rank": 36,
    "is_new": false
   },
   {
@@ -6902,7 +6902,7 @@
    ],
    "meta_share": 0.5,
    "meta_rank": 37,
-   "prev_rank": 36,
+   "prev_rank": 37,
    "is_new": false
   },
   {
@@ -7074,7 +7074,7 @@
    ],
    "meta_share": 0.495,
    "meta_rank": 38,
-   "prev_rank": 37,
+   "prev_rank": 38,
    "is_new": false
   },
   {
@@ -7231,7 +7231,7 @@
    ],
    "meta_share": 0.48,
    "meta_rank": 39,
-   "prev_rank": 41,
+   "prev_rank": 39,
    "is_new": false
   },
   {
@@ -7402,7 +7402,7 @@
    ],
    "meta_share": 0.479,
    "meta_rank": 40,
-   "prev_rank": 43,
+   "prev_rank": 40,
    "is_new": false
   },
   {
@@ -7597,7 +7597,7 @@
    ],
    "meta_share": 0.479,
    "meta_rank": 41,
-   "prev_rank": 39,
+   "prev_rank": 41,
    "is_new": false
   },
   {
@@ -7928,7 +7928,7 @@
    ],
    "meta_share": 0.47,
    "meta_rank": 43,
-   "prev_rank": 40,
+   "prev_rank": 43,
    "is_new": false
   },
   {
@@ -8302,7 +8302,7 @@
    ],
    "meta_share": 0.442,
    "meta_rank": 45,
-   "prev_rank": 48,
+   "prev_rank": 45,
    "is_new": false
   },
   {
@@ -8804,7 +8804,7 @@
    ],
    "meta_share": 0.426,
    "meta_rank": 48,
-   "prev_rank": 45,
+   "prev_rank": 48,
    "is_new": false
   },
   {
@@ -8962,7 +8962,7 @@
    ],
    "meta_share": 0.378,
    "meta_rank": 49,
-   "prev_rank": 50,
+   "prev_rank": 49,
    "is_new": false
   },
   {
@@ -9132,7 +9132,7 @@
    ],
    "meta_share": 0.378,
    "meta_rank": 50,
-   "prev_rank": 49,
+   "prev_rank": 50,
    "is_new": false
   },
   {
@@ -9303,7 +9303,7 @@
    ],
    "meta_share": 0.374,
    "meta_rank": 51,
-   "prev_rank": 53,
+   "prev_rank": 51,
    "is_new": false
   },
   {
@@ -9470,7 +9470,7 @@
    ],
    "meta_share": 0.373,
    "meta_rank": 52,
-   "prev_rank": 51,
+   "prev_rank": 52,
    "is_new": false
   },
   {
@@ -9629,7 +9629,7 @@
    ],
    "meta_share": 0.368,
    "meta_rank": 53,
-   "prev_rank": 55,
+   "prev_rank": 53,
    "is_new": false
   },
   {
@@ -9798,7 +9798,7 @@
    ],
    "meta_share": 0.368,
    "meta_rank": 54,
-   "prev_rank": 52,
+   "prev_rank": 54,
    "is_new": false
   },
   {
@@ -9957,7 +9957,7 @@
    ],
    "meta_share": 0.367,
    "meta_rank": 55,
-   "prev_rank": 54,
+   "prev_rank": 55,
    "is_new": false
   },
   {
@@ -10458,7 +10458,7 @@
    ],
    "meta_share": 0.354,
    "meta_rank": 58,
-   "prev_rank": 59,
+   "prev_rank": 58,
    "is_new": false
   },
   {
@@ -10632,7 +10632,7 @@
    ],
    "meta_share": 0.353,
    "meta_rank": 59,
-   "prev_rank": 58,
+   "prev_rank": 59,
    "is_new": false
   },
   {
@@ -10961,7 +10961,7 @@
    ],
    "meta_share": 0.347,
    "meta_rank": 61,
-   "prev_rank": 64,
+   "prev_rank": 61,
    "is_new": false
   },
   {
@@ -11148,7 +11148,7 @@
    ],
    "meta_share": 0.346,
    "meta_rank": 62,
-   "prev_rank": 63,
+   "prev_rank": 62,
    "is_new": false
   },
   {
@@ -11321,7 +11321,7 @@
    ],
    "meta_share": 0.341,
    "meta_rank": 63,
-   "prev_rank": 68,
+   "prev_rank": 63,
    "is_new": false
   },
   {
@@ -11489,7 +11489,7 @@
    ],
    "meta_share": 0.341,
    "meta_rank": 64,
-   "prev_rank": 65,
+   "prev_rank": 64,
    "is_new": false
   },
   {
@@ -11650,7 +11650,7 @@
    ],
    "meta_share": 0.34,
    "meta_rank": 65,
-   "prev_rank": 66,
+   "prev_rank": 65,
    "is_new": false
   },
   {
@@ -11812,7 +11812,7 @@
    ],
    "meta_share": 0.339,
    "meta_rank": 66,
-   "prev_rank": 61,
+   "prev_rank": 66,
    "is_new": false
   },
   {
@@ -12131,7 +12131,7 @@
    ],
    "meta_share": 0.332,
    "meta_rank": 68,
-   "prev_rank": 62,
+   "prev_rank": 68,
    "is_new": false
   },
   {
@@ -12290,7 +12290,7 @@
    ],
    "meta_share": 0.33,
    "meta_rank": 69,
-   "prev_rank": 75,
+   "prev_rank": 69,
    "is_new": false
   },
   {
@@ -12952,7 +12952,7 @@
    ],
    "meta_share": 0.319,
    "meta_rank": 73,
-   "prev_rank": 69,
+   "prev_rank": 73,
    "is_new": false
   },
   {
@@ -13290,7 +13290,7 @@
    ],
    "meta_share": 0.315,
    "meta_rank": 75,
-   "prev_rank": 73,
+   "prev_rank": 75,
    "is_new": false
   },
   {
@@ -13449,7 +13449,7 @@
    ],
    "meta_share": 0.313,
    "meta_rank": 76,
-   "prev_rank": 77,
+   "prev_rank": 76,
    "is_new": false
   },
   {
@@ -13620,7 +13620,7 @@
    ],
    "meta_share": 0.307,
    "meta_rank": 77,
-   "prev_rank": 80,
+   "prev_rank": 77,
    "is_new": false
   },
   {
@@ -13777,7 +13777,7 @@
    ],
    "meta_share": 0.305,
    "meta_rank": 78,
-   "prev_rank": 79,
+   "prev_rank": 78,
    "is_new": false
   },
   {
@@ -13948,7 +13948,7 @@
    ],
    "meta_share": 0.304,
    "meta_rank": 79,
-   "prev_rank": 78,
+   "prev_rank": 79,
    "is_new": false
   },
   {
@@ -14105,7 +14105,7 @@
    ],
    "meta_share": 0.296,
    "meta_rank": 80,
-   "prev_rank": 82,
+   "prev_rank": 80,
    "is_new": false
   },
   {
@@ -14267,7 +14267,7 @@
    ],
    "meta_share": 0.296,
    "meta_rank": 81,
-   "prev_rank": 76,
+   "prev_rank": 81,
    "is_new": false
   },
   {
@@ -14428,7 +14428,7 @@
    ],
    "meta_share": 0.294,
    "meta_rank": 82,
-   "prev_rank": 81,
+   "prev_rank": 82,
    "is_new": false
   },
   {
@@ -14915,7 +14915,7 @@
    ],
    "meta_share": 0.287,
    "meta_rank": 85,
-   "prev_rank": 90,
+   "prev_rank": 85,
    "is_new": false
   },
   {
@@ -15243,7 +15243,7 @@
    ],
    "meta_share": 0.286,
    "meta_rank": 87,
-   "prev_rank": 85,
+   "prev_rank": 87,
    "is_new": false
   },
   {
@@ -15719,7 +15719,7 @@
    ],
    "meta_share": 0.278,
    "meta_rank": 90,
-   "prev_rank": 92,
+   "prev_rank": 90,
    "is_new": false
   },
   {
@@ -15877,7 +15877,7 @@
    ],
    "meta_share": 0.274,
    "meta_rank": 91,
-   "prev_rank": 93,
+   "prev_rank": 91,
    "is_new": false
   },
   {
@@ -16037,7 +16037,7 @@
    ],
    "meta_share": 0.273,
    "meta_rank": 92,
-   "prev_rank": 98,
+   "prev_rank": 92,
    "is_new": false
   },
   {
@@ -16197,7 +16197,7 @@
    ],
    "meta_share": 0.273,
    "meta_rank": 93,
-   "prev_rank": 87,
+   "prev_rank": 93,
    "is_new": false
   },
   {
@@ -16357,7 +16357,7 @@
    ],
    "meta_share": 0.269,
    "meta_rank": 94,
-   "prev_rank": 95,
+   "prev_rank": 94,
    "is_new": false
   },
   {
@@ -16518,7 +16518,7 @@
    ],
    "meta_share": 0.268,
    "meta_rank": 95,
-   "prev_rank": 91,
+   "prev_rank": 95,
    "is_new": false
   },
   {
@@ -16675,7 +16675,7 @@
    ],
    "meta_share": 0.265,
    "meta_rank": 96,
-   "prev_rank": 99,
+   "prev_rank": 96,
    "is_new": false
   },
   {
@@ -16846,7 +16846,7 @@
    ],
    "meta_share": 0.263,
    "meta_rank": 97,
-   "prev_rank": 94,
+   "prev_rank": 97,
    "is_new": false
   },
   {
@@ -17018,7 +17018,7 @@
    ],
    "meta_share": 0.261,
    "meta_rank": 98,
-   "prev_rank": 96,
+   "prev_rank": 98,
    "is_new": false
   },
   {
@@ -17175,7 +17175,7 @@
    ],
    "meta_share": 0.256,
    "meta_rank": 99,
-   "prev_rank": 97,
+   "prev_rank": 99,
    "is_new": false
   },
   {
@@ -17491,7 +17491,7 @@
    ],
    "meta_share": 0.253,
    "meta_rank": 101,
-   "prev_rank": 106,
+   "prev_rank": 101,
    "is_new": false
   },
   {
@@ -17648,7 +17648,7 @@
    ],
    "meta_share": 0.252,
    "meta_rank": 102,
-   "prev_rank": 105,
+   "prev_rank": 102,
    "is_new": false
   },
   {
@@ -17806,7 +17806,7 @@
    ],
    "meta_share": 0.25,
    "meta_rank": 103,
-   "prev_rank": 101,
+   "prev_rank": 103,
    "is_new": false
   },
   {
@@ -17963,7 +17963,7 @@
    ],
    "meta_share": 0.248,
    "meta_rank": 104,
-   "prev_rank": 102,
+   "prev_rank": 104,
    "is_new": false
   },
   {
@@ -18120,7 +18120,7 @@
    ],
    "meta_share": 0.239,
    "meta_rank": 105,
-   "prev_rank": 107,
+   "prev_rank": 105,
    "is_new": false
   },
   {
@@ -18278,7 +18278,7 @@
    ],
    "meta_share": 0.238,
    "meta_rank": 106,
-   "prev_rank": 103,
+   "prev_rank": 106,
    "is_new": false
   },
   {
@@ -18448,7 +18448,7 @@
    ],
    "meta_share": 0.238,
    "meta_rank": 107,
-   "prev_rank": 111,
+   "prev_rank": 107,
    "is_new": false
   },
   {
@@ -18608,7 +18608,7 @@
    ],
    "meta_share": 0.238,
    "meta_rank": 108,
-   "prev_rank": 116,
+   "prev_rank": 108,
    "is_new": false
   },
   {
@@ -18767,7 +18767,7 @@
    ],
    "meta_share": 0.238,
    "meta_rank": 109,
-   "prev_rank": 104,
+   "prev_rank": 109,
    "is_new": false
   },
   {
@@ -19085,7 +19085,7 @@
    ],
    "meta_share": 0.236,
    "meta_rank": 111,
-   "prev_rank": 115,
+   "prev_rank": 111,
    "is_new": false
   },
   {
@@ -19254,7 +19254,7 @@
    ],
    "meta_share": 0.235,
    "meta_rank": 112,
-   "prev_rank": 120,
+   "prev_rank": 112,
    "is_new": false
   },
   {
@@ -19596,7 +19596,7 @@
    ],
    "meta_share": 0.234,
    "meta_rank": 114,
-   "prev_rank": 112,
+   "prev_rank": 114,
    "is_new": false
   },
   {
@@ -19755,7 +19755,7 @@
    ],
    "meta_share": 0.232,
    "meta_rank": 115,
-   "prev_rank": 117,
+   "prev_rank": 115,
    "is_new": false
   },
   {
@@ -19911,7 +19911,7 @@
    ],
    "meta_share": 0.232,
    "meta_rank": 116,
-   "prev_rank": 114,
+   "prev_rank": 116,
    "is_new": false
   },
   {
@@ -20070,7 +20070,7 @@
    ],
    "meta_share": 0.23,
    "meta_rank": 117,
-   "prev_rank": 119,
+   "prev_rank": 117,
    "is_new": false
   },
   {
@@ -20260,7 +20260,7 @@
    ],
    "meta_share": 0.229,
    "meta_rank": 118,
-   "prev_rank": 121,
+   "prev_rank": 118,
    "is_new": false
   },
   {
@@ -20415,7 +20415,7 @@
    ],
    "meta_share": 0.228,
    "meta_rank": 119,
-   "prev_rank": 109,
+   "prev_rank": 119,
    "is_new": false
   },
   {
@@ -20575,7 +20575,7 @@
    ],
    "meta_share": 0.227,
    "meta_rank": 120,
-   "prev_rank": 118,
+   "prev_rank": 120,
    "is_new": false
   },
   {
@@ -20736,7 +20736,7 @@
    ],
    "meta_share": 0.226,
    "meta_rank": 121,
-   "prev_rank": 108,
+   "prev_rank": 121,
    "is_new": false
   },
   {
@@ -20898,7 +20898,7 @@
    ],
    "meta_share": 0.225,
    "meta_rank": 122,
-   "prev_rank": 124,
+   "prev_rank": 122,
    "is_new": false
   },
   {
@@ -21060,7 +21060,7 @@
    ],
    "meta_share": 0.224,
    "meta_rank": 123,
-   "prev_rank": 125,
+   "prev_rank": 123,
    "is_new": false
   },
   {
@@ -21229,7 +21229,7 @@
    ],
    "meta_share": 0.223,
    "meta_rank": 124,
-   "prev_rank": 123,
+   "prev_rank": 124,
    "is_new": false
   },
   {
@@ -21388,7 +21388,7 @@
    ],
    "meta_share": 0.222,
    "meta_rank": 125,
-   "prev_rank": 122,
+   "prev_rank": 125,
    "is_new": false
   },
   {
@@ -21547,7 +21547,7 @@
    ],
    "meta_share": 0.215,
    "meta_rank": 126,
-   "prev_rank": 130,
+   "prev_rank": 126,
    "is_new": false
   },
   {
@@ -21705,7 +21705,7 @@
    ],
    "meta_share": 0.214,
    "meta_rank": 127,
-   "prev_rank": 128,
+   "prev_rank": 127,
    "is_new": false
   },
   {
@@ -21867,7 +21867,7 @@
    ],
    "meta_share": 0.213,
    "meta_rank": 128,
-   "prev_rank": 131,
+   "prev_rank": 128,
    "is_new": false
   },
   {
@@ -22036,7 +22036,7 @@
    ],
    "meta_share": 0.213,
    "meta_rank": 129,
-   "prev_rank": 126,
+   "prev_rank": 129,
    "is_new": false
   },
   {
@@ -22197,7 +22197,7 @@
    ],
    "meta_share": 0.211,
    "meta_rank": 130,
-   "prev_rank": 134,
+   "prev_rank": 130,
    "is_new": false
   },
   {
@@ -22355,7 +22355,7 @@
    ],
    "meta_share": 0.205,
    "meta_rank": 131,
-   "prev_rank": 129,
+   "prev_rank": 131,
    "is_new": false
   },
   {
@@ -22512,7 +22512,7 @@
    ],
    "meta_share": 0.205,
    "meta_rank": 132,
-   "prev_rank": 133,
+   "prev_rank": 132,
    "is_new": false
   },
   {
@@ -22687,7 +22687,7 @@
    ],
    "meta_share": 0.205,
    "meta_rank": 133,
-   "prev_rank": 132,
+   "prev_rank": 133,
    "is_new": false
   },
   {
@@ -22843,7 +22843,7 @@
    ],
    "meta_share": 0.204,
    "meta_rank": 134,
-   "prev_rank": 127,
+   "prev_rank": 134,
    "is_new": false
   },
   {
@@ -23344,7 +23344,7 @@
    ],
    "meta_share": 0.198,
    "meta_rank": 137,
-   "prev_rank": 147,
+   "prev_rank": 137,
    "is_new": false
   },
   {
@@ -23502,7 +23502,7 @@
    ],
    "meta_share": 0.198,
    "meta_rank": 138,
-   "prev_rank": 150,
+   "prev_rank": 138,
    "is_new": false
   },
   {
@@ -23662,7 +23662,7 @@
    ],
    "meta_share": 0.197,
    "meta_rank": 139,
-   "prev_rank": 140,
+   "prev_rank": 139,
    "is_new": false
   },
   {
@@ -23822,7 +23822,7 @@
    ],
    "meta_share": 0.197,
    "meta_rank": 140,
-   "prev_rank": 138,
+   "prev_rank": 140,
    "is_new": false
   },
   {
@@ -23983,7 +23983,7 @@
    ],
    "meta_share": 0.197,
    "meta_rank": 141,
-   "prev_rank": 137,
+   "prev_rank": 141,
    "is_new": false
   },
   {
@@ -24153,7 +24153,7 @@
    ],
    "meta_share": 0.196,
    "meta_rank": 142,
-   "prev_rank": 151,
+   "prev_rank": 142,
    "is_new": false
   },
   {
@@ -24313,7 +24313,7 @@
    ],
    "meta_share": 0.196,
    "meta_rank": 143,
-   "prev_rank": 144,
+   "prev_rank": 143,
    "is_new": false
   },
   {
@@ -24472,7 +24472,7 @@
    ],
    "meta_share": 0.196,
    "meta_rank": 144,
-   "prev_rank": 152,
+   "prev_rank": 144,
    "is_new": false
   },
   {
@@ -24631,7 +24631,7 @@
    ],
    "meta_share": 0.195,
    "meta_rank": 145,
-   "prev_rank": 141,
+   "prev_rank": 145,
    "is_new": false
   },
   {
@@ -24791,7 +24791,7 @@
    ],
    "meta_share": 0.195,
    "meta_rank": 146,
-   "prev_rank": 142,
+   "prev_rank": 146,
    "is_new": false
   },
   {
@@ -24949,7 +24949,7 @@
    ],
    "meta_share": 0.194,
    "meta_rank": 147,
-   "prev_rank": 149,
+   "prev_rank": 147,
    "is_new": false
   },
   {
@@ -25110,7 +25110,7 @@
    ],
    "meta_share": 0.193,
    "meta_rank": 148,
-   "prev_rank": 139,
+   "prev_rank": 148,
    "is_new": false
   },
   {
@@ -25266,7 +25266,7 @@
    ],
    "meta_share": 0.193,
    "meta_rank": 149,
-   "prev_rank": 153,
+   "prev_rank": 149,
    "is_new": false
   },
   {
@@ -25425,7 +25425,7 @@
    ],
    "meta_share": 0.192,
    "meta_rank": 150,
-   "prev_rank": 159,
+   "prev_rank": 150,
    "is_new": false
   },
   {
@@ -25585,7 +25585,7 @@
    ],
    "meta_share": 0.191,
    "meta_rank": 151,
-   "prev_rank": 154,
+   "prev_rank": 151,
    "is_new": false
   },
   {
@@ -25745,7 +25745,7 @@
    ],
    "meta_share": 0.19,
    "meta_rank": 152,
-   "prev_rank": 145,
+   "prev_rank": 152,
    "is_new": false
   },
   {
@@ -25903,7 +25903,7 @@
    ],
    "meta_share": 0.19,
    "meta_rank": 153,
-   "prev_rank": 158,
+   "prev_rank": 153,
    "is_new": false
   },
   {
@@ -26063,7 +26063,7 @@
    ],
    "meta_share": 0.189,
    "meta_rank": 154,
-   "prev_rank": 146,
+   "prev_rank": 154,
    "is_new": false
   },
   {
@@ -26223,7 +26223,7 @@
    ],
    "meta_share": 0.189,
    "meta_rank": 155,
-   "prev_rank": 148,
+   "prev_rank": 155,
    "is_new": false
   },
   {
@@ -26391,7 +26391,7 @@
    ],
    "meta_share": 0.187,
    "meta_rank": 156,
-   "prev_rank": 157,
+   "prev_rank": 156,
    "is_new": false
   },
   {
@@ -26550,7 +26550,7 @@
    ],
    "meta_share": 0.187,
    "meta_rank": 157,
-   "prev_rank": 143,
+   "prev_rank": 157,
    "is_new": false
   },
   {
@@ -26718,7 +26718,7 @@
    ],
    "meta_share": 0.186,
    "meta_rank": 158,
-   "prev_rank": 161,
+   "prev_rank": 158,
    "is_new": false
   },
   {
@@ -26876,7 +26876,7 @@
    ],
    "meta_share": 0.185,
    "meta_rank": 159,
-   "prev_rank": 155,
+   "prev_rank": 159,
    "is_new": false
   },
   {
@@ -27035,7 +27035,7 @@
    ],
    "meta_share": 0.185,
    "meta_rank": 160,
-   "prev_rank": 156,
+   "prev_rank": 160,
    "is_new": false
   },
   {
@@ -27195,7 +27195,7 @@
    ],
    "meta_share": 0.183,
    "meta_rank": 161,
-   "prev_rank": 166,
+   "prev_rank": 161,
    "is_new": false
   },
   {
@@ -27521,7 +27521,7 @@
    ],
    "meta_share": 0.181,
    "meta_rank": 163,
-   "prev_rank": 174,
+   "prev_rank": 163,
    "is_new": false
   },
   {
@@ -27840,7 +27840,7 @@
    ],
    "meta_share": 0.179,
    "meta_rank": 165,
-   "prev_rank": 169,
+   "prev_rank": 165,
    "is_new": false
   },
   {
@@ -27998,7 +27998,7 @@
    ],
    "meta_share": 0.179,
    "meta_rank": 166,
-   "prev_rank": 170,
+   "prev_rank": 166,
    "is_new": false
   },
   {
@@ -28155,7 +28155,7 @@
    ],
    "meta_share": 0.178,
    "meta_rank": 167,
-   "prev_rank": 172,
+   "prev_rank": 167,
    "is_new": false
   },
   {
@@ -28313,7 +28313,7 @@
    ],
    "meta_share": 0.177,
    "meta_rank": 168,
-   "prev_rank": 160,
+   "prev_rank": 168,
    "is_new": false
   },
   {
@@ -28474,7 +28474,7 @@
    ],
    "meta_share": 0.177,
    "meta_rank": 169,
-   "prev_rank": 177,
+   "prev_rank": 169,
    "is_new": false
   },
   {
@@ -28633,7 +28633,7 @@
    ],
    "meta_share": 0.176,
    "meta_rank": 170,
-   "prev_rank": 167,
+   "prev_rank": 170,
    "is_new": false
   },
   {
@@ -28792,7 +28792,7 @@
    ],
    "meta_share": 0.175,
    "meta_rank": 171,
-   "prev_rank": 173,
+   "prev_rank": 171,
    "is_new": false
   },
   {
@@ -28950,7 +28950,7 @@
    ],
    "meta_share": 0.175,
    "meta_rank": 172,
-   "prev_rank": 163,
+   "prev_rank": 172,
    "is_new": false
   },
   {
@@ -29108,7 +29108,7 @@
    ],
    "meta_share": 0.173,
    "meta_rank": 173,
-   "prev_rank": 165,
+   "prev_rank": 173,
    "is_new": false
   },
   {
@@ -29267,7 +29267,7 @@
    ],
    "meta_share": 0.173,
    "meta_rank": 174,
-   "prev_rank": 176,
+   "prev_rank": 174,
    "is_new": false
   },
   {
@@ -29427,7 +29427,7 @@
    ],
    "meta_share": 0.173,
    "meta_rank": 175,
-   "prev_rank": 180,
+   "prev_rank": 175,
    "is_new": false
   },
   {
@@ -29585,7 +29585,7 @@
    ],
    "meta_share": 0.172,
    "meta_rank": 176,
-   "prev_rank": 171,
+   "prev_rank": 176,
    "is_new": false
   },
   {
@@ -29754,7 +29754,7 @@
    ],
    "meta_share": 0.172,
    "meta_rank": 177,
-   "prev_rank": 178,
+   "prev_rank": 177,
    "is_new": false
   },
   {
@@ -29913,7 +29913,7 @@
    ],
    "meta_share": 0.172,
    "meta_rank": 178,
-   "prev_rank": 168,
+   "prev_rank": 178,
    "is_new": false
   },
   {
@@ -30072,7 +30072,7 @@
    ],
    "meta_share": 0.168,
    "meta_rank": 179,
-   "prev_rank": 184,
+   "prev_rank": 179,
    "is_new": false
   },
   {
@@ -30233,7 +30233,7 @@
    ],
    "meta_share": 0.168,
    "meta_rank": 180,
-   "prev_rank": 175,
+   "prev_rank": 180,
    "is_new": false
   },
   {
@@ -30393,7 +30393,7 @@
    ],
    "meta_share": 0.168,
    "meta_rank": 181,
-   "prev_rank": 179,
+   "prev_rank": 181,
    "is_new": false
   },
   {
@@ -30551,7 +30551,7 @@
    ],
    "meta_share": 0.167,
    "meta_rank": 182,
-   "prev_rank": 181,
+   "prev_rank": 182,
    "is_new": false
   },
   {
@@ -30885,7 +30885,7 @@
    ],
    "meta_share": 0.166,
    "meta_rank": 184,
-   "prev_rank": 182,
+   "prev_rank": 184,
    "is_new": false
   },
   {
@@ -31044,7 +31044,7 @@
    ],
    "meta_share": 0.165,
    "meta_rank": 185,
-   "prev_rank": 188,
+   "prev_rank": 185,
    "is_new": false
   },
   {
@@ -31369,7 +31369,7 @@
    ],
    "meta_share": 0.163,
    "meta_rank": 187,
-   "prev_rank": 198,
+   "prev_rank": 187,
    "is_new": false
   },
   {
@@ -31530,7 +31530,7 @@
    ],
    "meta_share": 0.163,
    "meta_rank": 188,
-   "prev_rank": 196,
+   "prev_rank": 188,
    "is_new": false
   },
   {
@@ -31689,7 +31689,7 @@
    ],
    "meta_share": 0.162,
    "meta_rank": 189,
-   "prev_rank": 192,
+   "prev_rank": 189,
    "is_new": false
   },
   {
@@ -31848,7 +31848,7 @@
    ],
    "meta_share": 0.162,
    "meta_rank": 190,
-   "prev_rank": 187,
+   "prev_rank": 190,
    "is_new": false
   },
   {
@@ -32007,7 +32007,7 @@
    ],
    "meta_share": 0.161,
    "meta_rank": 191,
-   "prev_rank": 185,
+   "prev_rank": 191,
    "is_new": false
   },
   {
@@ -32165,7 +32165,7 @@
    ],
    "meta_share": 0.16,
    "meta_rank": 192,
-   "prev_rank": 191,
+   "prev_rank": 192,
    "is_new": false
   },
   {
@@ -32324,7 +32324,7 @@
    ],
    "meta_share": 0.16,
    "meta_rank": 193,
-   "prev_rank": 189,
+   "prev_rank": 193,
    "is_new": false
   },
   {
@@ -32638,7 +32638,7 @@
    ],
    "meta_share": 0.159,
    "meta_rank": 195,
-   "prev_rank": 200,
+   "prev_rank": 195,
    "is_new": false
   },
   {
@@ -32794,7 +32794,7 @@
    ],
    "meta_share": 0.158,
    "meta_rank": 196,
-   "prev_rank": 199,
+   "prev_rank": 196,
    "is_new": false
   },
   {
@@ -32954,7 +32954,7 @@
    ],
    "meta_share": 0.158,
    "meta_rank": 197,
-   "prev_rank": 202,
+   "prev_rank": 197,
    "is_new": false
   },
   {
@@ -33116,7 +33116,7 @@
    ],
    "meta_share": 0.156,
    "meta_rank": 198,
-   "prev_rank": 190,
+   "prev_rank": 198,
    "is_new": false
   },
   {
@@ -33274,7 +33274,7 @@
    ],
    "meta_share": 0.155,
    "meta_rank": 199,
-   "prev_rank": 195,
+   "prev_rank": 199,
    "is_new": false
   },
   {
@@ -33433,7 +33433,7 @@
    ],
    "meta_share": 0.155,
    "meta_rank": 200,
-   "prev_rank": 193,
+   "prev_rank": 200,
    "is_new": false
   },
   {
@@ -33750,7 +33750,7 @@
    ],
    "meta_share": 0.153,
    "meta_rank": 202,
-   "prev_rank": 197,
+   "prev_rank": 202,
    "is_new": false
   },
   {
@@ -33918,7 +33918,7 @@
    ],
    "meta_share": 0.151,
    "meta_rank": 203,
-   "prev_rank": 206,
+   "prev_rank": 203,
    "is_new": false
   },
   {
@@ -34075,7 +34075,7 @@
    ],
    "meta_share": 0.149,
    "meta_rank": 204,
-   "prev_rank": 208,
+   "prev_rank": 204,
    "is_new": false
   },
   {
@@ -34393,7 +34393,7 @@
    ],
    "meta_share": 0.146,
    "meta_rank": 206,
-   "prev_rank": 204,
+   "prev_rank": 206,
    "is_new": false
   },
   {
@@ -34553,7 +34553,7 @@
    ],
    "meta_share": 0.145,
    "meta_rank": 207,
-   "prev_rank": 203,
+   "prev_rank": 207,
    "is_new": false
   },
   {
@@ -34710,7 +34710,7 @@
    ],
    "meta_share": 0.144,
    "meta_rank": 208,
-   "prev_rank": 214,
+   "prev_rank": 208,
    "is_new": false
   },
   {
@@ -34870,7 +34870,7 @@
    ],
    "meta_share": 0.143,
    "meta_rank": 209,
-   "prev_rank": 210,
+   "prev_rank": 209,
    "is_new": false
   },
   {
@@ -35027,7 +35027,7 @@
    ],
    "meta_share": 0.143,
    "meta_rank": 210,
-   "prev_rank": 209,
+   "prev_rank": 210,
    "is_new": false
   },
   {
@@ -35184,7 +35184,7 @@
    ],
    "meta_share": 0.143,
    "meta_rank": 211,
-   "prev_rank": 218,
+   "prev_rank": 211,
    "is_new": false
   },
   {
@@ -35342,7 +35342,7 @@
    ],
    "meta_share": 0.142,
    "meta_rank": 212,
-   "prev_rank": 211,
+   "prev_rank": 212,
    "is_new": false
   },
   {
@@ -35502,7 +35502,7 @@
    ],
    "meta_share": 0.141,
    "meta_rank": 213,
-   "prev_rank": 207,
+   "prev_rank": 213,
    "is_new": false
   },
   {
@@ -35660,7 +35660,7 @@
    ],
    "meta_share": 0.141,
    "meta_rank": 214,
-   "prev_rank": 216,
+   "prev_rank": 214,
    "is_new": false
   },
   {
@@ -35819,7 +35819,7 @@
    ],
    "meta_share": 0.138,
    "meta_rank": 215,
-   "prev_rank": 227,
+   "prev_rank": 215,
    "is_new": false
   },
   {
@@ -35978,7 +35978,7 @@
    ],
    "meta_share": 0.138,
    "meta_rank": 216,
-   "prev_rank": 224,
+   "prev_rank": 216,
    "is_new": false
   },
   {
@@ -36137,7 +36137,7 @@
    ],
    "meta_share": 0.137,
    "meta_rank": 217,
-   "prev_rank": 215,
+   "prev_rank": 217,
    "is_new": false
   },
   {
@@ -36293,7 +36293,7 @@
    ],
    "meta_share": 0.136,
    "meta_rank": 218,
-   "prev_rank": 220,
+   "prev_rank": 218,
    "is_new": false
   },
   {
@@ -36449,7 +36449,7 @@
    ],
    "meta_share": 0.136,
    "meta_rank": 219,
-   "prev_rank": 222,
+   "prev_rank": 219,
    "is_new": false
   },
   {
@@ -36607,7 +36607,7 @@
    ],
    "meta_share": 0.136,
    "meta_rank": 220,
-   "prev_rank": 213,
+   "prev_rank": 220,
    "is_new": false
   },
   {
@@ -36765,7 +36765,7 @@
    ],
    "meta_share": 0.135,
    "meta_rank": 221,
-   "prev_rank": 226,
+   "prev_rank": 221,
    "is_new": false
   },
   {
@@ -36927,7 +36927,7 @@
    ],
    "meta_share": 0.134,
    "meta_rank": 222,
-   "prev_rank": 212,
+   "prev_rank": 222,
    "is_new": false
   },
   {
@@ -37085,7 +37085,7 @@
    ],
    "meta_share": 0.134,
    "meta_rank": 223,
-   "prev_rank": 225,
+   "prev_rank": 223,
    "is_new": false
   },
   {
@@ -37245,7 +37245,7 @@
    ],
    "meta_share": 0.134,
    "meta_rank": 224,
-   "prev_rank": 221,
+   "prev_rank": 224,
    "is_new": false
   },
   {
@@ -37402,7 +37402,7 @@
    ],
    "meta_share": 0.133,
    "meta_rank": 225,
-   "prev_rank": 219,
+   "prev_rank": 225,
    "is_new": false
   },
   {
@@ -37563,7 +37563,7 @@
    ],
    "meta_share": 0.132,
    "meta_rank": 226,
-   "prev_rank": 223,
+   "prev_rank": 226,
    "is_new": false
   },
   {
@@ -37726,7 +37726,7 @@
    ],
    "meta_share": 0.132,
    "meta_rank": 227,
-   "prev_rank": 217,
+   "prev_rank": 227,
    "is_new": false
   },
   {
@@ -37898,7 +37898,7 @@
    ],
    "meta_share": 0.132,
    "meta_rank": 228,
-   "prev_rank": 231,
+   "prev_rank": 228,
    "is_new": false
   },
   {
@@ -38055,7 +38055,7 @@
    ],
    "meta_share": 0.131,
    "meta_rank": 229,
-   "prev_rank": 234,
+   "prev_rank": 229,
    "is_new": false
   },
   {
@@ -38373,7 +38373,7 @@
    ],
    "meta_share": 0.129,
    "meta_rank": 231,
-   "prev_rank": 237,
+   "prev_rank": 231,
    "is_new": false
   },
   {
@@ -38532,7 +38532,7 @@
    ],
    "meta_share": 0.129,
    "meta_rank": 232,
-   "prev_rank": 229,
+   "prev_rank": 232,
    "is_new": false
   },
   {
@@ -38691,7 +38691,7 @@
    ],
    "meta_share": 0.129,
    "meta_rank": 233,
-   "prev_rank": 242,
+   "prev_rank": 233,
    "is_new": false
   },
   {
@@ -38849,7 +38849,7 @@
    ],
    "meta_share": 0.128,
    "meta_rank": 234,
-   "prev_rank": 228,
+   "prev_rank": 234,
    "is_new": false
   },
   {
@@ -39010,7 +39010,7 @@
    ],
    "meta_share": 0.128,
    "meta_rank": 235,
-   "prev_rank": 243,
+   "prev_rank": 235,
    "is_new": false
   },
   {
@@ -39169,7 +39169,7 @@
    ],
    "meta_share": 0.127,
    "meta_rank": 236,
-   "prev_rank": 239,
+   "prev_rank": 236,
    "is_new": false
   },
   {
@@ -39326,7 +39326,7 @@
    ],
    "meta_share": 0.127,
    "meta_rank": 237,
-   "prev_rank": 246,
+   "prev_rank": 237,
    "is_new": false
   },
   {
@@ -39486,7 +39486,7 @@
    ],
    "meta_share": 0.126,
    "meta_rank": 238,
-   "prev_rank": 241,
+   "prev_rank": 238,
    "is_new": false
   },
   {
@@ -39645,7 +39645,7 @@
    ],
    "meta_share": 0.126,
    "meta_rank": 239,
-   "prev_rank": 257,
+   "prev_rank": 239,
    "is_new": false
   },
   {
@@ -39803,7 +39803,7 @@
    ],
    "meta_share": 0.126,
    "meta_rank": 240,
-   "prev_rank": 232,
+   "prev_rank": 240,
    "is_new": false
   },
   {
@@ -39961,7 +39961,7 @@
    ],
    "meta_share": 0.125,
    "meta_rank": 241,
-   "prev_rank": 254,
+   "prev_rank": 241,
    "is_new": false
   },
   {
@@ -40118,7 +40118,7 @@
    ],
    "meta_share": 0.125,
    "meta_rank": 242,
-   "prev_rank": 251,
+   "prev_rank": 242,
    "is_new": false
   },
   {
@@ -40277,7 +40277,7 @@
    ],
    "meta_share": 0.125,
    "meta_rank": 243,
-   "prev_rank": 233,
+   "prev_rank": 243,
    "is_new": false
   },
   {
@@ -40438,7 +40438,7 @@
    ],
    "meta_share": 0.125,
    "meta_rank": 244,
-   "prev_rank": 236,
+   "prev_rank": 244,
    "is_new": false
   },
   {
@@ -40600,7 +40600,7 @@
    ],
    "meta_share": 0.124,
    "meta_rank": 245,
-   "prev_rank": 235,
+   "prev_rank": 245,
    "is_new": false
   },
   {
@@ -40757,7 +40757,7 @@
    ],
    "meta_share": 0.124,
    "meta_rank": 246,
-   "prev_rank": 253,
+   "prev_rank": 246,
    "is_new": false
   },
   {
@@ -40929,7 +40929,7 @@
    ],
    "meta_share": 0.124,
    "meta_rank": 247,
-   "prev_rank": 252,
+   "prev_rank": 247,
    "is_new": false
   },
   {
@@ -41095,7 +41095,7 @@
    ],
    "meta_share": 0.124,
    "meta_rank": 248,
-   "prev_rank": 244,
+   "prev_rank": 248,
    "is_new": false
   },
   {
@@ -41250,7 +41250,7 @@
    ],
    "meta_share": 0.124,
    "meta_rank": 249,
-   "prev_rank": 247,
+   "prev_rank": 249,
    "is_new": false
   },
   {
@@ -41411,7 +41411,7 @@
    ],
    "meta_share": 0.124,
    "meta_rank": 250,
-   "prev_rank": 238,
+   "prev_rank": 250,
    "is_new": false
   },
   {
@@ -41571,7 +41571,7 @@
    ],
    "meta_share": 0.124,
    "meta_rank": 251,
-   "prev_rank": 255,
+   "prev_rank": 251,
    "is_new": false
   },
   {
@@ -41731,7 +41731,7 @@
    ],
    "meta_share": 0.123,
    "meta_rank": 252,
-   "prev_rank": 240,
+   "prev_rank": 252,
    "is_new": false
   },
   {
@@ -41889,7 +41889,7 @@
    ],
    "meta_share": 0.123,
    "meta_rank": 253,
-   "prev_rank": 250,
+   "prev_rank": 253,
    "is_new": false
   },
   {
@@ -42050,7 +42050,7 @@
    ],
    "meta_share": 0.123,
    "meta_rank": 254,
-   "prev_rank": 261,
+   "prev_rank": 254,
    "is_new": false
   },
   {
@@ -42211,7 +42211,7 @@
    ],
    "meta_share": 0.122,
    "meta_rank": 255,
-   "prev_rank": 260,
+   "prev_rank": 255,
    "is_new": false
   },
   {
@@ -42528,7 +42528,7 @@
    ],
    "meta_share": 0.122,
    "meta_rank": 257,
-   "prev_rank": 248,
+   "prev_rank": 257,
    "is_new": false
   },
   {
@@ -42687,7 +42687,7 @@
    ],
    "meta_share": 0.122,
    "meta_rank": 258,
-   "prev_rank": 245,
+   "prev_rank": 258,
    "is_new": false
   },
   {
@@ -42846,7 +42846,7 @@
    ],
    "meta_share": 0.121,
    "meta_rank": 259,
-   "prev_rank": 249,
+   "prev_rank": 259,
    "is_new": false
   },
   {
@@ -43005,7 +43005,7 @@
    ],
    "meta_share": 0.12,
    "meta_rank": 260,
-   "prev_rank": 265,
+   "prev_rank": 260,
    "is_new": false
   },
   {
@@ -43163,7 +43163,7 @@
    ],
    "meta_share": 0.12,
    "meta_rank": 261,
-   "prev_rank": 258,
+   "prev_rank": 261,
    "is_new": false
   },
   {
@@ -43335,7 +43335,7 @@
    ],
    "meta_share": 0.119,
    "meta_rank": 262,
-   "prev_rank": 259,
+   "prev_rank": 262,
    "is_new": false
   },
   {
@@ -43493,7 +43493,7 @@
    ],
    "meta_share": 0.117,
    "meta_rank": 263,
-   "prev_rank": 262,
+   "prev_rank": 263,
    "is_new": false
   },
   {
@@ -43651,7 +43651,7 @@
    ],
    "meta_share": 0.117,
    "meta_rank": 264,
-   "prev_rank": 267,
+   "prev_rank": 264,
    "is_new": false
   },
   {
@@ -43810,7 +43810,7 @@
    ],
    "meta_share": 0.116,
    "meta_rank": 265,
-   "prev_rank": 272,
+   "prev_rank": 265,
    "is_new": false
   },
   {
@@ -43969,7 +43969,7 @@
    ],
    "meta_share": 0.116,
    "meta_rank": 266,
-   "prev_rank": 268,
+   "prev_rank": 266,
    "is_new": false
   },
   {
@@ -44127,7 +44127,7 @@
    ],
    "meta_share": 0.116,
    "meta_rank": 267,
-   "prev_rank": 271,
+   "prev_rank": 267,
    "is_new": false
   },
   {
@@ -44286,7 +44286,7 @@
    ],
    "meta_share": 0.116,
    "meta_rank": 268,
-   "prev_rank": 263,
+   "prev_rank": 268,
    "is_new": false
   },
   {
@@ -44443,7 +44443,7 @@
    ],
    "meta_share": 0.115,
    "meta_rank": 269,
-   "prev_rank": 266,
+   "prev_rank": 269,
    "is_new": false
   },
   {
@@ -44601,7 +44601,7 @@
    ],
    "meta_share": 0.115,
    "meta_rank": 270,
-   "prev_rank": 278,
+   "prev_rank": 270,
    "is_new": false
   },
   {
@@ -44760,7 +44760,7 @@
    ],
    "meta_share": 0.115,
    "meta_rank": 271,
-   "prev_rank": 264,
+   "prev_rank": 271,
    "is_new": false
   },
   {
@@ -44921,7 +44921,7 @@
    ],
    "meta_share": 0.115,
    "meta_rank": 272,
-   "prev_rank": 269,
+   "prev_rank": 272,
    "is_new": false
   },
   {
@@ -45395,7 +45395,7 @@
    ],
    "meta_share": 0.113,
    "meta_rank": 275,
-   "prev_rank": 283,
+   "prev_rank": 275,
    "is_new": false
   },
   {
@@ -45555,7 +45555,7 @@
    ],
    "meta_share": 0.113,
    "meta_rank": 276,
-   "prev_rank": 275,
+   "prev_rank": 276,
    "is_new": false
   },
   {
@@ -45872,7 +45872,7 @@
    ],
    "meta_share": 0.111,
    "meta_rank": 278,
-   "prev_rank": 282,
+   "prev_rank": 278,
    "is_new": false
   },
   {
@@ -46032,7 +46032,7 @@
    ],
    "meta_share": 0.111,
    "meta_rank": 279,
-   "prev_rank": 276,
+   "prev_rank": 279,
    "is_new": false
   },
   {
@@ -46188,7 +46188,7 @@
    ],
    "meta_share": 0.11,
    "meta_rank": 280,
-   "prev_rank": 284,
+   "prev_rank": 280,
    "is_new": false
   },
   {
@@ -46348,7 +46348,7 @@
    ],
    "meta_share": 0.11,
    "meta_rank": 281,
-   "prev_rank": 285,
+   "prev_rank": 281,
    "is_new": false
   },
   {
@@ -46506,7 +46506,7 @@
    ],
    "meta_share": 0.11,
    "meta_rank": 282,
-   "prev_rank": 281,
+   "prev_rank": 282,
    "is_new": false
   },
   {
@@ -46664,7 +46664,7 @@
    ],
    "meta_share": 0.11,
    "meta_rank": 283,
-   "prev_rank": 270,
+   "prev_rank": 283,
    "is_new": false
   },
   {
@@ -46823,7 +46823,7 @@
    ],
    "meta_share": 0.11,
    "meta_rank": 284,
-   "prev_rank": 287,
+   "prev_rank": 284,
    "is_new": false
   },
   {
@@ -46980,7 +46980,7 @@
    ],
    "meta_share": 0.109,
    "meta_rank": 285,
-   "prev_rank": 286,
+   "prev_rank": 285,
    "is_new": false
   },
   {
@@ -47138,7 +47138,7 @@
    ],
    "meta_share": 0.109,
    "meta_rank": 286,
-   "prev_rank": 279,
+   "prev_rank": 286,
    "is_new": false
   },
   {
@@ -47297,7 +47297,7 @@
    ],
    "meta_share": 0.109,
    "meta_rank": 287,
-   "prev_rank": 280,
+   "prev_rank": 287,
    "is_new": false
   },
   {
@@ -47456,7 +47456,7 @@
    ],
    "meta_share": 0.107,
    "meta_rank": 288,
-   "prev_rank": 290,
+   "prev_rank": 288,
    "is_new": false
   },
   {
@@ -47618,7 +47618,7 @@
    ],
    "meta_share": 0.106,
    "meta_rank": 289,
-   "prev_rank": 288,
+   "prev_rank": 289,
    "is_new": false
   },
   {
@@ -47775,7 +47775,7 @@
    ],
    "meta_share": 0.104,
    "meta_rank": 290,
-   "prev_rank": 293,
+   "prev_rank": 290,
    "is_new": false
   },
   {
@@ -47934,7 +47934,7 @@
    ],
    "meta_share": 0.104,
    "meta_rank": 291,
-   "prev_rank": 292,
+   "prev_rank": 291,
    "is_new": false
   },
   {
@@ -48096,7 +48096,7 @@
    ],
    "meta_share": 0.103,
    "meta_rank": 292,
-   "prev_rank": 289,
+   "prev_rank": 292,
    "is_new": false
   },
   {
@@ -48254,7 +48254,7 @@
    ],
    "meta_share": 0.101,
    "meta_rank": 293,
-   "prev_rank": 298,
+   "prev_rank": 293,
    "is_new": false
   },
   {
@@ -48412,7 +48412,7 @@
    ],
    "meta_share": 0.1,
    "meta_rank": 294,
-   "prev_rank": 291,
+   "prev_rank": 294,
    "is_new": false
   },
   {
@@ -48571,7 +48571,7 @@
    ],
    "meta_share": 0.1,
    "meta_rank": 295,
-   "prev_rank": 296,
+   "prev_rank": 295,
    "is_new": false
   },
   {
@@ -48730,7 +48730,7 @@
    ],
    "meta_share": 0.1,
    "meta_rank": 296,
-   "prev_rank": 297,
+   "prev_rank": 296,
    "is_new": false
   },
   {
@@ -48887,7 +48887,7 @@
    ],
    "meta_share": 0.099,
    "meta_rank": 297,
-   "prev_rank": 302,
+   "prev_rank": 297,
    "is_new": false
   },
   {
@@ -49047,7 +49047,7 @@
    ],
    "meta_share": 0.099,
    "meta_rank": 298,
-   "prev_rank": 294,
+   "prev_rank": 298,
    "is_new": false
   },
   {
@@ -49206,7 +49206,7 @@
    ],
    "meta_share": 0.098,
    "meta_rank": 299,
-   "prev_rank": 306,
+   "prev_rank": 299,
    "is_new": false
   },
   {
@@ -49365,7 +49365,7 @@
    ],
    "meta_share": 0.098,
    "meta_rank": 300,
-   "prev_rank": 301,
+   "prev_rank": 300,
    "is_new": false
   },
   {
@@ -49522,7 +49522,7 @@
    ],
    "meta_share": 0.098,
    "meta_rank": 301,
-   "prev_rank": 304,
+   "prev_rank": 301,
    "is_new": false
   },
   {
@@ -49678,7 +49678,7 @@
    ],
    "meta_share": 0.097,
    "meta_rank": 302,
-   "prev_rank": 308,
+   "prev_rank": 302,
    "is_new": false
   },
   {
@@ -49836,7 +49836,7 @@
    ],
    "meta_share": 0.097,
    "meta_rank": 303,
-   "prev_rank": 307,
+   "prev_rank": 303,
    "is_new": false
   },
   {
@@ -49993,7 +49993,7 @@
    ],
    "meta_share": 0.097,
    "meta_rank": 304,
-   "prev_rank": 299,
+   "prev_rank": 304,
    "is_new": false
   },
   {
@@ -50312,7 +50312,7 @@
    ],
    "meta_share": 0.097,
    "meta_rank": 306,
-   "prev_rank": 300,
+   "prev_rank": 306,
    "is_new": false
   },
   {
@@ -50473,7 +50473,7 @@
    ],
    "meta_share": 0.097,
    "meta_rank": 307,
-   "prev_rank": 295,
+   "prev_rank": 307,
    "is_new": false
   },
   {
@@ -50630,7 +50630,7 @@
    ],
    "meta_share": 0.096,
    "meta_rank": 308,
-   "prev_rank": 303,
+   "prev_rank": 308,
    "is_new": false
   },
   {
@@ -50788,7 +50788,7 @@
    ],
    "meta_share": 0.094,
    "meta_rank": 309,
-   "prev_rank": 317,
+   "prev_rank": 309,
    "is_new": false
   },
   {
@@ -50947,7 +50947,7 @@
    ],
    "meta_share": 0.094,
    "meta_rank": 310,
-   "prev_rank": 311,
+   "prev_rank": 310,
    "is_new": false
   },
   {
@@ -51105,7 +51105,7 @@
    ],
    "meta_share": 0.094,
    "meta_rank": 311,
-   "prev_rank": 312,
+   "prev_rank": 311,
    "is_new": false
   },
   {
@@ -51266,7 +51266,7 @@
    ],
    "meta_share": 0.094,
    "meta_rank": 312,
-   "prev_rank": 309,
+   "prev_rank": 312,
    "is_new": false
   },
   {
@@ -51428,7 +51428,7 @@
    ],
    "meta_share": 0.092,
    "meta_rank": 313,
-   "prev_rank": 316,
+   "prev_rank": 313,
    "is_new": false
   },
   {
@@ -51589,7 +51589,7 @@
    ],
    "meta_share": 0.092,
    "meta_rank": 314,
-   "prev_rank": 320,
+   "prev_rank": 314,
    "is_new": false
   },
   {
@@ -51744,7 +51744,7 @@
    ],
    "meta_share": 0.092,
    "meta_rank": 315,
-   "prev_rank": 321,
+   "prev_rank": 315,
    "is_new": false
   },
   {
@@ -51904,7 +51904,7 @@
    ],
    "meta_share": 0.092,
    "meta_rank": 316,
-   "prev_rank": 314,
+   "prev_rank": 316,
    "is_new": false
   },
   {
@@ -52063,7 +52063,7 @@
    ],
    "meta_share": 0.092,
    "meta_rank": 317,
-   "prev_rank": 313,
+   "prev_rank": 317,
    "is_new": false
   },
   {
@@ -52238,7 +52238,7 @@
    ],
    "meta_share": 0.091,
    "meta_rank": 318,
-   "prev_rank": 328,
+   "prev_rank": 318,
    "is_new": false
   },
   {
@@ -52398,7 +52398,7 @@
    ],
    "meta_share": 0.091,
    "meta_rank": 319,
-   "prev_rank": 322,
+   "prev_rank": 319,
    "is_new": false
   },
   {
@@ -52558,7 +52558,7 @@
    ],
    "meta_share": 0.091,
    "meta_rank": 320,
-   "prev_rank": 318,
+   "prev_rank": 320,
    "is_new": false
   },
   {
@@ -52716,7 +52716,7 @@
    ],
    "meta_share": 0.091,
    "meta_rank": 321,
-   "prev_rank": 310,
+   "prev_rank": 321,
    "is_new": false
   },
   {
@@ -52875,7 +52875,7 @@
    ],
    "meta_share": 0.091,
    "meta_rank": 322,
-   "prev_rank": 319,
+   "prev_rank": 322,
    "is_new": false
   },
   {
@@ -53033,7 +53033,7 @@
    ],
    "meta_share": 0.091,
    "meta_rank": 323,
-   "prev_rank": 326,
+   "prev_rank": 323,
    "is_new": false
   },
   {
@@ -53194,7 +53194,7 @@
    ],
    "meta_share": 0.091,
    "meta_rank": 324,
-   "prev_rank": 333,
+   "prev_rank": 324,
    "is_new": false
   },
   {
@@ -53516,7 +53516,7 @@
    ],
    "meta_share": 0.09,
    "meta_rank": 326,
-   "prev_rank": 324,
+   "prev_rank": 326,
    "is_new": false
   },
   {
@@ -53672,7 +53672,7 @@
    ],
    "meta_share": 0.09,
    "meta_rank": 327,
-   "prev_rank": 315,
+   "prev_rank": 327,
    "is_new": false
   },
   {
@@ -53833,7 +53833,7 @@
    ],
    "meta_share": 0.089,
    "meta_rank": 328,
-   "prev_rank": 327,
+   "prev_rank": 328,
    "is_new": false
   },
   {
@@ -53991,7 +53991,7 @@
    ],
    "meta_share": 0.089,
    "meta_rank": 329,
-   "prev_rank": 335,
+   "prev_rank": 329,
    "is_new": false
   },
   {
@@ -54150,7 +54150,7 @@
    ],
    "meta_share": 0.089,
    "meta_rank": 330,
-   "prev_rank": 323,
+   "prev_rank": 330,
    "is_new": false
   },
   {
@@ -54313,7 +54313,7 @@
    ],
    "meta_share": 0.088,
    "meta_rank": 331,
-   "prev_rank": 330,
+   "prev_rank": 331,
    "is_new": false
   },
   {
@@ -54632,7 +54632,7 @@
    ],
    "meta_share": 0.088,
    "meta_rank": 333,
-   "prev_rank": 331,
+   "prev_rank": 333,
    "is_new": false
   },
   {
@@ -54795,7 +54795,7 @@
    ],
    "meta_share": 0.088,
    "meta_rank": 334,
-   "prev_rank": 337,
+   "prev_rank": 334,
    "is_new": false
   },
   {
@@ -54954,7 +54954,7 @@
    ],
    "meta_share": 0.087,
    "meta_rank": 335,
-   "prev_rank": 334,
+   "prev_rank": 335,
    "is_new": false
   },
   {
@@ -55272,7 +55272,7 @@
    ],
    "meta_share": 0.087,
    "meta_rank": 337,
-   "prev_rank": 329,
+   "prev_rank": 337,
    "is_new": false
   },
   {
@@ -55433,7 +55433,7 @@
    ],
    "meta_share": 0.087,
    "meta_rank": 338,
-   "prev_rank": 342,
+   "prev_rank": 338,
    "is_new": false
   },
   {
@@ -55751,7 +55751,7 @@
    ],
    "meta_share": 0.085,
    "meta_rank": 340,
-   "prev_rank": 338,
+   "prev_rank": 340,
    "is_new": false
   },
   {
@@ -55910,7 +55910,7 @@
    ],
    "meta_share": 0.085,
    "meta_rank": 341,
-   "prev_rank": 346,
+   "prev_rank": 341,
    "is_new": false
   },
   {
@@ -56075,7 +56075,7 @@
    ],
    "meta_share": 0.084,
    "meta_rank": 342,
-   "prev_rank": 344,
+   "prev_rank": 342,
    "is_new": false
   },
   {
@@ -56232,7 +56232,7 @@
    ],
    "meta_share": 0.084,
    "meta_rank": 343,
-   "prev_rank": 345,
+   "prev_rank": 343,
    "is_new": false
   },
   {
@@ -56391,7 +56391,7 @@
    ],
    "meta_share": 0.084,
    "meta_rank": 344,
-   "prev_rank": 340,
+   "prev_rank": 344,
    "is_new": false
   },
   {
@@ -56551,7 +56551,7 @@
    ],
    "meta_share": 0.084,
    "meta_rank": 345,
-   "prev_rank": 343,
+   "prev_rank": 345,
    "is_new": false
   },
   {
@@ -56712,7 +56712,7 @@
    ],
    "meta_share": 0.083,
    "meta_rank": 346,
-   "prev_rank": 341,
+   "prev_rank": 346,
    "is_new": false
   },
   {
@@ -56870,7 +56870,7 @@
    ],
    "meta_share": 0.083,
    "meta_rank": 347,
-   "prev_rank": 348,
+   "prev_rank": 347,
    "is_new": false
   },
   {
@@ -57026,7 +57026,7 @@
    ],
    "meta_share": 0.082,
    "meta_rank": 348,
-   "prev_rank": 353,
+   "prev_rank": 348,
    "is_new": false
   },
   {
@@ -57186,7 +57186,7 @@
    ],
    "meta_share": 0.082,
    "meta_rank": 349,
-   "prev_rank": 347,
+   "prev_rank": 349,
    "is_new": false
   },
   {
@@ -57344,7 +57344,7 @@
    ],
    "meta_share": 0.082,
    "meta_rank": 350,
-   "prev_rank": 354,
+   "prev_rank": 350,
    "is_new": false
   },
   {
@@ -57505,7 +57505,7 @@
    ],
    "meta_share": 0.082,
    "meta_rank": 351,
-   "prev_rank": 350,
+   "prev_rank": 351,
    "is_new": false
   },
   {
@@ -57662,7 +57662,7 @@
    ],
    "meta_share": 0.082,
    "meta_rank": 352,
-   "prev_rank": 351,
+   "prev_rank": 352,
    "is_new": false
   },
   {
@@ -57824,7 +57824,7 @@
    ],
    "meta_share": 0.081,
    "meta_rank": 353,
-   "prev_rank": 357,
+   "prev_rank": 353,
    "is_new": false
   },
   {
@@ -57992,7 +57992,7 @@
    ],
    "meta_share": 0.081,
    "meta_rank": 354,
-   "prev_rank": 360,
+   "prev_rank": 354,
    "is_new": false
   },
   {
@@ -58149,7 +58149,7 @@
    ],
    "meta_share": 0.08,
    "meta_rank": 355,
-   "prev_rank": 366,
+   "prev_rank": 355,
    "is_new": false
   },
   {
@@ -58310,7 +58310,7 @@
    ],
    "meta_share": 0.079,
    "meta_rank": 356,
-   "prev_rank": 349,
+   "prev_rank": 356,
    "is_new": false
   },
   {
@@ -58468,7 +58468,7 @@
    ],
    "meta_share": 0.079,
    "meta_rank": 357,
-   "prev_rank": 364,
+   "prev_rank": 357,
    "is_new": false
   },
   {
@@ -58625,7 +58625,7 @@
    ],
    "meta_share": 0.079,
    "meta_rank": 358,
-   "prev_rank": 368,
+   "prev_rank": 358,
    "is_new": false
   },
   {
@@ -58788,7 +58788,7 @@
    ],
    "meta_share": 0.079,
    "meta_rank": 359,
-   "prev_rank": 356,
+   "prev_rank": 359,
    "is_new": false
   },
   {
@@ -58945,7 +58945,7 @@
    ],
    "meta_share": 0.078,
    "meta_rank": 360,
-   "prev_rank": 361,
+   "prev_rank": 360,
    "is_new": false
   },
   {
@@ -59108,7 +59108,7 @@
    ],
    "meta_share": 0.078,
    "meta_rank": 361,
-   "prev_rank": 352,
+   "prev_rank": 361,
    "is_new": false
   },
   {
@@ -59270,7 +59270,7 @@
    ],
    "meta_share": 0.078,
    "meta_rank": 362,
-   "prev_rank": 363,
+   "prev_rank": 362,
    "is_new": false
   },
   {
@@ -59427,7 +59427,7 @@
    ],
    "meta_share": 0.078,
    "meta_rank": 363,
-   "prev_rank": 369,
+   "prev_rank": 363,
    "is_new": false
   },
   {
@@ -59586,7 +59586,7 @@
    ],
    "meta_share": 0.078,
    "meta_rank": 364,
-   "prev_rank": 365,
+   "prev_rank": 364,
    "is_new": false
   },
   {
@@ -59746,7 +59746,7 @@
    ],
    "meta_share": 0.078,
    "meta_rank": 365,
-   "prev_rank": 362,
+   "prev_rank": 365,
    "is_new": false
   },
   {
@@ -59904,7 +59904,7 @@
    ],
    "meta_share": 0.077,
    "meta_rank": 366,
-   "prev_rank": 355,
+   "prev_rank": 366,
    "is_new": false
   },
   {
@@ -60065,7 +60065,7 @@
    ],
    "meta_share": 0.077,
    "meta_rank": 367,
-   "prev_rank": 358,
+   "prev_rank": 367,
    "is_new": false
   },
   {
@@ -60225,7 +60225,7 @@
    ],
    "meta_share": 0.076,
    "meta_rank": 368,
-   "prev_rank": 372,
+   "prev_rank": 368,
    "is_new": false
   },
   {
@@ -60386,7 +60386,7 @@
    ],
    "meta_share": 0.076,
    "meta_rank": 369,
-   "prev_rank": 359,
+   "prev_rank": 369,
    "is_new": false
   },
   {
@@ -60558,7 +60558,7 @@
    ],
    "meta_share": 0.076,
    "meta_rank": 370,
-   "prev_rank": 374,
+   "prev_rank": 370,
    "is_new": false
   },
   {
@@ -60877,7 +60877,7 @@
    ],
    "meta_share": 0.075,
    "meta_rank": 372,
-   "prev_rank": 370,
+   "prev_rank": 372,
    "is_new": false
   },
   {
@@ -61198,7 +61198,7 @@
    ],
    "meta_share": 0.073,
    "meta_rank": 374,
-   "prev_rank": 381,
+   "prev_rank": 374,
    "is_new": false
   },
   {
@@ -61357,7 +61357,7 @@
    ],
    "meta_share": 0.073,
    "meta_rank": 375,
-   "prev_rank": 380,
+   "prev_rank": 375,
    "is_new": false
   },
   {
@@ -61516,7 +61516,7 @@
    ],
    "meta_share": 0.073,
    "meta_rank": 376,
-   "prev_rank": 378,
+   "prev_rank": 376,
    "is_new": false
   },
   {
@@ -61675,7 +61675,7 @@
    ],
    "meta_share": 0.073,
    "meta_rank": 377,
-   "prev_rank": 375,
+   "prev_rank": 377,
    "is_new": false
   },
   {
@@ -61833,7 +61833,7 @@
    ],
    "meta_share": 0.072,
    "meta_rank": 378,
-   "prev_rank": 367,
+   "prev_rank": 378,
    "is_new": false
   },
   {
@@ -62151,7 +62151,7 @@
    ],
    "meta_share": 0.072,
    "meta_rank": 380,
-   "prev_rank": 382,
+   "prev_rank": 380,
    "is_new": false
   },
   {
@@ -62313,7 +62313,7 @@
    ],
    "meta_share": 0.071,
    "meta_rank": 381,
-   "prev_rank": 377,
+   "prev_rank": 381,
    "is_new": false
   },
   {
@@ -62473,7 +62473,7 @@
    ],
    "meta_share": 0.07,
    "meta_rank": 382,
-   "prev_rank": 376,
+   "prev_rank": 382,
    "is_new": false
   },
   {
@@ -62634,7 +62634,7 @@
    ],
    "meta_share": 0.069,
    "meta_rank": 383,
-   "prev_rank": 384,
+   "prev_rank": 383,
    "is_new": false
   },
   {
@@ -62794,7 +62794,7 @@
    ],
    "meta_share": 0.069,
    "meta_rank": 384,
-   "prev_rank": 386,
+   "prev_rank": 384,
    "is_new": false
   },
   {
@@ -62951,7 +62951,7 @@
    ],
    "meta_share": 0.068,
    "meta_rank": 385,
-   "prev_rank": 388,
+   "prev_rank": 385,
    "is_new": false
   },
   {
@@ -63113,7 +63113,7 @@
    ],
    "meta_share": 0.067,
    "meta_rank": 386,
-   "prev_rank": 383,
+   "prev_rank": 386,
    "is_new": false
   },
   {
@@ -63272,7 +63272,7 @@
    ],
    "meta_share": 0.067,
    "meta_rank": 387,
-   "prev_rank": 389,
+   "prev_rank": 387,
    "is_new": false
   },
   {
@@ -63431,7 +63431,7 @@
    ],
    "meta_share": 0.066,
    "meta_rank": 388,
-   "prev_rank": 395,
+   "prev_rank": 388,
    "is_new": false
   },
   {
@@ -63590,7 +63590,7 @@
    ],
    "meta_share": 0.066,
    "meta_rank": 389,
-   "prev_rank": 397,
+   "prev_rank": 389,
    "is_new": false
   },
   {
@@ -63750,7 +63750,7 @@
    ],
    "meta_share": 0.065,
    "meta_rank": 390,
-   "prev_rank": 393,
+   "prev_rank": 390,
    "is_new": false
   },
   {
@@ -63908,7 +63908,7 @@
    ],
    "meta_share": 0.065,
    "meta_rank": 391,
-   "prev_rank": 396,
+   "prev_rank": 391,
    "is_new": false
   },
   {
@@ -64067,7 +64067,7 @@
    ],
    "meta_share": 0.065,
    "meta_rank": 392,
-   "prev_rank": 394,
+   "prev_rank": 392,
    "is_new": false
   },
   {
@@ -64230,7 +64230,7 @@
    ],
    "meta_share": 0.064,
    "meta_rank": 393,
-   "prev_rank": 387,
+   "prev_rank": 393,
    "is_new": false
   },
   {
@@ -64391,7 +64391,7 @@
    ],
    "meta_share": 0.064,
    "meta_rank": 394,
-   "prev_rank": 385,
+   "prev_rank": 394,
    "is_new": false
   },
   {
@@ -64550,7 +64550,7 @@
    ],
    "meta_share": 0.063,
    "meta_rank": 395,
-   "prev_rank": 392,
+   "prev_rank": 395,
    "is_new": false
   },
   {
@@ -64710,7 +64710,7 @@
    ],
    "meta_share": 0.063,
    "meta_rank": 396,
-   "prev_rank": 390,
+   "prev_rank": 396,
    "is_new": false
   },
   {
@@ -64868,7 +64868,7 @@
    ],
    "meta_share": 0.063,
    "meta_rank": 397,
-   "prev_rank": 400,
+   "prev_rank": 397,
    "is_new": false
   },
   {
@@ -65024,7 +65024,7 @@
    ],
    "meta_share": 0.062,
    "meta_rank": 398,
-   "prev_rank": 399,
+   "prev_rank": 398,
    "is_new": false
   },
   {
@@ -65183,7 +65183,7 @@
    ],
    "meta_share": 0.061,
    "meta_rank": 399,
-   "prev_rank": 406,
+   "prev_rank": 399,
    "is_new": false
   },
   {
@@ -65342,7 +65342,7 @@
    ],
    "meta_share": 0.061,
    "meta_rank": 400,
-   "prev_rank": 391,
+   "prev_rank": 400,
    "is_new": false
   },
   {
@@ -65499,7 +65499,7 @@
    ],
    "meta_share": 0.06,
    "meta_rank": 401,
-   "prev_rank": 402,
+   "prev_rank": 401,
    "is_new": false
   },
   {
@@ -65657,7 +65657,7 @@
    ],
    "meta_share": 0.06,
    "meta_rank": 402,
-   "prev_rank": 407,
+   "prev_rank": 402,
    "is_new": false
   },
   {
@@ -65816,7 +65816,7 @@
    ],
    "meta_share": 0.059,
    "meta_rank": 403,
-   "prev_rank": 408,
+   "prev_rank": 403,
    "is_new": false
   },
   {
@@ -65976,7 +65976,7 @@
    ],
    "meta_share": 0.059,
    "meta_rank": 404,
-   "prev_rank": 405,
+   "prev_rank": 404,
    "is_new": false
   },
   {
@@ -66139,7 +66139,7 @@
    ],
    "meta_share": 0.059,
    "meta_rank": 405,
-   "prev_rank": 401,
+   "prev_rank": 405,
    "is_new": false
   },
   {
@@ -66299,7 +66299,7 @@
    ],
    "meta_share": 0.059,
    "meta_rank": 406,
-   "prev_rank": 403,
+   "prev_rank": 406,
    "is_new": false
   },
   {
@@ -66458,7 +66458,7 @@
    ],
    "meta_share": 0.059,
    "meta_rank": 407,
-   "prev_rank": 409,
+   "prev_rank": 407,
    "is_new": false
   },
   {
@@ -66619,7 +66619,7 @@
    ],
    "meta_share": 0.058,
    "meta_rank": 408,
-   "prev_rank": 398,
+   "prev_rank": 408,
    "is_new": false
   },
   {
@@ -66779,7 +66779,7 @@
    ],
    "meta_share": 0.058,
    "meta_rank": 409,
-   "prev_rank": 414,
+   "prev_rank": 409,
    "is_new": false
   },
   {
@@ -66951,7 +66951,7 @@
    ],
    "meta_share": 0.058,
    "meta_rank": 410,
-   "prev_rank": 413,
+   "prev_rank": 410,
    "is_new": false
   },
   {
@@ -67108,7 +67108,7 @@
    ],
    "meta_share": 0.058,
    "meta_rank": 411,
-   "prev_rank": 412,
+   "prev_rank": 411,
    "is_new": false
   },
   {
@@ -67265,7 +67265,7 @@
    ],
    "meta_share": 0.057,
    "meta_rank": 412,
-   "prev_rank": 404,
+   "prev_rank": 412,
    "is_new": false
   },
   {
@@ -67424,7 +67424,7 @@
    ],
    "meta_share": 0.057,
    "meta_rank": 413,
-   "prev_rank": 410,
+   "prev_rank": 413,
    "is_new": false
   },
   {
@@ -67584,7 +67584,7 @@
    ],
    "meta_share": 0.056,
    "meta_rank": 414,
-   "prev_rank": 411,
+   "prev_rank": 414,
    "is_new": false
   },
   {
@@ -67744,7 +67744,7 @@
    ],
    "meta_share": 0.056,
    "meta_rank": 415,
-   "prev_rank": 418,
+   "prev_rank": 415,
    "is_new": false
   },
   {
@@ -67907,7 +67907,7 @@
    ],
    "meta_share": 0.056,
    "meta_rank": 416,
-   "prev_rank": 419,
+   "prev_rank": 416,
    "is_new": false
   },
   {
@@ -68065,7 +68065,7 @@
    ],
    "meta_share": 0.056,
    "meta_rank": 417,
-   "prev_rank": 421,
+   "prev_rank": 417,
    "is_new": false
   },
   {
@@ -68227,7 +68227,7 @@
    ],
    "meta_share": 0.055,
    "meta_rank": 418,
-   "prev_rank": 415,
+   "prev_rank": 418,
    "is_new": false
   },
   {
@@ -68386,7 +68386,7 @@
    ],
    "meta_share": 0.055,
    "meta_rank": 419,
-   "prev_rank": 420,
+   "prev_rank": 419,
    "is_new": false
   },
   {
@@ -68545,7 +68545,7 @@
    ],
    "meta_share": 0.055,
    "meta_rank": 420,
-   "prev_rank": 416,
+   "prev_rank": 420,
    "is_new": false
   },
   {
@@ -68702,7 +68702,7 @@
    ],
    "meta_share": 0.055,
    "meta_rank": 421,
-   "prev_rank": 422,
+   "prev_rank": 421,
    "is_new": false
   },
   {
@@ -68858,7 +68858,7 @@
    ],
    "meta_share": 0.054,
    "meta_rank": 422,
-   "prev_rank": 423,
+   "prev_rank": 422,
    "is_new": false
   },
   {
@@ -69017,7 +69017,7 @@
    ],
    "meta_share": 0.054,
    "meta_rank": 423,
-   "prev_rank": 425,
+   "prev_rank": 423,
    "is_new": false
   },
   {
@@ -69175,7 +69175,7 @@
    ],
    "meta_share": 0.054,
    "meta_rank": 424,
-   "prev_rank": 427,
+   "prev_rank": 424,
    "is_new": false
   },
   {
@@ -69335,7 +69335,7 @@
    ],
    "meta_share": 0.054,
    "meta_rank": 425,
-   "prev_rank": 417,
+   "prev_rank": 425,
    "is_new": false
   },
   {
@@ -69496,7 +69496,7 @@
    ],
    "meta_share": 0.053,
    "meta_rank": 426,
-   "prev_rank": 430,
+   "prev_rank": 426,
    "is_new": false
   },
   {
@@ -69654,7 +69654,7 @@
    ],
    "meta_share": 0.052,
    "meta_rank": 427,
-   "prev_rank": 426,
+   "prev_rank": 427,
    "is_new": false
   },
   {
@@ -69975,7 +69975,7 @@
    ],
    "meta_share": 0.051,
    "meta_rank": 429,
-   "prev_rank": 431,
+   "prev_rank": 429,
    "is_new": false
   },
   {
@@ -70132,7 +70132,7 @@
    ],
    "meta_share": 0.051,
    "meta_rank": 430,
-   "prev_rank": 439,
+   "prev_rank": 430,
    "is_new": false
   },
   {
@@ -70292,7 +70292,7 @@
    ],
    "meta_share": 0.051,
    "meta_rank": 431,
-   "prev_rank": 433,
+   "prev_rank": 431,
    "is_new": false
   },
   {
@@ -70452,7 +70452,7 @@
    ],
    "meta_share": 0.051,
    "meta_rank": 432,
-   "prev_rank": 440,
+   "prev_rank": 432,
    "is_new": false
   },
   {
@@ -70608,7 +70608,7 @@
    ],
    "meta_share": 0.051,
    "meta_rank": 433,
-   "prev_rank": 436,
+   "prev_rank": 433,
    "is_new": false
   },
   {
@@ -70767,7 +70767,7 @@
    ],
    "meta_share": 0.05,
    "meta_rank": 434,
-   "prev_rank": 435,
+   "prev_rank": 434,
    "is_new": false
   },
   {
@@ -70924,7 +70924,7 @@
    ],
    "meta_share": 0.05,
    "meta_rank": 435,
-   "prev_rank": 424,
+   "prev_rank": 435,
    "is_new": false
   },
   {
@@ -71084,7 +71084,7 @@
    ],
    "meta_share": 0.05,
    "meta_rank": 436,
-   "prev_rank": 429,
+   "prev_rank": 436,
    "is_new": false
   },
   {
@@ -71243,7 +71243,7 @@
    ],
    "meta_share": 0.05,
    "meta_rank": 437,
-   "prev_rank": 432,
+   "prev_rank": 437,
    "is_new": false
   },
   {
@@ -71560,7 +71560,7 @@
    ],
    "meta_share": 0.05,
    "meta_rank": 439,
-   "prev_rank": 444,
+   "prev_rank": 439,
    "is_new": false
   },
   {
@@ -71719,7 +71719,7 @@
    ],
    "meta_share": 0.049,
    "meta_rank": 440,
-   "prev_rank": 437,
+   "prev_rank": 440,
    "is_new": false
   },
   {
@@ -71878,7 +71878,7 @@
    ],
    "meta_share": 0.049,
    "meta_rank": 441,
-   "prev_rank": 443,
+   "prev_rank": 441,
    "is_new": false
   },
   {
@@ -72042,7 +72042,7 @@
    ],
    "meta_share": 0.048,
    "meta_rank": 442,
-   "prev_rank": 445,
+   "prev_rank": 442,
    "is_new": false
   },
   {
@@ -72203,7 +72203,7 @@
    ],
    "meta_share": 0.048,
    "meta_rank": 443,
-   "prev_rank": 441,
+   "prev_rank": 443,
    "is_new": false
   },
   {
@@ -72364,7 +72364,7 @@
    ],
    "meta_share": 0.048,
    "meta_rank": 444,
-   "prev_rank": 448,
+   "prev_rank": 444,
    "is_new": false
   },
   {
@@ -72523,7 +72523,7 @@
    ],
    "meta_share": 0.048,
    "meta_rank": 445,
-   "prev_rank": 447,
+   "prev_rank": 445,
    "is_new": false
   },
   {
@@ -72685,7 +72685,7 @@
    ],
    "meta_share": 0.048,
    "meta_rank": 446,
-   "prev_rank": 450,
+   "prev_rank": 446,
    "is_new": false
   },
   {
@@ -72848,7 +72848,7 @@
    ],
    "meta_share": 0.048,
    "meta_rank": 447,
-   "prev_rank": 446,
+   "prev_rank": 447,
    "is_new": false
   },
   {
@@ -73005,7 +73005,7 @@
    ],
    "meta_share": 0.047,
    "meta_rank": 448,
-   "prev_rank": 434,
+   "prev_rank": 448,
    "is_new": false
   },
   {
@@ -73164,7 +73164,7 @@
    ],
    "meta_share": 0.047,
    "meta_rank": 449,
-   "prev_rank": 442,
+   "prev_rank": 449,
    "is_new": false
   },
   {
@@ -73324,7 +73324,7 @@
    ],
    "meta_share": 0.047,
    "meta_rank": 450,
-   "prev_rank": 455,
+   "prev_rank": 450,
    "is_new": false
   },
   {
@@ -73486,7 +73486,7 @@
    ],
    "meta_share": 0.047,
    "meta_rank": 451,
-   "prev_rank": 453,
+   "prev_rank": 451,
    "is_new": false
   },
   {
@@ -73647,7 +73647,7 @@
    ],
    "meta_share": 0.047,
    "meta_rank": 452,
-   "prev_rank": 449,
+   "prev_rank": 452,
    "is_new": false
   },
   {
@@ -73805,7 +73805,7 @@
    ],
    "meta_share": 0.046,
    "meta_rank": 453,
-   "prev_rank": 452,
+   "prev_rank": 453,
    "is_new": false
   },
   {
@@ -73965,7 +73965,7 @@
    ],
    "meta_share": 0.046,
    "meta_rank": 454,
-   "prev_rank": 451,
+   "prev_rank": 454,
    "is_new": false
   },
   {
@@ -74125,7 +74125,7 @@
    ],
    "meta_share": 0.045,
    "meta_rank": 455,
-   "prev_rank": 454,
+   "prev_rank": 455,
    "is_new": false
   },
   {
@@ -74283,7 +74283,7 @@
    ],
    "meta_share": 0.045,
    "meta_rank": 456,
-   "prev_rank": 463,
+   "prev_rank": 456,
    "is_new": false
   },
   {
@@ -74446,7 +74446,7 @@
    ],
    "meta_share": 0.045,
    "meta_rank": 457,
-   "prev_rank": 464,
+   "prev_rank": 457,
    "is_new": false
   },
   {
@@ -74605,7 +74605,7 @@
    ],
    "meta_share": 0.045,
    "meta_rank": 458,
-   "prev_rank": 460,
+   "prev_rank": 458,
    "is_new": false
   },
   {
@@ -74767,7 +74767,7 @@
    ],
    "meta_share": 0.045,
    "meta_rank": 459,
-   "prev_rank": 465,
+   "prev_rank": 459,
    "is_new": false
   },
   {
@@ -74927,7 +74927,7 @@
    ],
    "meta_share": 0.044,
    "meta_rank": 460,
-   "prev_rank": 456,
+   "prev_rank": 460,
    "is_new": false
   },
   {
@@ -75086,7 +75086,7 @@
    ],
    "meta_share": 0.044,
    "meta_rank": 461,
-   "prev_rank": 458,
+   "prev_rank": 461,
    "is_new": false
   },
   {
@@ -75243,7 +75243,7 @@
    ],
    "meta_share": 0.044,
    "meta_rank": 462,
-   "prev_rank": 457,
+   "prev_rank": 462,
    "is_new": false
   },
   {
@@ -75401,7 +75401,7 @@
    ],
    "meta_share": 0.044,
    "meta_rank": 463,
-   "prev_rank": 461,
+   "prev_rank": 463,
    "is_new": false
   },
   {
@@ -75558,7 +75558,7 @@
    ],
    "meta_share": 0.044,
    "meta_rank": 464,
-   "prev_rank": 470,
+   "prev_rank": 464,
    "is_new": false
   },
   {
@@ -75715,7 +75715,7 @@
    ],
    "meta_share": 0.044,
    "meta_rank": 465,
-   "prev_rank": 482,
+   "prev_rank": 465,
    "is_new": false
   },
   {
@@ -76042,7 +76042,7 @@
    ],
    "meta_share": 0.044,
    "meta_rank": 467,
-   "prev_rank": 462,
+   "prev_rank": 467,
    "is_new": false
   },
   {
@@ -76200,7 +76200,7 @@
    ],
    "meta_share": 0.044,
    "meta_rank": 468,
-   "prev_rank": 476,
+   "prev_rank": 468,
    "is_new": false
   },
   {
@@ -76362,7 +76362,7 @@
    ],
    "meta_share": 0.044,
    "meta_rank": 469,
-   "prev_rank": 459,
+   "prev_rank": 469,
    "is_new": false
   },
   {
@@ -76521,7 +76521,7 @@
    ],
    "meta_share": 0.044,
    "meta_rank": 470,
-   "prev_rank": 477,
+   "prev_rank": 470,
    "is_new": false
   },
   {
@@ -76682,7 +76682,7 @@
    ],
    "meta_share": 0.043,
    "meta_rank": 471,
-   "prev_rank": 469,
+   "prev_rank": 471,
    "is_new": false
   },
   {
@@ -76845,7 +76845,7 @@
    ],
    "meta_share": 0.043,
    "meta_rank": 472,
-   "prev_rank": 468,
+   "prev_rank": 472,
    "is_new": false
   },
   {
@@ -77005,7 +77005,7 @@
    ],
    "meta_share": 0.043,
    "meta_rank": 473,
-   "prev_rank": 467,
+   "prev_rank": 473,
    "is_new": false
   },
   {
@@ -77162,7 +77162,7 @@
    ],
    "meta_share": 0.043,
    "meta_rank": 474,
-   "prev_rank": 473,
+   "prev_rank": 474,
    "is_new": false
   },
   {
@@ -77319,7 +77319,7 @@
    ],
    "meta_share": 0.043,
    "meta_rank": 475,
-   "prev_rank": 472,
+   "prev_rank": 475,
    "is_new": false
   },
   {
@@ -77478,7 +77478,7 @@
    ],
    "meta_share": 0.043,
    "meta_rank": 476,
-   "prev_rank": 471,
+   "prev_rank": 476,
    "is_new": false
   },
   {
@@ -77638,7 +77638,7 @@
    ],
    "meta_share": 0.042,
    "meta_rank": 477,
-   "prev_rank": 479,
+   "prev_rank": 477,
    "is_new": false
   },
   {
@@ -77954,7 +77954,7 @@
    ],
    "meta_share": 0.042,
    "meta_rank": 479,
-   "prev_rank": 475,
+   "prev_rank": 479,
    "is_new": false
   },
   {
@@ -78111,7 +78111,7 @@
    ],
    "meta_share": 0.041,
    "meta_rank": 480,
-   "prev_rank": 483,
+   "prev_rank": 480,
    "is_new": false
   },
   {
@@ -78273,7 +78273,7 @@
    ],
    "meta_share": 0.041,
    "meta_rank": 481,
-   "prev_rank": 488,
+   "prev_rank": 481,
    "is_new": false
   },
   {
@@ -78433,7 +78433,7 @@
    ],
    "meta_share": 0.041,
    "meta_rank": 482,
-   "prev_rank": 484,
+   "prev_rank": 482,
    "is_new": false
   },
   {
@@ -78594,7 +78594,7 @@
    ],
    "meta_share": 0.041,
    "meta_rank": 483,
-   "prev_rank": 485,
+   "prev_rank": 483,
    "is_new": false
   },
   {
@@ -78753,7 +78753,7 @@
    ],
    "meta_share": 0.041,
    "meta_rank": 484,
-   "prev_rank": 481,
+   "prev_rank": 484,
    "is_new": false
   },
   {
@@ -78915,7 +78915,7 @@
    ],
    "meta_share": 0.04,
    "meta_rank": 485,
-   "prev_rank": 474,
+   "prev_rank": 485,
    "is_new": false
   },
   {
@@ -79078,7 +79078,7 @@
    ],
    "meta_share": 0.04,
    "meta_rank": 486,
-   "prev_rank": 492,
+   "prev_rank": 486,
    "is_new": false
   },
   {
@@ -79397,7 +79397,7 @@
    ],
    "meta_share": 0.04,
    "meta_rank": 488,
-   "prev_rank": 480,
+   "prev_rank": 488,
    "is_new": false
   },
   {
@@ -79720,7 +79720,7 @@
    ],
    "meta_share": 0.04,
    "meta_rank": 490,
-   "prev_rank": 491,
+   "prev_rank": 490,
    "is_new": false
   },
   {
@@ -79879,7 +79879,7 @@
    ],
    "meta_share": 0.04,
    "meta_rank": 491,
-   "prev_rank": 490,
+   "prev_rank": 491,
    "is_new": false
   },
   {
@@ -80038,7 +80038,7 @@
    ],
    "meta_share": 0.039,
    "meta_rank": 492,
-   "prev_rank": 494,
+   "prev_rank": 492,
    "is_new": false
   },
   {
@@ -80355,7 +80355,7 @@
    ],
    "meta_share": 0.039,
    "meta_rank": 494,
-   "prev_rank": 496,
+   "prev_rank": 494,
    "is_new": false
   },
   {
@@ -80514,7 +80514,7 @@
    ],
    "meta_share": 0.039,
    "meta_rank": 495,
-   "prev_rank": 497,
+   "prev_rank": 495,
    "is_new": false
   },
   {
@@ -80674,7 +80674,7 @@
    ],
    "meta_share": 0.038,
    "meta_rank": 496,
-   "prev_rank": 502,
+   "prev_rank": 496,
    "is_new": false
   },
   {
@@ -80835,7 +80835,7 @@
    ],
    "meta_share": 0.038,
    "meta_rank": 497,
-   "prev_rank": 495,
+   "prev_rank": 497,
    "is_new": false
   },
   {
@@ -81157,7 +81157,7 @@
    ],
    "meta_share": 0.038,
    "meta_rank": 499,
-   "prev_rank": 486,
+   "prev_rank": 499,
    "is_new": false
   },
   {
@@ -81314,7 +81314,7 @@
    ],
    "meta_share": 0.037,
    "meta_rank": 500,
-   "prev_rank": 510,
+   "prev_rank": 500,
    "is_new": false
   },
   {
@@ -81475,7 +81475,7 @@
    ],
    "meta_share": 0.037,
    "meta_rank": 501,
-   "prev_rank": 505,
+   "prev_rank": 501,
    "is_new": false
   },
   {
@@ -81632,7 +81632,7 @@
    ],
    "meta_share": 0.037,
    "meta_rank": 502,
-   "prev_rank": 508,
+   "prev_rank": 502,
    "is_new": false
   },
   {
@@ -81788,7 +81788,7 @@
    ],
    "meta_share": 0.036,
    "meta_rank": 503,
-   "prev_rank": 500,
+   "prev_rank": 503,
    "is_new": false
   },
   {
@@ -81950,7 +81950,7 @@
    ],
    "meta_share": 0.036,
    "meta_rank": 504,
-   "prev_rank": 501,
+   "prev_rank": 504,
    "is_new": false
   },
   {
@@ -82107,7 +82107,7 @@
    ],
    "meta_share": 0.036,
    "meta_rank": 505,
-   "prev_rank": 506,
+   "prev_rank": 505,
    "is_new": false
   },
   {
@@ -82268,7 +82268,7 @@
    ],
    "meta_share": 0.036,
    "meta_rank": 506,
-   "prev_rank": 512,
+   "prev_rank": 506,
    "is_new": false
   },
   {
@@ -82428,7 +82428,7 @@
    ],
    "meta_share": 0.036,
    "meta_rank": 507,
-   "prev_rank": 503,
+   "prev_rank": 507,
    "is_new": false
   },
   {
@@ -82587,7 +82587,7 @@
    ],
    "meta_share": 0.036,
    "meta_rank": 508,
-   "prev_rank": 509,
+   "prev_rank": 508,
    "is_new": false
   },
   {
@@ -82745,7 +82745,7 @@
    ],
    "meta_share": 0.036,
    "meta_rank": 509,
-   "prev_rank": 499,
+   "prev_rank": 509,
    "is_new": false
   },
   {
@@ -82905,7 +82905,7 @@
    ],
    "meta_share": 0.036,
    "meta_rank": 510,
-   "prev_rank": 511,
+   "prev_rank": 510,
    "is_new": false
   },
   {
@@ -83066,7 +83066,7 @@
    ],
    "meta_share": 0.036,
    "meta_rank": 511,
-   "prev_rank": 504,
+   "prev_rank": 511,
    "is_new": false
   },
   {
@@ -83227,7 +83227,7 @@
    ],
    "meta_share": 0.036,
    "meta_rank": 512,
-   "prev_rank": 513,
+   "prev_rank": 512,
    "is_new": false
   },
   {
@@ -83393,7 +83393,7 @@
    ],
    "meta_share": 0.036,
    "meta_rank": 513,
-   "prev_rank": 507,
+   "prev_rank": 513,
    "is_new": false
   },
   {
@@ -83555,7 +83555,7 @@
    ],
    "meta_share": 0.036,
    "meta_rank": 514,
-   "prev_rank": 530,
+   "prev_rank": 514,
    "is_new": false
   },
   {
@@ -83714,7 +83714,7 @@
    ],
    "meta_share": 0.035,
    "meta_rank": 515,
-   "prev_rank": 514,
+   "prev_rank": 515,
    "is_new": false
   },
   {
@@ -83873,7 +83873,7 @@
    ],
    "meta_share": 0.035,
    "meta_rank": 516,
-   "prev_rank": 515,
+   "prev_rank": 516,
    "is_new": false
   },
   {
@@ -84033,7 +84033,7 @@
    ],
    "meta_share": 0.035,
    "meta_rank": 517,
-   "prev_rank": 516,
+   "prev_rank": 517,
    "is_new": false
   },
   {
@@ -84191,7 +84191,7 @@
    ],
    "meta_share": 0.035,
    "meta_rank": 518,
-   "prev_rank": 525,
+   "prev_rank": 518,
    "is_new": false
   },
   {
@@ -84349,7 +84349,7 @@
    ],
    "meta_share": 0.035,
    "meta_rank": 519,
-   "prev_rank": 517,
+   "prev_rank": 519,
    "is_new": false
   },
   {
@@ -84509,7 +84509,7 @@
    ],
    "meta_share": 0.035,
    "meta_rank": 520,
-   "prev_rank": 524,
+   "prev_rank": 520,
    "is_new": false
   },
   {
@@ -84668,7 +84668,7 @@
    ],
    "meta_share": 0.035,
    "meta_rank": 521,
-   "prev_rank": 536,
+   "prev_rank": 521,
    "is_new": false
   },
   {
@@ -84828,7 +84828,7 @@
    ],
    "meta_share": 0.035,
    "meta_rank": 522,
-   "prev_rank": 518,
+   "prev_rank": 522,
    "is_new": false
   },
   {
@@ -84986,7 +84986,7 @@
    ],
    "meta_share": 0.035,
    "meta_rank": 523,
-   "prev_rank": 539,
+   "prev_rank": 523,
    "is_new": false
   },
   {
@@ -85143,7 +85143,7 @@
    ],
    "meta_share": 0.034,
    "meta_rank": 524,
-   "prev_rank": 529,
+   "prev_rank": 524,
    "is_new": false
   },
   {
@@ -85305,7 +85305,7 @@
    ],
    "meta_share": 0.034,
    "meta_rank": 525,
-   "prev_rank": 532,
+   "prev_rank": 525,
    "is_new": false
   },
   {
@@ -85468,7 +85468,7 @@
    ],
    "meta_share": 0.034,
    "meta_rank": 526,
-   "prev_rank": 522,
+   "prev_rank": 526,
    "is_new": false
   },
   {
@@ -85629,7 +85629,7 @@
    ],
    "meta_share": 0.034,
    "meta_rank": 527,
-   "prev_rank": 531,
+   "prev_rank": 527,
    "is_new": false
   },
   {
@@ -85788,7 +85788,7 @@
    ],
    "meta_share": 0.034,
    "meta_rank": 528,
-   "prev_rank": 519,
+   "prev_rank": 528,
    "is_new": false
   },
   {
@@ -85949,7 +85949,7 @@
    ],
    "meta_share": 0.034,
    "meta_rank": 529,
-   "prev_rank": 523,
+   "prev_rank": 529,
    "is_new": false
   },
   {
@@ -86107,7 +86107,7 @@
    ],
    "meta_share": 0.034,
    "meta_rank": 530,
-   "prev_rank": 520,
+   "prev_rank": 530,
    "is_new": false
   },
   {
@@ -86265,7 +86265,7 @@
    ],
    "meta_share": 0.034,
    "meta_rank": 531,
-   "prev_rank": 521,
+   "prev_rank": 531,
    "is_new": false
   },
   {
@@ -86423,7 +86423,7 @@
    ],
    "meta_share": 0.034,
    "meta_rank": 532,
-   "prev_rank": 527,
+   "prev_rank": 532,
    "is_new": false
   },
   {
@@ -86580,7 +86580,7 @@
    ],
    "meta_share": 0.034,
    "meta_rank": 533,
-   "prev_rank": 538,
+   "prev_rank": 533,
    "is_new": false
   },
   {
@@ -86739,7 +86739,7 @@
    ],
    "meta_share": 0.033,
    "meta_rank": 534,
-   "prev_rank": 549,
+   "prev_rank": 534,
    "is_new": false
   },
   {
@@ -86900,7 +86900,7 @@
    ],
    "meta_share": 0.033,
    "meta_rank": 535,
-   "prev_rank": 534,
+   "prev_rank": 535,
    "is_new": false
   },
   {
@@ -87059,7 +87059,7 @@
    ],
    "meta_share": 0.033,
    "meta_rank": 536,
-   "prev_rank": 553,
+   "prev_rank": 536,
    "is_new": false
   },
   {
@@ -87221,7 +87221,7 @@
    ],
    "meta_share": 0.033,
    "meta_rank": 537,
-   "prev_rank": 541,
+   "prev_rank": 537,
    "is_new": false
   },
   {
@@ -87378,7 +87378,7 @@
    ],
    "meta_share": 0.033,
    "meta_rank": 538,
-   "prev_rank": 554,
+   "prev_rank": 538,
    "is_new": false
   },
   {
@@ -87539,7 +87539,7 @@
    ],
    "meta_share": 0.033,
    "meta_rank": 539,
-   "prev_rank": 544,
+   "prev_rank": 539,
    "is_new": false
   },
   {
@@ -87697,7 +87697,7 @@
    ],
    "meta_share": 0.033,
    "meta_rank": 540,
-   "prev_rank": 542,
+   "prev_rank": 540,
    "is_new": false
   },
   {
@@ -87861,7 +87861,7 @@
    ],
    "meta_share": 0.033,
    "meta_rank": 541,
-   "prev_rank": 540,
+   "prev_rank": 541,
    "is_new": false
   },
   {
@@ -88019,7 +88019,7 @@
    ],
    "meta_share": 0.033,
    "meta_rank": 542,
-   "prev_rank": 537,
+   "prev_rank": 542,
    "is_new": false
   },
   {
@@ -88334,7 +88334,7 @@
    ],
    "meta_share": 0.033,
    "meta_rank": 544,
-   "prev_rank": 561,
+   "prev_rank": 544,
    "is_new": false
   },
   {
@@ -88491,7 +88491,7 @@
    ],
    "meta_share": 0.033,
    "meta_rank": 545,
-   "prev_rank": 555,
+   "prev_rank": 545,
    "is_new": false
   },
   {
@@ -88651,7 +88651,7 @@
    ],
    "meta_share": 0.033,
    "meta_rank": 546,
-   "prev_rank": 550,
+   "prev_rank": 546,
    "is_new": false
   },
   {
@@ -88814,7 +88814,7 @@
    ],
    "meta_share": 0.033,
    "meta_rank": 547,
-   "prev_rank": 548,
+   "prev_rank": 547,
    "is_new": false
   },
   {
@@ -88971,7 +88971,7 @@
    ],
    "meta_share": 0.033,
    "meta_rank": 548,
-   "prev_rank": 547,
+   "prev_rank": 548,
    "is_new": false
   },
   {
@@ -89132,7 +89132,7 @@
    ],
    "meta_share": 0.033,
    "meta_rank": 549,
-   "prev_rank": 563,
+   "prev_rank": 549,
    "is_new": false
   },
   {
@@ -89292,7 +89292,7 @@
    ],
    "meta_share": 0.033,
    "meta_rank": 550,
-   "prev_rank": 526,
+   "prev_rank": 550,
    "is_new": false
   },
   {
@@ -89451,7 +89451,7 @@
    ],
    "meta_share": 0.033,
    "meta_rank": 551,
-   "prev_rank": 533,
+   "prev_rank": 551,
    "is_new": false
   },
   {
@@ -89610,7 +89610,7 @@
    ],
    "meta_share": 0.033,
    "meta_rank": 552,
-   "prev_rank": 545,
+   "prev_rank": 552,
    "is_new": false
   },
   {
@@ -89771,7 +89771,7 @@
    ],
    "meta_share": 0.033,
    "meta_rank": 553,
-   "prev_rank": 535,
+   "prev_rank": 553,
    "is_new": false
   },
   {
@@ -89930,7 +89930,7 @@
    ],
    "meta_share": 0.033,
    "meta_rank": 554,
-   "prev_rank": 574,
+   "prev_rank": 554,
    "is_new": false
   },
   {
@@ -90091,7 +90091,7 @@
    ],
    "meta_share": 0.033,
    "meta_rank": 555,
-   "prev_rank": 528,
+   "prev_rank": 555,
    "is_new": false
   },
   {
@@ -90250,7 +90250,7 @@
    ],
    "meta_share": 0.032,
    "meta_rank": 556,
-   "prev_rank": 573,
+   "prev_rank": 556,
    "is_new": false
   },
   {
@@ -90410,7 +90410,7 @@
    ],
    "meta_share": 0.032,
    "meta_rank": 557,
-   "prev_rank": 586,
+   "prev_rank": 557,
    "is_new": false
   },
   {
@@ -90568,7 +90568,7 @@
    ],
    "meta_share": 0.032,
    "meta_rank": 558,
-   "prev_rank": 560,
+   "prev_rank": 558,
    "is_new": false
   },
   {
@@ -90725,7 +90725,7 @@
    ],
    "meta_share": 0.032,
    "meta_rank": 559,
-   "prev_rank": 546,
+   "prev_rank": 559,
    "is_new": false
   },
   {
@@ -90887,7 +90887,7 @@
    ],
    "meta_share": 0.032,
    "meta_rank": 560,
-   "prev_rank": 557,
+   "prev_rank": 560,
    "is_new": false
   },
   {
@@ -91046,7 +91046,7 @@
    ],
    "meta_share": 0.032,
    "meta_rank": 561,
-   "prev_rank": 569,
+   "prev_rank": 561,
    "is_new": false
   },
   {
@@ -91203,7 +91203,7 @@
    ],
    "meta_share": 0.032,
    "meta_rank": 562,
-   "prev_rank": 566,
+   "prev_rank": 562,
    "is_new": false
   },
   {
@@ -91362,7 +91362,7 @@
    ],
    "meta_share": 0.032,
    "meta_rank": 563,
-   "prev_rank": 572,
+   "prev_rank": 563,
    "is_new": false
   },
   {
@@ -91521,7 +91521,7 @@
    ],
    "meta_share": 0.032,
    "meta_rank": 564,
-   "prev_rank": 562,
+   "prev_rank": 564,
    "is_new": false
   },
   {
@@ -91679,7 +91679,7 @@
    ],
    "meta_share": 0.032,
    "meta_rank": 565,
-   "prev_rank": 571,
+   "prev_rank": 565,
    "is_new": false
   },
   {
@@ -91842,7 +91842,7 @@
    ],
    "meta_share": 0.032,
    "meta_rank": 566,
-   "prev_rank": 556,
+   "prev_rank": 566,
    "is_new": false
   },
   {
@@ -92000,7 +92000,7 @@
    ],
    "meta_share": 0.032,
    "meta_rank": 567,
-   "prev_rank": 568,
+   "prev_rank": 567,
    "is_new": false
   },
   {
@@ -92162,7 +92162,7 @@
    ],
    "meta_share": 0.032,
    "meta_rank": 568,
-   "prev_rank": 580,
+   "prev_rank": 568,
    "is_new": false
   },
   {
@@ -92327,7 +92327,7 @@
    ],
    "meta_share": 0.032,
    "meta_rank": 569,
-   "prev_rank": 564,
+   "prev_rank": 569,
    "is_new": false
   },
   {
@@ -92487,7 +92487,7 @@
    ],
    "meta_share": 0.032,
    "meta_rank": 570,
-   "prev_rank": 558,
+   "prev_rank": 570,
    "is_new": false
   },
   {
@@ -92644,7 +92644,7 @@
    ],
    "meta_share": 0.032,
    "meta_rank": 571,
-   "prev_rank": 570,
+   "prev_rank": 571,
    "is_new": false
   },
   {
@@ -92796,7 +92796,7 @@
    ],
    "meta_share": 0.032,
    "meta_rank": 572,
-   "prev_rank": 552,
+   "prev_rank": 572,
    "is_new": false
   },
   {
@@ -92953,7 +92953,7 @@
    ],
    "meta_share": 0.032,
    "meta_rank": 573,
-   "prev_rank": 587,
+   "prev_rank": 573,
    "is_new": false
   },
   {
@@ -93112,7 +93112,7 @@
    ],
    "meta_share": 0.031,
    "meta_rank": 574,
-   "prev_rank": 559,
+   "prev_rank": 574,
    "is_new": false
   },
   {
@@ -93271,7 +93271,7 @@
    ],
    "meta_share": 0.031,
    "meta_rank": 575,
-   "prev_rank": 578,
+   "prev_rank": 575,
    "is_new": false
   },
   {
@@ -93431,7 +93431,7 @@
    ],
    "meta_share": 0.031,
    "meta_rank": 576,
-   "prev_rank": 579,
+   "prev_rank": 576,
    "is_new": false
   },
   {
@@ -93589,7 +93589,7 @@
    ],
    "meta_share": 0.031,
    "meta_rank": 577,
-   "prev_rank": 575,
+   "prev_rank": 577,
    "is_new": false
   },
   {
@@ -93749,7 +93749,7 @@
    ],
    "meta_share": 0.031,
    "meta_rank": 578,
-   "prev_rank": 551,
+   "prev_rank": 578,
    "is_new": false
   },
   {
@@ -93910,7 +93910,7 @@
    ],
    "meta_share": 0.031,
    "meta_rank": 579,
-   "prev_rank": 576,
+   "prev_rank": 579,
    "is_new": false
   },
   {
@@ -94069,7 +94069,7 @@
    ],
    "meta_share": 0.031,
    "meta_rank": 580,
-   "prev_rank": 591,
+   "prev_rank": 580,
    "is_new": false
   },
   {
@@ -94226,7 +94226,7 @@
    ],
    "meta_share": 0.031,
    "meta_rank": 581,
-   "prev_rank": 567,
+   "prev_rank": 581,
    "is_new": false
   },
   {
@@ -94387,7 +94387,7 @@
    ],
    "meta_share": 0.031,
    "meta_rank": 582,
-   "prev_rank": 577,
+   "prev_rank": 582,
    "is_new": false
   },
   {
@@ -94547,7 +94547,7 @@
    ],
    "meta_share": 0.031,
    "meta_rank": 583,
-   "prev_rank": 598,
+   "prev_rank": 583,
    "is_new": false
   },
   {
@@ -94872,7 +94872,7 @@
    ],
    "meta_share": 0.031,
    "meta_rank": 585,
-   "prev_rank": 581,
+   "prev_rank": 585,
    "is_new": false
   },
   {
@@ -95035,7 +95035,7 @@
    ],
    "meta_share": 0.031,
    "meta_rank": 586,
-   "prev_rank": 565,
+   "prev_rank": 586,
    "is_new": false
   },
   {
@@ -95192,7 +95192,7 @@
    ],
    "meta_share": 0.031,
    "meta_rank": 587,
-   "prev_rank": 593,
+   "prev_rank": 587,
    "is_new": false
   },
   {
@@ -95350,7 +95350,7 @@
    ],
    "meta_share": 0.031,
    "meta_rank": 588,
-   "prev_rank": 585,
+   "prev_rank": 588,
    "is_new": false
   },
   {
@@ -95507,7 +95507,7 @@
    ],
    "meta_share": 0.031,
    "meta_rank": 589,
-   "prev_rank": 590,
+   "prev_rank": 589,
    "is_new": false
   },
   {
@@ -95672,7 +95672,7 @@
    ],
    "meta_share": 0.031,
    "meta_rank": 590,
-   "prev_rank": 589,
+   "prev_rank": 590,
    "is_new": false
   },
   {
@@ -95832,7 +95832,7 @@
    ],
    "meta_share": 0.031,
    "meta_rank": 591,
-   "prev_rank": 594,
+   "prev_rank": 591,
    "is_new": false
   },
   {
@@ -95992,7 +95992,7 @@
    ],
    "meta_share": 0.031,
    "meta_rank": 592,
-   "prev_rank": 603,
+   "prev_rank": 592,
    "is_new": false
   },
   {
@@ -96152,7 +96152,7 @@
    ],
    "meta_share": 0.031,
    "meta_rank": 593,
-   "prev_rank": 595,
+   "prev_rank": 593,
    "is_new": false
   },
   {
@@ -96310,7 +96310,7 @@
    ],
    "meta_share": 0.031,
    "meta_rank": 594,
-   "prev_rank": 582,
+   "prev_rank": 594,
    "is_new": false
   },
   {
@@ -96467,7 +96467,7 @@
    ],
    "meta_share": 0.031,
    "meta_rank": 595,
-   "prev_rank": 601,
+   "prev_rank": 595,
    "is_new": false
   },
   {
@@ -96625,7 +96625,7 @@
    ],
    "meta_share": 0.031,
    "meta_rank": 596,
-   "prev_rank": 602,
+   "prev_rank": 596,
    "is_new": false
   },
   {
@@ -96781,7 +96781,7 @@
    ],
    "meta_share": 0.03,
    "meta_rank": 597,
-   "prev_rank": 599,
+   "prev_rank": 597,
    "is_new": false
   },
   {
@@ -96944,7 +96944,7 @@
    ],
    "meta_share": 0.03,
    "meta_rank": 598,
-   "prev_rank": 597,
+   "prev_rank": 598,
    "is_new": false
   },
   {
@@ -97100,7 +97100,7 @@
    ],
    "meta_share": 0.03,
    "meta_rank": 599,
-   "prev_rank": 588,
+   "prev_rank": 599,
    "is_new": false
   },
   {
@@ -97260,7 +97260,7 @@
    ],
    "meta_share": 0.03,
    "meta_rank": 600,
-   "prev_rank": 604,
+   "prev_rank": 600,
    "is_new": false
   },
   {
@@ -97420,7 +97420,7 @@
    ],
    "meta_share": 0.03,
    "meta_rank": 601,
-   "prev_rank": 607,
+   "prev_rank": 601,
    "is_new": false
   },
   {
@@ -97582,7 +97582,7 @@
    ],
    "meta_share": 0.03,
    "meta_rank": 602,
-   "prev_rank": 609,
+   "prev_rank": 602,
    "is_new": false
   },
   {
@@ -97743,7 +97743,7 @@
    ],
    "meta_share": 0.03,
    "meta_rank": 603,
-   "prev_rank": 583,
+   "prev_rank": 603,
    "is_new": false
   },
   {
@@ -97903,7 +97903,7 @@
    ],
    "meta_share": 0.03,
    "meta_rank": 604,
-   "prev_rank": 600,
+   "prev_rank": 604,
    "is_new": false
   },
   {
@@ -98059,7 +98059,7 @@
    ],
    "meta_share": 0.03,
    "meta_rank": 605,
-   "prev_rank": 596,
+   "prev_rank": 605,
    "is_new": false
   },
   {
@@ -98219,7 +98219,7 @@
    ],
    "meta_share": 0.029,
    "meta_rank": 606,
-   "prev_rank": 608,
+   "prev_rank": 606,
    "is_new": false
   },
   {
@@ -98376,7 +98376,7 @@
    ],
    "meta_share": 0.029,
    "meta_rank": 607,
-   "prev_rank": 611,
+   "prev_rank": 607,
    "is_new": false
   },
   {
@@ -98534,7 +98534,7 @@
    ],
    "meta_share": 0.029,
    "meta_rank": 608,
-   "prev_rank": 605,
+   "prev_rank": 608,
    "is_new": false
   },
   {
@@ -98696,7 +98696,7 @@
    ],
    "meta_share": 0.029,
    "meta_rank": 609,
-   "prev_rank": 606,
+   "prev_rank": 609,
    "is_new": false
   },
   {
@@ -98858,7 +98858,7 @@
    ],
    "meta_share": 0.028,
    "meta_rank": 610,
-   "prev_rank": 592,
+   "prev_rank": 610,
    "is_new": false
   },
   {
@@ -99014,7 +99014,7 @@
    ],
    "meta_share": 0.028,
    "meta_rank": 611,
-   "prev_rank": 610,
+   "prev_rank": 611,
    "is_new": false
   },
   {
@@ -99177,7 +99177,7 @@
    ],
    "meta_share": 0.028,
    "meta_rank": 612,
-   "prev_rank": 613,
+   "prev_rank": 612,
    "is_new": false
   },
   {
@@ -99336,7 +99336,7 @@
    ],
    "meta_share": 0.027,
    "meta_rank": 613,
-   "prev_rank": 615,
+   "prev_rank": 613,
    "is_new": false
   },
   {
@@ -99656,7 +99656,7 @@
    ],
    "meta_share": 0.027,
    "meta_rank": 615,
-   "prev_rank": 612,
+   "prev_rank": 615,
    "is_new": false
   }
  ],
@@ -99664,7 +99664,7 @@
   {
    "species": "Rillaboom",
    "weighted_usage": 53.64,
-   "prev_weighted_usage": 53.6,
+   "prev_weighted_usage": 53.64,
    "field_usage": 58.04,
    "games": 7134,
    "last7_usage": 54.47,
@@ -99837,7 +99837,7 @@
   {
    "species": "Sneasler",
    "weighted_usage": 45.51,
-   "prev_weighted_usage": 45.25,
+   "prev_weighted_usage": 45.51,
    "field_usage": 42.65,
    "games": 5284,
    "last7_usage": 43.25,
@@ -100035,7 +100035,7 @@
   {
    "species": "Basculegion",
    "weighted_usage": 29.36,
-   "prev_weighted_usage": 29.26,
+   "prev_weighted_usage": 29.36,
    "field_usage": 25.82,
    "games": 3097,
    "last7_usage": 33.17,
@@ -100191,7 +100191,7 @@
   {
    "species": "Heatran",
    "weighted_usage": 27.4,
-   "prev_weighted_usage": 27.24,
+   "prev_weighted_usage": 27.4,
    "field_usage": 34.04,
    "games": 4223,
    "last7_usage": 24.55,
@@ -100385,7 +100385,7 @@
   {
    "species": "Incineroar",
    "weighted_usage": 24.61,
-   "prev_weighted_usage": 24.59,
+   "prev_weighted_usage": 24.61,
    "field_usage": 22.37,
    "games": 2679,
    "last7_usage": 27.64,
@@ -100561,7 +100561,7 @@
   {
    "species": "Raichu",
    "weighted_usage": 22.9,
-   "prev_weighted_usage": 23.14,
+   "prev_weighted_usage": 22.9,
    "field_usage": 25.44,
    "games": 3083,
    "last7_usage": 26.67,
@@ -100705,7 +100705,7 @@
   {
    "species": "Kingambit",
    "weighted_usage": 22.19,
-   "prev_weighted_usage": 22.04,
+   "prev_weighted_usage": 22.19,
    "field_usage": 18.41,
    "games": 2288,
    "last7_usage": 20.16,
@@ -100848,7 +100848,7 @@
   {
    "species": "Regidrago",
    "weighted_usage": 22.17,
-   "prev_weighted_usage": 21.95,
+   "prev_weighted_usage": 22.17,
    "field_usage": 19.56,
    "games": 2529,
    "last7_usage": 15.45,
@@ -100987,7 +100987,7 @@
   {
    "species": "Primarina",
    "weighted_usage": 21.62,
-   "prev_weighted_usage": 21.6,
+   "prev_weighted_usage": 21.62,
    "field_usage": 24.66,
    "games": 2929,
    "last7_usage": 21.46,
@@ -101182,7 +101182,7 @@
   {
    "species": "Whimsicott",
    "weighted_usage": 19.78,
-   "prev_weighted_usage": 19.4,
+   "prev_weighted_usage": 19.78,
    "field_usage": 21.16,
    "games": 2603,
    "last7_usage": 18.7,
@@ -101359,7 +101359,7 @@
   {
    "species": "Charizard",
    "weighted_usage": 18.27,
-   "prev_weighted_usage": 17.96,
+   "prev_weighted_usage": 18.27,
    "field_usage": 15.9,
    "games": 1941,
    "last7_usage": 18.05,
@@ -101485,7 +101485,7 @@
   {
    "species": "Floette-Eternal",
    "weighted_usage": 17.03,
-   "prev_weighted_usage": 16.86,
+   "prev_weighted_usage": 17.03,
    "field_usage": 14.53,
    "games": 1829,
    "last7_usage": 19.02,
@@ -101589,7 +101589,7 @@
   {
    "species": "Garchomp",
    "weighted_usage": 16.11,
-   "prev_weighted_usage": 15.77,
+   "prev_weighted_usage": 16.11,
    "field_usage": 17.28,
    "games": 2078,
    "last7_usage": 16.75,
@@ -101782,7 +101782,7 @@
   {
    "species": "Farigiraf",
    "weighted_usage": 14.16,
-   "prev_weighted_usage": 14.18,
+   "prev_weighted_usage": 14.16,
    "field_usage": 15.95,
    "games": 1909,
    "last7_usage": 14.15,
@@ -101964,7 +101964,7 @@
   {
    "species": "Staraptor",
    "weighted_usage": 12.95,
-   "prev_weighted_usage": 13.05,
+   "prev_weighted_usage": 12.95,
    "field_usage": 11.88,
    "games": 1447,
    "last7_usage": 12.2,
@@ -102084,7 +102084,7 @@
   {
    "species": "Salamence",
    "weighted_usage": 12.84,
-   "prev_weighted_usage": 12.9,
+   "prev_weighted_usage": 12.84,
    "field_usage": 11.78,
    "games": 1391,
    "last7_usage": 14.47,
@@ -102213,7 +102213,7 @@
   {
    "species": "Regieleki",
    "weighted_usage": 11.96,
-   "prev_weighted_usage": 11.85,
+   "prev_weighted_usage": 11.96,
    "field_usage": 14.91,
    "games": 1775,
    "last7_usage": 11.06,
@@ -102387,7 +102387,7 @@
   {
    "species": "Froslass",
    "weighted_usage": 11.94,
-   "prev_weighted_usage": 11.79,
+   "prev_weighted_usage": 11.94,
    "field_usage": 14.68,
    "games": 1777,
    "last7_usage": 9.11,
@@ -102510,7 +102510,7 @@
   {
    "species": "Indeedee-F",
    "weighted_usage": 11.23,
-   "prev_weighted_usage": 11.17,
+   "prev_weighted_usage": 11.23,
    "field_usage": 10.08,
    "games": 1193,
    "last7_usage": 12.52,
@@ -102698,7 +102698,7 @@
   {
    "species": "Archaludon",
    "weighted_usage": 9.58,
-   "prev_weighted_usage": 9.87,
+   "prev_weighted_usage": 9.58,
    "field_usage": 6.38,
    "games": 777,
    "last7_usage": 6.67,
@@ -102840,7 +102840,7 @@
   {
    "species": "Gholdengo",
    "weighted_usage": 9.51,
-   "prev_weighted_usage": 9.57,
+   "prev_weighted_usage": 9.51,
    "field_usage": 10.08,
    "games": 1208,
    "last7_usage": 9.92,
@@ -102980,7 +102980,7 @@
   {
    "species": "Sinistcha",
    "weighted_usage": 7.88,
-   "prev_weighted_usage": 8.04,
+   "prev_weighted_usage": 7.88,
    "field_usage": 5.9,
    "games": 636,
    "last7_usage": 9.11,
@@ -103128,7 +103128,7 @@
   {
    "species": "Pelipper",
    "weighted_usage": 7.75,
-   "prev_weighted_usage": 8.02,
+   "prev_weighted_usage": 7.75,
    "field_usage": 6.35,
    "games": 749,
    "last7_usage": 6.67,
@@ -103275,7 +103275,7 @@
   {
    "species": "Metagross",
    "weighted_usage": 7.35,
-   "prev_weighted_usage": 7.32,
+   "prev_weighted_usage": 7.35,
    "field_usage": 6.07,
    "games": 698,
    "last7_usage": 6.99,
@@ -103430,7 +103430,7 @@
   {
    "species": "Tyranitar",
    "weighted_usage": 7.3,
-   "prev_weighted_usage": 7.49,
+   "prev_weighted_usage": 7.3,
    "field_usage": 5.92,
    "games": 693,
    "last7_usage": 8.46,
@@ -103567,7 +103567,7 @@
   {
    "species": "Excadrill",
    "weighted_usage": 7.18,
-   "prev_weighted_usage": 7.37,
+   "prev_weighted_usage": 7.18,
    "field_usage": 5.25,
    "games": 613,
    "last7_usage": 7.48,
@@ -103676,7 +103676,7 @@
   {
    "species": "Ninetales-Alola",
    "weighted_usage": 6.4,
-   "prev_weighted_usage": 6.44,
+   "prev_weighted_usage": 6.4,
    "field_usage": 6.16,
    "games": 765,
    "last7_usage": 4.88,
@@ -103814,7 +103814,7 @@
   {
    "species": "Gengar",
    "weighted_usage": 5.92,
-   "prev_weighted_usage": 5.98,
+   "prev_weighted_usage": 5.92,
    "field_usage": 4.66,
    "games": 582,
    "last7_usage": 4.72,
@@ -103950,7 +103950,7 @@
   {
    "species": "Tatsugiri",
    "weighted_usage": 4.87,
-   "prev_weighted_usage": 4.86,
+   "prev_weighted_usage": 4.87,
    "field_usage": 4.21,
    "games": 567,
    "last7_usage": 3.09,
@@ -104121,7 +104121,7 @@
   {
    "species": "Milotic",
    "weighted_usage": 4.85,
-   "prev_weighted_usage": 4.97,
+   "prev_weighted_usage": 4.85,
    "field_usage": 3.74,
    "games": 437,
    "last7_usage": 5.53,
@@ -104288,7 +104288,7 @@
   {
    "species": "Venusaur",
    "weighted_usage": 4.57,
-   "prev_weighted_usage": 4.6,
+   "prev_weighted_usage": 4.57,
    "field_usage": 3.29,
    "games": 397,
    "last7_usage": 3.9,
@@ -104440,7 +104440,7 @@
   {
    "species": "Dondozo",
    "weighted_usage": 4.36,
-   "prev_weighted_usage": 4.37,
+   "prev_weighted_usage": 4.36,
    "field_usage": 4.23,
    "games": 536,
    "last7_usage": 3.41,
@@ -104605,7 +104605,7 @@
   {
    "species": "Latias",
    "weighted_usage": 4.21,
-   "prev_weighted_usage": 4.27,
+   "prev_weighted_usage": 4.21,
    "field_usage": 5.3,
    "games": 647,
    "last7_usage": 2.93,
@@ -104783,7 +104783,7 @@
   {
    "species": "Volcarona",
    "weighted_usage": 4.18,
-   "prev_weighted_usage": 4.28,
+   "prev_weighted_usage": 4.18,
    "field_usage": 3.64,
    "games": 436,
    "last7_usage": 5.53,
@@ -105109,7 +105109,7 @@
   {
    "species": "Golisopod",
    "weighted_usage": 4.16,
-   "prev_weighted_usage": 4.27,
+   "prev_weighted_usage": 4.16,
    "field_usage": 4.03,
    "games": 465,
    "last7_usage": 3.74,
@@ -105212,7 +105212,7 @@
   {
    "species": "Grimmsnarl",
    "weighted_usage": 4.0,
-   "prev_weighted_usage": 4.1,
+   "prev_weighted_usage": 4.0,
    "field_usage": 3.86,
    "games": 456,
    "last7_usage": 4.23,
@@ -105343,7 +105343,7 @@
   {
    "species": "Glimmora",
    "weighted_usage": 3.98,
-   "prev_weighted_usage": 3.95,
+   "prev_weighted_usage": 3.98,
    "field_usage": 5.77,
    "games": 663,
    "last7_usage": 5.53,
@@ -105475,7 +105475,7 @@
   {
    "species": "Dragonite",
    "weighted_usage": 3.57,
-   "prev_weighted_usage": 3.56,
+   "prev_weighted_usage": 3.57,
    "field_usage": 2.12,
    "games": 275,
    "last7_usage": 1.95,
@@ -105645,7 +105645,7 @@
   {
    "species": "Sylveon",
    "weighted_usage": 3.46,
-   "prev_weighted_usage": 3.44,
+   "prev_weighted_usage": 3.46,
    "field_usage": 3.73,
    "games": 449,
    "last7_usage": 3.09,
@@ -105786,7 +105786,7 @@
   {
    "species": "Camerupt",
    "weighted_usage": 3.43,
-   "prev_weighted_usage": 3.45,
+   "prev_weighted_usage": 3.43,
    "field_usage": 4.67,
    "games": 535,
    "last7_usage": 4.55,
@@ -105886,7 +105886,7 @@
   {
    "species": "Armarouge",
    "weighted_usage": 3.32,
-   "prev_weighted_usage": 3.31,
+   "prev_weighted_usage": 3.32,
    "field_usage": 2.29,
    "games": 271,
    "last7_usage": 2.28,
@@ -106035,7 +106035,7 @@
   {
    "species": "Gardevoir",
    "weighted_usage": 3.11,
-   "prev_weighted_usage": 3.09,
+   "prev_weighted_usage": 3.11,
    "field_usage": 2.72,
    "games": 322,
    "last7_usage": 3.25,
@@ -106182,7 +106182,7 @@
   {
    "species": "Swampert",
    "weighted_usage": 2.82,
-   "prev_weighted_usage": 2.97,
+   "prev_weighted_usage": 2.82,
    "field_usage": 1.8,
    "games": 233,
    "last7_usage": 1.79,
@@ -106272,7 +106272,7 @@
   {
    "species": "Terrakion",
    "weighted_usage": 2.21,
-   "prev_weighted_usage": 2.16,
+   "prev_weighted_usage": 2.21,
    "field_usage": 1.79,
    "games": 244,
    "last7_usage": 0.65,
@@ -106428,7 +106428,7 @@
   {
    "species": "Regice",
    "weighted_usage": 2.1,
-   "prev_weighted_usage": 2.12,
+   "prev_weighted_usage": 2.1,
    "field_usage": 1.67,
    "games": 197,
    "last7_usage": 1.95,
@@ -106598,7 +106598,7 @@
   {
    "species": "Delphox",
    "weighted_usage": 2.1,
-   "prev_weighted_usage": 2.08,
+   "prev_weighted_usage": 2.1,
    "field_usage": 1.99,
    "games": 225,
    "last7_usage": 2.11,
@@ -106699,7 +106699,7 @@
   {
    "species": "Latios",
    "weighted_usage": 2.01,
-   "prev_weighted_usage": 2.05,
+   "prev_weighted_usage": 2.01,
    "field_usage": 2.79,
    "games": 328,
    "last7_usage": 2.11,
@@ -106843,7 +106843,7 @@
   {
    "species": "Registeel",
    "weighted_usage": 1.99,
-   "prev_weighted_usage": 2.01,
+   "prev_weighted_usage": 1.99,
    "field_usage": 1.35,
    "games": 189,
    "last7_usage": 0.98,
@@ -106969,7 +106969,7 @@
   {
    "species": "Flamigo",
    "weighted_usage": 1.83,
-   "prev_weighted_usage": 1.87,
+   "prev_weighted_usage": 1.83,
    "field_usage": 2.17,
    "games": 251,
    "last7_usage": 2.11,
@@ -107341,7 +107341,7 @@
   {
    "species": "Talonflame",
    "weighted_usage": 1.68,
-   "prev_weighted_usage": 1.69,
+   "prev_weighted_usage": 1.68,
    "field_usage": 1.96,
    "games": 212,
    "last7_usage": 2.28,
@@ -107467,7 +107467,7 @@
   {
    "species": "Arcanine-Hisui",
    "weighted_usage": 1.66,
-   "prev_weighted_usage": 1.69,
+   "prev_weighted_usage": 1.66,
    "field_usage": 1.44,
    "games": 189,
    "last7_usage": 1.3,
@@ -107574,7 +107574,7 @@
   {
    "species": "Annihilape",
    "weighted_usage": 1.59,
-   "prev_weighted_usage": 1.6,
+   "prev_weighted_usage": 1.59,
    "field_usage": 2.21,
    "games": 267,
    "last7_usage": 2.44,
@@ -107822,7 +107822,7 @@
   {
    "species": "Politoed",
    "weighted_usage": 1.21,
-   "prev_weighted_usage": 1.24,
+   "prev_weighted_usage": 1.21,
    "field_usage": 0.93,
    "games": 124,
    "last7_usage": 0.81,
@@ -107933,7 +107933,7 @@
   {
    "species": "Tatsugiri-Droopy",
    "weighted_usage": 1.2,
-   "prev_weighted_usage": 1.22,
+   "prev_weighted_usage": 1.2,
    "field_usage": 1.16,
    "games": 138,
    "last7_usage": 1.3,
@@ -108070,7 +108070,7 @@
   {
    "species": "Gallade",
    "weighted_usage": 1.18,
-   "prev_weighted_usage": 1.2,
+   "prev_weighted_usage": 1.18,
    "field_usage": 0.78,
    "games": 107,
    "last7_usage": 0.65,
@@ -108190,7 +108190,7 @@
   {
    "species": "Cobalion",
    "weighted_usage": 1.14,
-   "prev_weighted_usage": 1.18,
+   "prev_weighted_usage": 1.14,
    "field_usage": 1.13,
    "games": 108,
    "last7_usage": 1.14,
@@ -108306,7 +108306,7 @@
   {
    "species": "Blaziken",
    "weighted_usage": 1.0,
-   "prev_weighted_usage": 1.01,
+   "prev_weighted_usage": 1.0,
    "field_usage": 1.42,
    "games": 166,
    "last7_usage": 1.79,
@@ -108444,7 +108444,7 @@
   {
    "species": "Torkoal",
    "weighted_usage": 0.97,
-   "prev_weighted_usage": 0.94,
+   "prev_weighted_usage": 0.97,
    "field_usage": 1.51,
    "games": 177,
    "last7_usage": 1.3,
@@ -108585,7 +108585,7 @@
   {
    "species": "Meganium",
    "weighted_usage": 0.93,
-   "prev_weighted_usage": 0.94,
+   "prev_weighted_usage": 0.93,
    "field_usage": 1.31,
    "games": 175,
    "last7_usage": 0.16,
@@ -108681,7 +108681,7 @@
   {
    "species": "Toxapex",
    "weighted_usage": 0.87,
-   "prev_weighted_usage": 0.83,
+   "prev_weighted_usage": 0.87,
    "field_usage": 0.53,
    "games": 75,
    "last7_usage": 0.49,
@@ -108836,7 +108836,7 @@
   {
    "species": "Audino",
    "weighted_usage": 0.78,
-   "prev_weighted_usage": 0.79,
+   "prev_weighted_usage": 0.78,
    "field_usage": 0.57,
    "games": 65,
    "last7_usage": 0.98,
@@ -108898,7 +108898,7 @@
   {
    "species": "Zangoose",
    "weighted_usage": 0.77,
-   "prev_weighted_usage": 0.75,
+   "prev_weighted_usage": 0.77,
    "field_usage": 1.0,
    "games": 102,
    "last7_usage": 0.98,
@@ -109121,7 +109121,7 @@
   {
    "species": "Gyarados",
    "weighted_usage": 0.71,
-   "prev_weighted_usage": 0.7,
+   "prev_weighted_usage": 0.71,
    "field_usage": 0.55,
    "games": 68,
    "last7_usage": 0.81,
@@ -109419,7 +109419,7 @@
   {
    "species": "Kommo-o",
    "weighted_usage": 0.6,
-   "prev_weighted_usage": 0.61,
+   "prev_weighted_usage": 0.6,
    "field_usage": 0.45,
    "games": 45,
    "last7_usage": 0.98,
@@ -109500,7 +109500,7 @@
   {
    "species": "Sableye",
    "weighted_usage": 0.58,
-   "prev_weighted_usage": 0.59,
+   "prev_weighted_usage": 0.58,
    "field_usage": 0.46,
    "games": 59,
    "last7_usage": 0.33,
@@ -109754,7 +109754,7 @@
   {
    "species": "Scrafty",
    "weighted_usage": 0.56,
-   "prev_weighted_usage": 0.57,
+   "prev_weighted_usage": 0.56,
    "field_usage": 0.64,
    "games": 73,
    "last7_usage": 0.98,
@@ -110051,7 +110051,7 @@
   {
    "species": "Mawile",
    "weighted_usage": 0.52,
-   "prev_weighted_usage": 0.51,
+   "prev_weighted_usage": 0.52,
    "field_usage": 0.52,
    "games": 69,
    "last7_usage": 0.49,
@@ -110142,7 +110142,7 @@
   {
    "species": "Aegislash",
    "weighted_usage": 0.51,
-   "prev_weighted_usage": 0.5,
+   "prev_weighted_usage": 0.51,
    "field_usage": 0.3,
    "games": 36,
    "last7_usage": 0.49,
@@ -110230,7 +110230,7 @@
   {
    "species": "Baxcalibur",
    "weighted_usage": 0.51,
-   "prev_weighted_usage": 0.52,
+   "prev_weighted_usage": 0.51,
    "field_usage": 0.53,
    "games": 66,
    "last7_usage": 0.65,
@@ -110351,7 +110351,7 @@
   {
    "species": "Arcanine",
    "weighted_usage": 0.5,
-   "prev_weighted_usage": 0.51,
+   "prev_weighted_usage": 0.5,
    "field_usage": 0.29,
    "games": 37,
    "last7_usage": 0.49,
@@ -110451,7 +110451,7 @@
   {
    "species": "Zoroark-Hisui",
    "weighted_usage": 0.46,
-   "prev_weighted_usage": 0.47,
+   "prev_weighted_usage": 0.46,
    "field_usage": 0.45,
    "games": 46,
    "last7_usage": 0.49,
@@ -111144,7 +111144,7 @@
   {
    "species": "Lycanroc-Dusk",
    "weighted_usage": 0.37,
-   "prev_weighted_usage": 0.38,
+   "prev_weighted_usage": 0.37,
    "field_usage": 0.43,
    "games": 58,
    "last7_usage": 0.16,
@@ -111281,7 +111281,7 @@
   {
    "species": "Golurk",
    "weighted_usage": 0.35,
-   "prev_weighted_usage": 0.36,
+   "prev_weighted_usage": 0.35,
    "field_usage": 0.5,
    "games": 67,
    "last7_usage": 0.81,
@@ -111420,7 +111420,7 @@
   {
    "species": "Pawmot",
    "weighted_usage": 0.33,
-   "prev_weighted_usage": 0.34,
+   "prev_weighted_usage": 0.33,
    "field_usage": 0.34,
    "games": 39,
    "last7_usage": 0.33,
@@ -111500,7 +111500,7 @@
   {
    "species": "Palafin",
    "weighted_usage": 0.31,
-   "prev_weighted_usage": 0.32,
+   "prev_weighted_usage": 0.31,
    "field_usage": 0.18,
    "games": 31,
    "last7_usage": 0.16,
@@ -111902,7 +111902,7 @@
   {
    "species": "Maushold-Four",
    "weighted_usage": 0.28,
-   "prev_weighted_usage": 0.27,
+   "prev_weighted_usage": 0.28,
    "field_usage": 0.05,
    "games": 5,
    "last7_usage": 0.0,
@@ -112007,7 +112007,7 @@
   {
    "species": "Decidueye-Hisui",
    "weighted_usage": 0.25,
-   "prev_weighted_usage": 0.26,
+   "prev_weighted_usage": 0.25,
    "field_usage": 0.24,
    "games": 33,
    "last7_usage": 0.0,
@@ -112069,7 +112069,7 @@
   {
    "species": "Meowstic",
    "weighted_usage": 0.23,
-   "prev_weighted_usage": 0.24,
+   "prev_weighted_usage": 0.23,
    "field_usage": 0.06,
    "games": 9,
    "last7_usage": 0.16,
@@ -112645,7 +112645,7 @@
   {
    "species": "Heliolisk",
    "weighted_usage": 0.18,
-   "prev_weighted_usage": 0.17,
+   "prev_weighted_usage": 0.18,
    "field_usage": 0.12,
    "games": 22,
    "last7_usage": 0.16,
@@ -112844,7 +112844,7 @@
   {
    "species": "Lucario",
    "weighted_usage": 0.16,
-   "prev_weighted_usage": 0.17,
+   "prev_weighted_usage": 0.16,
    "field_usage": 0.52,
    "games": 47,
    "last7_usage": 0.65,
@@ -113108,7 +113108,7 @@
   {
    "species": "Palafin-Hero",
    "weighted_usage": 0.14,
-   "prev_weighted_usage": 0.15,
+   "prev_weighted_usage": 0.14,
    "field_usage": 0.0,
    "games": 0,
    "last7_usage": 0.0,
@@ -113169,7 +113169,7 @@
   {
    "species": "Conkeldurr",
    "weighted_usage": 0.14,
-   "prev_weighted_usage": 0.15,
+   "prev_weighted_usage": 0.14,
    "field_usage": 0.34,
    "games": 36,
    "last7_usage": 0.16,
@@ -113231,7 +113231,7 @@
   {
    "species": "Hydreigon",
    "weighted_usage": 0.13,
-   "prev_weighted_usage": 0.12,
+   "prev_weighted_usage": 0.13,
    "field_usage": 0.24,
    "games": 21,
    "last7_usage": 0.33,
@@ -113430,7 +113430,7 @@
   {
    "species": "Cofagrigus",
    "weighted_usage": 0.12,
-   "prev_weighted_usage": 0.13,
+   "prev_weighted_usage": 0.12,
    "field_usage": 0.12,
    "games": 17,
    "last7_usage": 0.16,
@@ -113622,7 +113622,7 @@
   {
    "species": "Klefki",
    "weighted_usage": 0.11,
-   "prev_weighted_usage": 0.12,
+   "prev_weighted_usage": 0.11,
    "field_usage": 0.08,
    "games": 10,
    "last7_usage": 0.0,
@@ -114541,7 +114541,7 @@
   {
    "species": "Vivillon",
    "weighted_usage": 0.06,
-   "prev_weighted_usage": 0.07,
+   "prev_weighted_usage": 0.06,
    "field_usage": 0.25,
    "games": 37,
    "last7_usage": 0.16,
@@ -115729,144 +115729,144 @@
   }
  ],
  "baseline": {
-  "generated": "2026-12-19 21:59",
+  "generated": "2026-12-20 00:42",
   "pokemon": {
-   "Rillaboom": 53.6,
-   "Sneasler": 45.25,
-   "Basculegion": 29.26,
-   "Heatran": 27.24,
-   "Incineroar": 24.59,
-   "Raichu": 23.14,
-   "Kingambit": 22.04,
-   "Regidrago": 21.95,
-   "Primarina": 21.6,
-   "Whimsicott": 19.4,
-   "Charizard": 17.96,
-   "Floette-Eternal": 16.86,
-   "Garchomp": 15.77,
-   "Farigiraf": 14.18,
-   "Staraptor": 13.05,
-   "Salamence": 12.9,
-   "Regieleki": 11.85,
-   "Froslass": 11.79,
-   "Indeedee-F": 11.17,
-   "Archaludon": 9.87,
-   "Gholdengo": 9.57,
-   "Sinistcha": 8.04,
-   "Pelipper": 8.02,
-   "Tyranitar": 7.49,
-   "Excadrill": 7.37,
-   "Metagross": 7.32,
-   "Ninetales-Alola": 6.44,
-   "Gengar": 5.98,
-   "Milotic": 4.97,
-   "Tatsugiri": 4.86,
-   "Venusaur": 4.6,
-   "Dondozo": 4.37,
-   "Volcarona": 4.28,
-   "Golisopod": 4.27,
-   "Latias": 4.27,
+   "Rillaboom": 53.64,
+   "Sneasler": 45.51,
+   "Basculegion": 29.36,
+   "Heatran": 27.4,
+   "Incineroar": 24.61,
+   "Raichu": 22.9,
+   "Kingambit": 22.19,
+   "Regidrago": 22.17,
+   "Primarina": 21.62,
+   "Whimsicott": 19.78,
+   "Charizard": 18.27,
+   "Floette-Eternal": 17.03,
+   "Garchomp": 16.11,
+   "Farigiraf": 14.16,
+   "Staraptor": 12.95,
+   "Salamence": 12.84,
+   "Regieleki": 11.96,
+   "Froslass": 11.94,
+   "Indeedee-F": 11.23,
+   "Archaludon": 9.58,
+   "Gholdengo": 9.51,
+   "Sinistcha": 7.88,
+   "Pelipper": 7.75,
+   "Metagross": 7.35,
+   "Tyranitar": 7.3,
+   "Excadrill": 7.18,
+   "Ninetales-Alola": 6.4,
+   "Gengar": 5.92,
+   "Tatsugiri": 4.87,
+   "Milotic": 4.85,
+   "Venusaur": 4.57,
+   "Dondozo": 4.36,
+   "Latias": 4.21,
+   "Volcarona": 4.18,
    "Dragapult": 4.18,
-   "Grimmsnarl": 4.1,
-   "Glimmora": 3.95,
-   "Dragonite": 3.56,
-   "Camerupt": 3.45,
-   "Sylveon": 3.44,
-   "Armarouge": 3.31,
-   "Gardevoir": 3.09,
-   "Swampert": 2.97,
-   "Terrakion": 2.16,
-   "Regice": 2.12,
-   "Delphox": 2.08,
-   "Latios": 2.05,
-   "Registeel": 2.01,
-   "Flamigo": 1.87,
+   "Golisopod": 4.16,
+   "Grimmsnarl": 4.0,
+   "Glimmora": 3.98,
+   "Dragonite": 3.57,
+   "Sylveon": 3.46,
+   "Camerupt": 3.43,
+   "Armarouge": 3.32,
+   "Gardevoir": 3.11,
+   "Swampert": 2.82,
+   "Terrakion": 2.21,
+   "Regice": 2.1,
+   "Delphox": 2.1,
+   "Latios": 2.01,
+   "Registeel": 1.99,
+   "Flamigo": 1.83,
    "Scovillain": 1.8,
    "Basculegion-F": 1.72,
-   "Talonflame": 1.69,
-   "Arcanine-Hisui": 1.69,
-   "Annihilape": 1.6,
-   "Politoed": 1.24,
+   "Talonflame": 1.68,
+   "Arcanine-Hisui": 1.66,
+   "Annihilape": 1.59,
    "Rhyperior": 1.23,
-   "Tatsugiri-Droopy": 1.22,
-   "Gallade": 1.2,
-   "Cobalion": 1.18,
-   "Blaziken": 1.01,
-   "Torkoal": 0.94,
-   "Meganium": 0.94,
-   "Toxapex": 0.83,
+   "Politoed": 1.21,
+   "Tatsugiri-Droopy": 1.2,
+   "Gallade": 1.18,
+   "Cobalion": 1.14,
+   "Blaziken": 1.0,
+   "Torkoal": 0.97,
+   "Meganium": 0.93,
+   "Toxapex": 0.87,
    "Corviknight": 0.8,
-   "Audino": 0.79,
-   "Zangoose": 0.75,
+   "Audino": 0.78,
+   "Zangoose": 0.77,
    "Mamoswine": 0.72,
-   "Gyarados": 0.7,
+   "Gyarados": 0.71,
    "Aerodactyl": 0.63,
    "Mimikyu": 0.62,
-   "Kommo-o": 0.61,
-   "Sableye": 0.59,
-   "Scrafty": 0.57,
+   "Kommo-o": 0.6,
+   "Sableye": 0.58,
    "Indeedee": 0.57,
+   "Scrafty": 0.56,
    "Regirock": 0.53,
    "Maushold": 0.53,
-   "Baxcalibur": 0.52,
-   "Arcanine": 0.51,
-   "Mawile": 0.51,
-   "Aegislash": 0.5,
-   "Zoroark-Hisui": 0.47,
+   "Mawile": 0.52,
+   "Aegislash": 0.51,
+   "Baxcalibur": 0.51,
+   "Arcanine": 0.5,
+   "Zoroark-Hisui": 0.46,
    "Tatsugiri-Stretchy": 0.45,
    "Beedrill": 0.44,
    "Regigigas": 0.44,
    "Typhlosion-Hisui": 0.38,
-   "Lycanroc-Dusk": 0.38,
    "Hatterene": 0.38,
-   "Golurk": 0.36,
+   "Lycanroc-Dusk": 0.37,
    "Snorlax": 0.36,
+   "Golurk": 0.35,
    "Hippowdon": 0.34,
-   "Pawmot": 0.34,
-   "Palafin": 0.32,
+   "Pawmot": 0.33,
+   "Palafin": 0.31,
    "Starmie": 0.31,
    "Tsareena": 0.31,
    "Meowscarada": 0.29,
-   "Maushold-Four": 0.27,
-   "Decidueye-Hisui": 0.26,
-   "Meowstic": 0.24,
+   "Maushold-Four": 0.28,
+   "Decidueye-Hisui": 0.25,
+   "Meowstic": 0.23,
    "Clefable": 0.23,
    "Virizion": 0.21,
    "Sceptile": 0.21,
    "Kangaskhan": 0.2,
    "Chesnaught": 0.19,
    "Alcremie": 0.19,
-   "Heliolisk": 0.17,
+   "Heliolisk": 0.18,
    "Quaquaval": 0.17,
-   "Lucario": 0.17,
    "Drampa": 0.17,
-   "Conkeldurr": 0.15,
-   "Palafin-Hero": 0.15,
+   "Lucario": 0.16,
    "Gliscor": 0.15,
    "Grumpig": 0.15,
-   "Cofagrigus": 0.13,
+   "Palafin-Hero": 0.14,
+   "Conkeldurr": 0.14,
+   "Hydreigon": 0.13,
    "Jolteon": 0.13,
    "Greninja": 0.13,
-   "Hydreigon": 0.12,
-   "Klefki": 0.12,
+   "Cofagrigus": 0.12,
    "Lopunny": 0.12,
    "Polteageist": 0.11,
+   "Klefki": 0.11,
    "Chandelure": 0.11,
-   "Florges": 0.1,
    "Altaria": 0.1,
+   "Florges": 0.1,
    "Tauros-Paldea-Aqua": 0.1,
    "Glaceon": 0.09,
    "Malamar": 0.09,
    "Grafaiai": 0.09,
-   "Araquanid": 0.08,
    "Cinderace": 0.08,
+   "Araquanid": 0.08,
    "Vileplume": 0.07,
    "Ninetales": 0.07,
    "Pyroar": 0.07,
-   "Vivillon": 0.07,
    "Liepard": 0.07,
-   "Runerigus": 0.06,
+   "Vivillon": 0.06,
    "Kecleon": 0.06,
+   "Runerigus": 0.06,
    "Hawlucha": 0.06,
    "Skeledirge": 0.05,
    "Manectric": 0.05,
@@ -115874,10 +115874,10 @@
    "Porygon-Z": 0.04,
    "Ampharos": 0.04,
    "Rotom-Heat": 0.04,
-   "Azumarill": 0.04,
-   "Gourgeist-Super": 0.04,
    "Tinkaton": 0.04,
    "Flygon": 0.04,
+   "Azumarill": 0.04,
+   "Gourgeist-Super": 0.04,
    "Espathra": 0.03,
    "Gourgeist-Small": 0.03,
    "Absol": 0.03,
@@ -115885,621 +115885,621 @@
    "Cryogonal": 0.03
   },
   "teams": {
-   "vr-dec26-3": 1,
-   "vr-dec26-14": 2,
+   "vr-dec26-14": 1,
+   "vr-dec26-3": 2,
    "lim-bbf696-2": 3,
-   "vr-dec26-5": 4,
-   "vr-dec26-2": 5,
+   "vr-dec26-2": 4,
+   "vr-dec26-5": 5,
    "vr-dec26-15": 6,
    "vr-dec26-4": 7,
    "vr-dec26-2-1": 8,
    "vr-dec26-20": 9,
-   "vr-dec26-10": 10,
-   "lim-3f0baf-3": 11,
-   "lim-3f0bae-1": 12,
-   "lim-3f0baf-14": 13,
+   "lim-3f0baf-3": 10,
+   "vr-dec26-10": 11,
+   "lim-3f0baf-14": 12,
+   "lim-3f0bae-1": 13,
    "vr-dec26-8": 14,
-   "lim-3f0baf-1": 15,
-   "vr-dec26-2-2": 16,
-   "lim-bbf696-1": 17,
+   "vr-dec26-2-2": 15,
+   "lim-bbf696-1": 16,
+   "lim-3f0baf-1": 17,
    "lim-667e92-1": 18,
    "lim-3f0c28-3": 19,
    "lim-bb96d1-2": 20,
-   "lim-2d3610-3": 21,
-   "lim-bb96d1-1": 22,
-   "vr-dec26-2-3": 23,
-   "vr-dec26-2-4": 24,
-   "vr-dec26-1": 25,
-   "lim-2d3610-1": 26,
-   "vr-dec26-6": 27,
-   "lim-bb96d1-3": 28,
-   "lim-4ce8ca-6": 29,
+   "vr-dec26-2-4": 21,
+   "vr-dec26-2-3": 22,
+   "vr-dec26-6": 23,
+   "lim-2d3610-3": 24,
+   "lim-2d3610-1": 25,
+   "vr-dec26-1": 26,
+   "lim-bb96d1-3": 27,
+   "lim-bb96d1-1": 28,
+   "vr-dec26-2-9": 29,
    "vr-dec26-11": 30,
-   "lim-4ce8ca-22": 31,
-   "vr-dec26-2-9": 32,
-   "vr-dec26-2-6": 33,
+   "lim-4ce8ca-6": 31,
+   "lim-4ce8ca-22": 32,
+   "lim-4d7699-3": 33,
    "lim-bbf696-9": 34,
-   "lim-61fa96-20": 35,
-   "lim-3f0baf-4": 36,
-   "lim-4d1fd8-4": 37,
-   "lim-4d7699-3": 38,
-   "lim-4d7699-9": 39,
-   "lim-3f0baf-2": 40,
-   "lim-546c27-1": 41,
+   "vr-dec26-2-6": 35,
+   "lim-61fa96-20": 36,
+   "lim-3f0baf-4": 37,
+   "lim-4d1fd8-4": 38,
+   "lim-546c27-1": 39,
+   "lim-bb96d1-7": 40,
+   "lim-4d7699-9": 41,
    "lim-61fa96-8": 42,
-   "lim-bb96d1-7": 43,
+   "lim-3f0baf-2": 43,
    "lim-2d3610-2": 44,
-   "lim-667e92-3": 45,
+   "lim-bbf696-20": 45,
    "lim-667e92-5": 46,
    "vr-dec26-9": 47,
-   "lim-bbf696-20": 48,
-   "lim-3f0bae-20": 49,
-   "lim-667e92-6": 50,
-   "lim-4ce8ca-12": 51,
-   "lim-3f0c28-1": 52,
-   "vr-dec26-12": 53,
-   "lim-bb96d1-4": 54,
-   "vr-dec26-2-10": 55,
+   "lim-667e92-3": 48,
+   "lim-667e92-6": 49,
+   "lim-3f0bae-20": 50,
+   "vr-dec26-12": 51,
+   "lim-4ce8ca-12": 52,
+   "vr-dec26-2-10": 53,
+   "lim-3f0c28-1": 54,
+   "lim-bb96d1-4": 55,
    "lim-3f0baf-5": 56,
    "vr-dec26-7": 57,
-   "vr-dec26-13": 58,
-   "lim-2d3610-11": 59,
+   "lim-2d3610-11": 58,
+   "vr-dec26-13": 59,
    "lim-4ce8ca-2": 60,
-   "lim-2d3610-5": 61,
-   "lim-2d3610-4": 62,
-   "vr-dec26-32": 63,
-   "lim-4ce8ca-4": 64,
-   "vr-dec26-21": 65,
-   "lim-61fa96-2": 66,
+   "lim-4ce8ca-4": 61,
+   "vr-dec26-32": 62,
+   "lim-61fa96-3": 63,
+   "vr-dec26-21": 64,
+   "lim-61fa96-2": 65,
+   "lim-2d3610-5": 66,
    "lim-3f0bae-2": 67,
-   "lim-61fa96-3": 68,
-   "vr-dec26-16": 69,
+   "lim-2d3610-4": 68,
+   "vr-dec26-2-12": 69,
    "lim-3f0c28-11": 70,
    "lim-bb96d1-6": 71,
    "vr-dec26-2-11": 72,
-   "lim-667e92-7": 73,
+   "vr-dec26-16": 73,
    "lim-546c27-18": 74,
-   "vr-dec26-2-12": 75,
-   "lim-3f0bae-5": 76,
-   "lim-4d7699-1": 77,
-   "vr-dec26-17": 78,
-   "lim-546c27-3": 79,
-   "lim-3f0bae-4": 80,
-   "lim-667e92-8": 81,
-   "vr-dec26-2-14": 82,
+   "lim-667e92-7": 75,
+   "lim-4d7699-1": 76,
+   "lim-3f0bae-4": 77,
+   "lim-546c27-3": 78,
+   "vr-dec26-17": 79,
+   "vr-dec26-2-14": 80,
+   "lim-3f0bae-5": 81,
+   "lim-667e92-8": 82,
    "lim-bb96d1-10": 83,
    "lim-4d1fd8-7": 84,
-   "lim-667e92-11": 85,
+   "lim-61fa96-4": 85,
    "vr-dec26-28": 86,
-   "lim-2d3610-6": 87,
+   "lim-667e92-11": 87,
    "lim-2d3610-7": 88,
    "vr-dec26-2-17": 89,
-   "lim-61fa96-4": 90,
-   "lim-3f0baf-9": 91,
-   "lim-3f0bae-3": 92,
-   "lim-4d1fd8-3": 93,
-   "lim-546c27-13": 94,
-   "lim-61fa96-6": 95,
-   "lim-3f0bae-13": 96,
-   "lim-2d3610-10": 97,
-   "vr-dec26-2-18": 98,
-   "lim-3f0bae-6": 99,
+   "lim-3f0bae-3": 90,
+   "lim-4d1fd8-3": 91,
+   "vr-dec26-2-18": 92,
+   "lim-2d3610-6": 93,
+   "lim-61fa96-6": 94,
+   "lim-3f0baf-9": 95,
+   "lim-3f0bae-6": 96,
+   "lim-546c27-13": 97,
+   "lim-3f0bae-13": 98,
+   "lim-2d3610-10": 99,
    "lim-546c27-4": 100,
-   "lim-bbf696-3": 101,
-   "lim-4ce8ca-5": 102,
-   "vr-dec26-2-22": 103,
-   "lim-667e92-13": 104,
-   "vr-dec26-2-19": 105,
-   "lim-546c27-5": 106,
-   "lim-4d1fd8-5": 107,
-   "lim-667e92-14": 108,
-   "lim-2d3610-8": 109,
+   "lim-546c27-5": 101,
+   "vr-dec26-2-19": 102,
+   "lim-bbf696-3": 103,
+   "lim-4ce8ca-5": 104,
+   "lim-4d1fd8-5": 105,
+   "vr-dec26-2-22": 106,
+   "lim-61fa96-10": 107,
+   "lim-667e92-12": 108,
+   "lim-667e92-13": 109,
    "lim-4d7699-2": 110,
-   "lim-61fa96-10": 111,
-   "lim-61fa96-17": 112,
+   "lim-2d3610-9": 111,
+   "lim-4ce8ca-25": 112,
    "lim-3f0bae-16": 113,
-   "lim-546c27-6": 114,
-   "lim-2d3610-9": 115,
-   "lim-667e92-12": 116,
-   "lim-3f0baf-12": 117,
-   "lim-546c27-9": 118,
-   "vr-dec26-2-24": 119,
-   "lim-4ce8ca-25": 120,
-   "lim-4d7699-8": 121,
-   "vr-dec26-2-21": 122,
-   "lim-546c27-31": 123,
-   "lim-bb96d1-11": 124,
-   "lim-2d3610-12": 125,
-   "MD248": 126,
-   "lim-61fa96-9": 127,
-   "lim-bbf696-5": 128,
-   "lim-3f0bae-10": 129,
-   "lim-667e92-16": 130,
-   "lim-3f0c28-2": 131,
-   "lim-4ce8ca-11": 132,
-   "lim-bbf696-4": 133,
-   "vr-dec26-2-26": 134,
+   "lim-61fa96-17": 114,
+   "lim-3f0baf-12": 115,
+   "lim-546c27-6": 116,
+   "vr-dec26-2-24": 117,
+   "lim-4d7699-8": 118,
+   "lim-2d3610-8": 119,
+   "lim-546c27-9": 120,
+   "lim-667e92-14": 121,
+   "lim-bb96d1-11": 122,
+   "lim-2d3610-12": 123,
+   "lim-546c27-31": 124,
+   "vr-dec26-2-21": 125,
+   "lim-667e92-16": 126,
+   "lim-bbf696-5": 127,
+   "lim-3f0c28-2": 128,
+   "MD248": 129,
+   "vr-dec26-2-26": 130,
+   "lim-3f0bae-10": 131,
+   "lim-bbf696-4": 132,
+   "lim-4ce8ca-11": 133,
+   "lim-61fa96-9": 134,
    "vr-dec26-23": 135,
    "lim-3f0c28-30": 136,
-   "lim-4d7699-4": 137,
-   "lim-61fa96-11": 138,
-   "lim-546c27-12": 139,
-   "lim-3f0baf-21": 140,
-   "lim-546c27-10": 141,
-   "lim-4d1fd8-6": 142,
-   "lim-667e92-19": 143,
-   "lim-3f0bae-9": 144,
-   "lim-4ce8ca-9": 145,
-   "lim-3f0baf-18": 146,
-   "lim-546c27-8": 147,
-   "lim-546c27-7": 148,
-   "lim-546c27-11": 149,
-   "lim-3f0baf-16": 150,
-   "lim-3f0bae-18": 151,
-   "lim-667e92-17": 152,
-   "vr-dec26-2-27": 153,
-   "vr-dec26-2-25": 154,
-   "lim-4d1fd8-9": 155,
-   "lim-bb96d1-15": 156,
-   "lim-3f0baf-19": 157,
-   "lim-3f0bae-7": 158,
-   "lim-2d3610-16": 159,
-   "vr-dec26-19": 160,
-   "lim-3f0c28-8": 161,
+   "lim-546c27-8": 137,
+   "lim-3f0baf-16": 138,
+   "lim-3f0baf-21": 139,
+   "lim-61fa96-11": 140,
+   "lim-4d7699-4": 141,
+   "lim-3f0bae-18": 142,
+   "lim-3f0bae-9": 143,
+   "lim-667e92-17": 144,
+   "lim-546c27-10": 145,
+   "lim-4d1fd8-6": 146,
+   "lim-546c27-11": 147,
+   "lim-546c27-12": 148,
+   "vr-dec26-2-27": 149,
+   "lim-2d3610-16": 150,
+   "vr-dec26-2-25": 151,
+   "lim-4ce8ca-9": 152,
+   "lim-3f0bae-7": 153,
+   "lim-3f0baf-18": 154,
+   "lim-546c27-7": 155,
+   "lim-3f0baf-19": 156,
+   "lim-667e92-19": 157,
+   "lim-3f0c28-8": 158,
+   "lim-4d1fd8-9": 159,
+   "lim-bb96d1-15": 160,
+   "vr-dec26-2-29": 161,
    "lim-3f0bae-14": 162,
-   "lim-3f0baf-17": 163,
+   "lim-bbf696-6": 163,
    "vr-dec26-18": 164,
-   "lim-2d3610-18": 165,
-   "vr-dec26-2-29": 166,
-   "lim-2d3610-17": 167,
-   "lim-3f0bae-8": 168,
-   "vr-dec26-2-28": 169,
-   "vr-dec26-2-30": 170,
-   "lim-4ce8ca-8": 171,
-   "lim-61fa96-14": 172,
-   "lim-3f0c28-4": 173,
-   "lim-bbf696-6": 174,
-   "MD303": 175,
-   "lim-3f0c28-5": 176,
-   "lim-4ce8ca-7": 177,
-   "lim-bbf696-17": 178,
-   "lim-667e92-18": 179,
-   "lim-4d1fd8-10": 180,
-   "lim-bbf696-8": 181,
-   "lim-4d1fd8-16": 182,
+   "vr-dec26-2-28": 165,
+   "vr-dec26-2-30": 166,
+   "lim-61fa96-14": 167,
+   "vr-dec26-19": 168,
+   "lim-4ce8ca-7": 169,
+   "lim-2d3610-17": 170,
+   "lim-3f0c28-4": 171,
+   "lim-3f0baf-17": 172,
+   "lim-2d3610-18": 173,
+   "lim-3f0c28-5": 174,
+   "lim-4d1fd8-10": 175,
+   "lim-4ce8ca-8": 176,
+   "lim-bbf696-17": 177,
+   "lim-3f0bae-8": 178,
+   "MD302": 179,
+   "MD303": 180,
+   "lim-667e92-18": 181,
+   "lim-bbf696-8": 182,
    "lim-4ce8ca-10": 183,
-   "MD302": 184,
-   "lim-546c27-14": 185,
+   "lim-4d1fd8-16": 184,
+   "lim-bbf696-10": 185,
    "MD296": 186,
-   "lim-bbf696-7": 187,
-   "lim-bbf696-10": 188,
-   "lim-61fa96-16": 189,
-   "lim-2d3610-20": 190,
-   "lim-bb96d1-21": 191,
-   "MD286": 192,
-   "lim-4d1fd8-13": 193,
+   "lim-3f0c28-6": 187,
+   "vr-dec26-2-32": 188,
+   "MD286": 189,
+   "lim-bbf696-7": 190,
+   "lim-546c27-14": 191,
+   "lim-bb96d1-21": 192,
+   "lim-61fa96-16": 193,
    "lim-3f0bae-11": 194,
-   "lim-3f0c28-9": 195,
-   "vr-dec26-2-32": 196,
-   "lim-bbf696-11": 197,
-   "lim-3f0c28-6": 198,
-   "lim-bb96d1-18": 199,
-   "vr-dec26-24": 200,
+   "vr-dec26-24": 195,
+   "lim-bb96d1-18": 196,
+   "MD295": 197,
+   "lim-2d3610-20": 198,
+   "lim-3f0c28-9": 199,
+   "lim-4d1fd8-13": 200,
    "lim-61fa96-15": 201,
-   "MD295": 202,
-   "MD270": 203,
-   "MD261": 204,
+   "lim-bbf696-11": 202,
+   "lim-4ce8ca-31": 203,
+   "lim-3f0baf-25": 204,
    "lim-3f0baf-23": 205,
-   "lim-4ce8ca-31": 206,
-   "lim-546c27-15": 207,
-   "lim-3f0baf-25": 208,
-   "MD278": 209,
-   "lim-546c27-17": 210,
-   "lim-4d1fd8-11": 211,
-   "lim-4d1fd8-12": 212,
-   "lim-3f0bae-22": 213,
-   "lim-3f0bae-12": 214,
-   "lim-4d7699-6": 215,
-   "MD268": 216,
-   "lim-667e92-25": 217,
-   "lim-3f0baf-20": 218,
-   "lim-2d3610-19": 219,
-   "lim-4d1fd8-14": 220,
-   "lim-667e92-28": 221,
-   "lim-4ce8ca-15": 222,
-   "lim-3f0baf-24": 223,
-   "lim-bb96d1-23": 224,
-   "lim-bb96d1-25": 225,
-   "lim-4ce8ca-13": 226,
-   "MD256": 227,
-   "lim-2d3610-22": 228,
-   "lim-546c27-19": 229,
+   "MD261": 206,
+   "MD270": 207,
+   "lim-3f0bae-12": 208,
+   "lim-546c27-17": 209,
+   "MD278": 210,
+   "lim-3f0baf-20": 211,
+   "lim-4d1fd8-11": 212,
+   "lim-546c27-15": 213,
+   "MD268": 214,
+   "MD256": 215,
+   "lim-bb96d1-23": 216,
+   "lim-4d7699-6": 217,
+   "lim-4d1fd8-14": 218,
+   "lim-4ce8ca-15": 219,
+   "lim-3f0bae-22": 220,
+   "lim-4ce8ca-13": 221,
+   "lim-4d1fd8-12": 222,
+   "lim-bb96d1-25": 223,
+   "lim-667e92-28": 224,
+   "lim-2d3610-19": 225,
+   "lim-3f0baf-24": 226,
+   "lim-667e92-25": 227,
+   "lim-4d1fd8-20": 228,
+   "lim-2d3610-23": 229,
    "MD262": 230,
-   "lim-4d1fd8-20": 231,
-   "lim-3f0baf-26": 232,
-   "lim-bbf696-16": 233,
-   "lim-2d3610-23": 234,
-   "lim-bb96d1-26": 235,
-   "vr-dec26-26": 236,
-   "lim-546c27-16": 237,
-   "MD234": 238,
-   "lim-61fa96-19": 239,
-   "MD246": 240,
-   "lim-3f0bae-15": 241,
-   "MD266": 242,
-   "lim-3f0c28-10": 243,
-   "MD239": 244,
-   "lim-4d1fd8-17": 245,
-   "lim-3f0c28-12": 246,
-   "lim-2d3610-29": 247,
-   "lim-bbf696-12": 248,
-   "lim-61fa96-23": 249,
-   "lim-2d3610-26": 250,
-   "lim-bbf696-13": 251,
-   "lim-3f0c28-15": 252,
-   "lim-3f0baf-29": 253,
-   "vr-dec26-25": 254,
-   "lim-4ce8ca-17": 255,
+   "lim-546c27-16": 231,
+   "lim-546c27-19": 232,
+   "MD266": 233,
+   "lim-2d3610-22": 234,
+   "lim-3f0c28-10": 235,
+   "lim-61fa96-19": 236,
+   "lim-3f0c28-12": 237,
+   "lim-3f0bae-15": 238,
+   "lim-4d7699-13": 239,
+   "lim-3f0baf-26": 240,
+   "vr-dec26-25": 241,
+   "lim-bbf696-13": 242,
+   "lim-bbf696-16": 243,
+   "vr-dec26-26": 244,
+   "lim-bb96d1-26": 245,
+   "lim-3f0baf-29": 246,
+   "lim-3f0c28-15": 247,
+   "MD239": 248,
+   "lim-2d3610-29": 249,
+   "MD234": 250,
+   "lim-4ce8ca-17": 251,
+   "MD246": 252,
+   "lim-2d3610-26": 253,
+   "lim-4d7699-12": 254,
+   "lim-4ce8ca-16": 255,
    "lim-3f0baf-27": 256,
-   "lim-4d7699-13": 257,
-   "lim-bb96d1-28": 258,
-   "lim-4ce8ca-27": 259,
-   "lim-4ce8ca-16": 260,
-   "lim-4d7699-12": 261,
-   "lim-667e92-30": 262,
-   "lim-3f0bae-17": 263,
-   "MD253": 264,
-   "vr-dec26-27": 265,
-   "vr-dec26-29": 266,
-   "lim-61fa96-22": 267,
-   "lim-667e92-27": 268,
-   "MD206": 269,
-   "lim-546c27-21": 270,
-   "lim-4d1fd8-15": 271,
-   "lim-667e92-29": 272,
+   "lim-bbf696-12": 257,
+   "lim-4d1fd8-17": 258,
+   "lim-61fa96-23": 259,
+   "vr-dec26-27": 260,
+   "lim-bb96d1-28": 261,
+   "lim-4ce8ca-27": 262,
+   "lim-667e92-30": 263,
+   "lim-61fa96-22": 264,
+   "lim-667e92-29": 265,
+   "lim-667e92-27": 266,
+   "lim-4d1fd8-15": 267,
+   "lim-3f0bae-17": 268,
+   "vr-dec26-29": 269,
+   "lim-2d3610-30": 270,
+   "MD253": 271,
+   "MD206": 272,
    "vr-dec26-31": 273,
    "lim-2d3610-28": 274,
-   "lim-bbf696-15": 275,
-   "lim-667e92-31": 276,
+   "lim-3f0c28-13": 275,
+   "lim-bbf696-15": 276,
    "lim-2d3610-27": 277,
-   "lim-2d3610-30": 278,
-   "lim-bb96d1-31": 279,
-   "lim-bbf696-14": 280,
-   "MD203": 281,
-   "lim-bb96d1-27": 282,
-   "lim-3f0c28-13": 283,
-   "lim-4d7699-18": 284,
-   "lim-2d3610-32": 285,
-   "lim-4d7699-17": 286,
-   "lim-3f0bae-19": 287,
-   "lim-bb96d1-29": 288,
-   "lim-bb96d1-30": 289,
-   "lim-61fa96-25": 290,
-   "lim-546c27-20": 291,
-   "lim-3f0bae-23": 292,
-   "lim-3f0bae-24": 293,
-   "lim-3f0bae-27": 294,
-   "lim-61fa96-27": 295,
-   "lim-bbf696-18": 296,
-   "lim-4ce8ca-20": 297,
-   "lim-61fa96-26": 298,
-   "lim-4d7699-15": 299,
-   "lim-3f0c28-14": 300,
-   "MD192": 301,
-   "lim-3f0bae-21": 302,
-   "lim-4d1fd8-18": 303,
-   "lim-546c27-26": 304,
+   "lim-bb96d1-27": 278,
+   "lim-667e92-31": 279,
+   "lim-4d7699-18": 280,
+   "lim-2d3610-32": 281,
+   "MD203": 282,
+   "lim-546c27-21": 283,
+   "lim-3f0bae-19": 284,
+   "lim-4d7699-17": 285,
+   "lim-bb96d1-31": 286,
+   "lim-bbf696-14": 287,
+   "lim-61fa96-25": 288,
+   "lim-bb96d1-29": 289,
+   "lim-3f0bae-24": 290,
+   "lim-3f0bae-23": 291,
+   "lim-bb96d1-30": 292,
+   "lim-61fa96-26": 293,
+   "lim-546c27-20": 294,
+   "lim-bbf696-18": 295,
+   "lim-4ce8ca-20": 296,
+   "lim-3f0bae-21": 297,
+   "lim-3f0bae-27": 298,
+   "lim-546c27-22": 299,
+   "MD192": 300,
+   "lim-546c27-26": 301,
+   "lim-4d7699-14": 302,
+   "lim-2d3610-31": 303,
+   "lim-4d7699-15": 304,
    "lim-3f0bae-26": 305,
-   "lim-546c27-22": 306,
-   "lim-2d3610-31": 307,
-   "lim-4d7699-14": 308,
-   "MD175": 309,
-   "lim-546c27-24": 310,
-   "MD155": 311,
-   "lim-bbf696-19": 312,
-   "MD110": 313,
-   "MD158": 314,
-   "lim-61fa96-28": 315,
-   "MD144": 316,
-   "lim-546c27-23": 317,
-   "lim-4d7699-20": 318,
-   "lim-3f0c28-16": 319,
-   "MD115": 320,
-   "lim-4ce8ca-24": 321,
-   "MD146": 322,
-   "lim-546c27-28": 323,
-   "MD143": 324,
+   "lim-3f0c28-14": 306,
+   "lim-61fa96-27": 307,
+   "lim-4d1fd8-18": 308,
+   "lim-546c27-23": 309,
+   "MD155": 310,
+   "lim-bbf696-19": 311,
+   "MD175": 312,
+   "MD144": 313,
+   "MD115": 314,
+   "lim-4ce8ca-24": 315,
+   "MD158": 316,
+   "MD110": 317,
+   "lim-4d7699-31": 318,
+   "MD146": 319,
+   "lim-4d7699-20": 320,
+   "lim-546c27-24": 321,
+   "lim-3f0c28-16": 322,
+   "lim-4d7699-19": 323,
+   "MD100": 324,
    "MD145": 325,
-   "lim-4d7699-19": 326,
-   "MD147": 327,
-   "lim-4d7699-31": 328,
-   "lim-3f0bae-25": 329,
-   "MD161": 330,
-   "lim-4d7699-22": 331,
+   "MD143": 326,
+   "lim-61fa96-28": 327,
+   "MD147": 328,
+   "lim-4d1fd8-19": 329,
+   "lim-546c27-28": 330,
+   "MD161": 331,
    "MD139": 332,
-   "MD100": 333,
-   "lim-4d1fd8-21": 334,
-   "lim-4d1fd8-19": 335,
+   "lim-4d7699-22": 333,
+   "MD167": 334,
+   "lim-4d1fd8-21": 335,
    "lim-4ce8ca-23": 336,
-   "MD167": 337,
-   "lim-3f0bae-28": 338,
+   "lim-3f0bae-25": 337,
+   "MD112": 338,
    "MD153": 339,
-   "lim-bbf696-23": 340,
-   "MD111": 341,
-   "MD112": 342,
-   "lim-4d1fd8-23": 343,
-   "MD138": 344,
-   "MD133": 345,
-   "lim-546c27-32": 346,
-   "MD63": 347,
-   "lim-667e92-32": 348,
-   "lim-4d1fd8-27": 349,
-   "lim-546c27-27": 350,
-   "lim-61fa96-29": 351,
-   "MD114": 352,
-   "lim-4ce8ca-26": 353,
-   "lim-bbf696-21": 354,
-   "lim-bbf696-28": 355,
-   "MD113": 356,
-   "MD22": 357,
-   "lim-3f0c28-18": 358,
-   "lim-546c27-29": 359,
-   "MD199": 360,
-   "lim-61fa96-30": 361,
-   "MD38": 362,
-   "MD57": 363,
-   "lim-546c27-30": 364,
-   "lim-3f0c28-19": 365,
-   "lim-bbf696-22": 366,
-   "lim-4d1fd8-22": 367,
-   "lim-bbf696-24": 368,
-   "lim-3f0bae-32": 369,
-   "MD99": 370,
+   "lim-3f0bae-28": 340,
+   "lim-546c27-32": 341,
+   "MD138": 342,
+   "MD133": 343,
+   "lim-bbf696-23": 344,
+   "lim-4d1fd8-23": 345,
+   "MD111": 346,
+   "lim-667e92-32": 347,
+   "lim-4ce8ca-26": 348,
+   "MD63": 349,
+   "lim-bbf696-21": 350,
+   "lim-546c27-27": 351,
+   "lim-61fa96-29": 352,
+   "MD22": 353,
+   "MD199": 354,
+   "lim-bbf696-22": 355,
+   "lim-4d1fd8-27": 356,
+   "lim-546c27-30": 357,
+   "lim-bbf696-24": 358,
+   "MD113": 359,
+   "lim-61fa96-30": 360,
+   "MD114": 361,
+   "MD57": 362,
+   "lim-3f0bae-32": 363,
+   "lim-3f0c28-19": 364,
+   "MD38": 365,
+   "lim-bbf696-28": 366,
+   "lim-3f0c28-18": 367,
+   "lim-3f0c28-17": 368,
+   "lim-546c27-29": 369,
+   "MD176": 370,
    "lim-4d1fd8-25": 371,
-   "lim-3f0c28-17": 372,
+   "MD99": 372,
    "lim-4ce8ca-28": 373,
-   "MD176": 374,
-   "lim-4d7699-25": 375,
-   "lim-3f0c28-22": 376,
-   "MD304": 377,
-   "lim-bbf696-27": 378,
+   "lim-61fa96-32": 374,
+   "lim-4d1fd8-24": 375,
+   "lim-bbf696-27": 376,
+   "lim-4d7699-25": 377,
+   "lim-4d1fd8-22": 378,
    "lim-3f0c28-20": 379,
-   "lim-4d1fd8-24": 380,
-   "lim-61fa96-32": 381,
-   "lim-bbf696-25": 382,
-   "MD301": 383,
-   "MD105": 384,
-   "MD299": 385,
-   "lim-4ce8ca-32": 386,
-   "MD284": 387,
-   "lim-4d7699-24": 388,
-   "lim-4ce8ca-29": 389,
-   "lim-bbf696-30": 390,
-   "lim-4d7699-28": 391,
-   "lim-4d7699-26": 392,
-   "lim-3f0c28-21": 393,
-   "lim-3f0bae-30": 394,
-   "lim-4ce8ca-30": 395,
-   "lim-bbf696-29": 396,
-   "lim-3f0bae-31": 397,
-   "MD298": 398,
-   "lim-4d7699-30": 399,
-   "lim-bbf696-31": 400,
-   "MD287": 401,
-   "MD291": 402,
-   "lim-4d1fd8-29": 403,
-   "MD283": 404,
-   "lim-4d7699-29": 405,
-   "MD271": 406,
-   "lim-3f0c28-23": 407,
-   "MD289": 408,
-   "lim-3f0c28-25": 409,
-   "MD285": 410,
-   "lim-3f0c28-26": 411,
-   "MD276": 412,
-   "MD190": 413,
-   "MD258": 414,
-   "MD282": 415,
-   "MD277": 416,
-   "lim-3f0c28-31": 417,
-   "lim-4d1fd8-28": 418,
-   "MD259": 419,
-   "lim-3f0c28-27": 420,
-   "lim-4d1fd8-30": 421,
-   "lim-4d7699-32": 422,
-   "MD275": 423,
-   "MD247": 424,
-   "MD249": 425,
-   "lim-3f0c28-28": 426,
-   "lim-3f0c28-29": 427,
+   "lim-bbf696-25": 380,
+   "MD304": 381,
+   "lim-3f0c28-22": 382,
+   "MD105": 383,
+   "lim-4ce8ca-32": 384,
+   "lim-4d7699-24": 385,
+   "MD301": 386,
+   "lim-4ce8ca-29": 387,
+   "lim-4ce8ca-30": 388,
+   "lim-3f0bae-31": 389,
+   "lim-3f0c28-21": 390,
+   "lim-bbf696-29": 391,
+   "lim-3f0bae-30": 392,
+   "MD284": 393,
+   "MD299": 394,
+   "lim-4d7699-26": 395,
+   "lim-bbf696-30": 396,
+   "lim-bbf696-31": 397,
+   "lim-4d7699-30": 398,
+   "MD271": 399,
+   "lim-4d7699-28": 400,
+   "MD291": 401,
+   "lim-3f0c28-23": 402,
+   "MD289": 403,
+   "lim-4d7699-29": 404,
+   "MD287": 405,
+   "lim-4d1fd8-29": 406,
+   "lim-3f0c28-25": 407,
+   "MD298": 408,
+   "MD258": 409,
+   "MD190": 410,
+   "MD276": 411,
+   "MD283": 412,
+   "MD285": 413,
+   "lim-3f0c28-26": 414,
+   "lim-4d1fd8-28": 415,
+   "MD259": 416,
+   "lim-4d1fd8-30": 417,
+   "MD282": 418,
+   "lim-3f0c28-27": 419,
+   "MD277": 420,
+   "lim-4d7699-32": 421,
+   "MD275": 422,
+   "MD249": 423,
+   "lim-3f0c28-29": 424,
+   "lim-3f0c28-31": 425,
+   "MD290": 426,
+   "lim-3f0c28-28": 427,
    "MD257": 428,
-   "MD241": 429,
-   "MD290": 430,
-   "MD260": 431,
-   "MD273": 432,
-   "MD250": 433,
-   "lim-4d1fd8-31": 434,
-   "lim-3f0c28-32": 435,
-   "MD251": 436,
-   "MD245": 437,
+   "MD260": 429,
+   "MD243": 430,
+   "MD250": 431,
+   "lim-bbf696-32": 432,
+   "MD251": 433,
+   "lim-3f0c28-32": 434,
+   "MD247": 435,
+   "MD241": 436,
+   "MD273": 437,
    "MD242": 438,
-   "MD243": 439,
-   "lim-bbf696-32": 440,
-   "MD231": 441,
-   "MD255": 442,
-   "MD227": 443,
-   "MD229": 444,
-   "MD220": 445,
-   "MD221": 446,
-   "MD204": 447,
-   "MD228": 448,
-   "MD238": 449,
-   "MD224": 450,
-   "MD215": 451,
-   "MD240": 452,
-   "MD212": 453,
-   "MD235": 454,
-   "MD244": 455,
-   "MD217": 456,
-   "MD237": 457,
-   "MD213": 458,
-   "MD186": 459,
-   "MD193": 460,
-   "MD218": 461,
-   "MD209": 462,
-   "MD236": 463,
-   "MD252": 464,
-   "MD214": 465,
+   "MD229": 439,
+   "MD245": 440,
+   "MD227": 441,
+   "MD220": 442,
+   "MD231": 443,
+   "MD228": 444,
+   "MD204": 445,
+   "MD224": 446,
+   "MD221": 447,
+   "lim-4d1fd8-31": 448,
+   "MD255": 449,
+   "MD244": 450,
+   "MD212": 451,
+   "MD238": 452,
+   "MD240": 453,
+   "MD215": 454,
+   "MD235": 455,
+   "MD236": 456,
+   "MD252": 457,
+   "MD193": 458,
+   "MD214": 459,
+   "MD217": 460,
+   "MD213": 461,
+   "MD237": 462,
+   "MD218": 463,
+   "MD211": 464,
+   "MD225": 465,
    "MD210": 466,
-   "MD205": 467,
-   "MD200": 468,
-   "MD223": 469,
-   "MD211": 470,
-   "MD201": 471,
-   "MD177": 472,
-   "MD198": 473,
-   "lim-4d1fd8-32": 474,
-   "MD194": 475,
-   "MD188": 476,
-   "MD280": 477,
+   "MD209": 467,
+   "MD188": 468,
+   "MD186": 469,
+   "MD280": 470,
+   "MD223": 471,
+   "MD200": 472,
+   "MD205": 473,
+   "MD198": 474,
+   "MD177": 475,
+   "MD201": 476,
+   "MD173": 477,
    "MD178": 478,
-   "MD173": 479,
-   "MD164": 480,
-   "MD197": 481,
-   "MD225": 482,
-   "MD191": 483,
-   "MD187": 484,
-   "MD208": 485,
-   "MD195": 486,
+   "MD194": 479,
+   "MD191": 480,
+   "MD196": 481,
+   "MD187": 482,
+   "MD208": 483,
+   "MD197": 484,
+   "lim-4d1fd8-32": 485,
+   "MD184": 486,
    "MD226": 487,
-   "MD196": 488,
+   "MD164": 488,
    "MD189": 489,
-   "MD174": 490,
-   "MD232": 491,
-   "MD184": 492,
+   "MD232": 490,
+   "MD174": 491,
+   "MD183": 492,
    "MD182": 493,
-   "MD183": 494,
-   "MD172": 495,
-   "MD181": 496,
-   "MD219": 497,
+   "MD181": 494,
+   "MD219": 495,
+   "MD180": 496,
+   "MD172": 497,
    "MD157": 498,
-   "MD103": 499,
-   "MD166": 500,
-   "MD128": 501,
-   "MD180": 502,
-   "MD150": 503,
-   "MD89": 504,
-   "MD130": 505,
-   "MD179": 506,
-   "MD134": 507,
-   "MD168": 508,
-   "MD142": 509,
-   "MD163": 510,
-   "MD162": 511,
-   "MD156": 512,
-   "MD87": 513,
-   "MD140": 514,
-   "MD120": 515,
-   "MD116": 516,
-   "MD154": 517,
-   "MD127": 518,
-   "MD125": 519,
-   "MD54": 520,
-   "MD121": 521,
-   "MD102": 522,
-   "MD62": 523,
-   "MD124": 524,
-   "MD101": 525,
-   "MD39": 526,
-   "MD25": 527,
-   "MD91": 528,
-   "MD137": 529,
-   "MD119": 530,
-   "MD15": 531,
-   "MD27": 532,
-   "MD95": 533,
-   "MD80": 534,
-   "MD23": 535,
-   "MD129": 536,
-   "MD151": 537,
-   "MD132": 538,
-   "MD59": 539,
-   "MD58": 540,
-   "MD135": 541,
-   "MD40": 542,
+   "MD195": 499,
+   "MD163": 500,
+   "MD130": 501,
+   "MD168": 502,
+   "MD166": 503,
+   "MD128": 504,
+   "MD179": 505,
+   "MD156": 506,
+   "MD150": 507,
+   "MD142": 508,
+   "MD103": 509,
+   "MD162": 510,
+   "MD89": 511,
+   "MD87": 512,
+   "MD134": 513,
+   "MD119": 514,
+   "MD140": 515,
+   "MD120": 516,
+   "MD116": 517,
+   "MD101": 518,
+   "MD154": 519,
+   "MD124": 520,
+   "MD129": 521,
+   "MD127": 522,
+   "MD59": 523,
+   "MD137": 524,
+   "MD27": 525,
+   "MD102": 526,
+   "MD15": 527,
+   "MD125": 528,
+   "MD62": 529,
+   "MD54": 530,
+   "MD121": 531,
+   "MD25": 532,
+   "MD132": 533,
+   "MD9": 534,
+   "MD80": 535,
+   "MD279": 536,
+   "MD135": 537,
+   "MD118": 538,
+   "MD90": 539,
+   "MD40": 540,
+   "MD58": 541,
+   "MD151": 542,
    "MD92": 543,
-   "MD90": 544,
-   "MD88": 545,
-   "MD19": 546,
-   "MD94": 547,
-   "MD81": 548,
-   "MD9": 549,
-   "MD2": 550,
-   "MD79": 551,
-   "MD37": 552,
-   "MD279": 553,
-   "MD118": 554,
-   "MD141": 555,
-   "MD36": 556,
-   "MD123": 557,
-   "MD76": 558,
-   "MD53": 559,
-   "MD41": 560,
-   "MD10": 561,
-   "MD61": 562,
-   "MD45": 563,
-   "MD75": 564,
-   "MD43": 565,
-   "MD96": 566,
-   "MD74": 567,
-   "MD50": 568,
-   "MD84": 569,
-   "MD48": 570,
-   "MD51": 571,
-   "MD29": 572,
-   "MD28": 573,
-   "MD20": 574,
-   "MD7": 575,
-   "MD6": 576,
-   "MD93": 577,
-   "MD16": 578,
-   "MD14": 579,
-   "MD52": 580,
-   "MD47": 581,
-   "MD136": 582,
-   "MD30": 583,
+   "MD10": 544,
+   "MD141": 545,
+   "MD2": 546,
+   "MD81": 547,
+   "MD94": 548,
+   "MD45": 549,
+   "MD39": 550,
+   "MD95": 551,
+   "MD88": 552,
+   "MD23": 553,
+   "MD20": 554,
+   "MD91": 555,
+   "MD28": 556,
+   "MD60": 557,
+   "MD41": 558,
+   "MD19": 559,
+   "MD123": 560,
+   "MD84": 561,
+   "MD96": 562,
+   "MD29": 563,
+   "MD61": 564,
+   "MD51": 565,
+   "MD36": 566,
+   "MD50": 567,
+   "MD52": 568,
+   "MD75": 569,
+   "MD76": 570,
+   "MD48": 571,
+   "MD37": 572,
+   "MD34": 573,
+   "MD53": 574,
+   "MD16": 575,
+   "MD14": 576,
+   "MD7": 577,
+   "MD79": 578,
+   "MD6": 579,
+   "MD4": 580,
+   "MD74": 581,
+   "MD93": 582,
+   "MD33": 583,
    "MD77": 584,
-   "MD31": 585,
-   "MD60": 586,
-   "MD34": 587,
-   "MD56": 588,
-   "MD5": 589,
-   "MD72": 590,
-   "MD4": 591,
-   "MD13": 592,
-   "MD8": 593,
-   "MD78": 594,
-   "MD64": 595,
-   "MD104": 596,
-   "MD65": 597,
-   "MD33": 598,
-   "MD68": 599,
-   "MD21": 600,
-   "MD86": 601,
-   "MD18": 602,
-   "MD66": 603,
-   "MD82": 604,
-   "MD11": 605,
-   "MD126": 606,
-   "MD83": 607,
-   "MD70": 608,
-   "MD42": 609,
-   "MD46": 610,
-   "MD69": 611,
-   "MD12": 612,
-   "MD1": 613,
+   "MD47": 585,
+   "MD43": 586,
+   "MD8": 587,
+   "MD31": 588,
+   "MD72": 589,
+   "MD5": 590,
+   "MD78": 591,
+   "MD66": 592,
+   "MD64": 593,
+   "MD136": 594,
+   "MD86": 595,
+   "MD18": 596,
+   "MD68": 597,
+   "MD65": 598,
+   "MD56": 599,
+   "MD82": 600,
+   "MD83": 601,
+   "MD42": 602,
+   "MD30": 603,
+   "MD21": 604,
+   "MD104": 605,
+   "MD70": 606,
+   "MD69": 607,
+   "MD11": 608,
+   "MD126": 609,
+   "MD13": 610,
+   "MD46": 611,
+   "MD1": 612,
+   "MD106": 613,
    "MD67": 614,
-   "MD106": 615
+   "MD12": 615
   },
   "events": [
    "VR December Challenge #2",
@@ -116865,413 +116865,413 @@
  },
  "icons": {
   "items": {
-   "Mental Herb": 285,
-   "Raichunite Y": 497,
-   "Air Balloon": 6,
-   "Altarianite": 615,
-   "Sharp Beak": 436,
-   "Silk Scarf": 444,
-   "Tyranitarite": 607,
-   "Charizardite Y": 586,
-   "Chople Berry": 71,
-   "Golisopite": 508,
-   "Salamencite": 627,
-   "Wacan Berry": 526,
-   "Expert Belt": 132,
-   "Magnet": 273,
-   "Gardevoirite": 587,
-   "Leftovers": 242,
-   "Metal Coat": 286,
-   "Kasib Berry": 233,
-   "Rindo Berry": 409,
-   "Iron Ball": 224,
-   "Grassy Seed": 667,
-   "Weakness Policy": 609,
-   "Rocky Helmet": 417,
-   "Mawilite": 598,
-   "Damp Rock": 88,
-   "Scovillainite": 511,
-   "Roseli Berry": 603,
-   "Latiasite": 629,
-   "Hawluchanite": 566,
-   "Charcoal": 61,
-   "Flame Orb": 145,
-   "Choice Specs": 70,
-   "Malamarite": 563,
-   "Wise Glasses": 539,
-   "Sceptilite": 613,
-   "Haban Berry": 185,
-   "Bright Powder": 51,
-   "Staraptite": 500,
-   "Metagrossite": 618,
-   "Swampertite": 612,
-   "Scraftinite": 555,
-   "Mirror Herb": 748,
-   "Dragoninite": 547,
-   "Chimechite": 498,
-   "Wide Lens": 537,
-   "Raichunite X": 496,
-   "Terrain Extender": 662,
-   "Sitrus Berry": 448,
-   "Never-Melt Ice": 305,
-   "Garchompite Z": 501,
-   "Garchompite": 573,
-   "Galladite": 616,
-   "Glimmoranite": 512,
    "Toxic Orb": 515,
-   "Coba Berry": 76,
-   "Scope Lens": 429,
-   "Gyaradosite": 589,
-   "Latiosite": 630,
-   "Starminite": 546,
-   "Clefablite": 544,
-   "Ampharosite": 580,
-   "Dragon Fang": 106,
-   "Light Clay": 252,
-   "Occa Berry": 311,
-   "Psychic Seed": 665,
-   "Lopunnite": 626,
-   "Cameruptite": 625,
-   "Baxcalibrite": 514,
-   "White Herb": 535,
-   "Choice Band": 68,
-   "Pyroarite": 561,
-   "Chesnaughtite": 558,
-   "Lum Berry": 262,
-   "Focus Sash": 151,
-   "King's Rock": 236,
-   "Electric Seed": 664,
-   "Eject Button": 118,
+   "Terrain Extender": 662,
    "Aerodactylite": 577,
-   "Colbur Berry": 78,
-   "Kebia Berry": 234,
-   "Meganiumite": 548,
-   "Delphoxite": 559,
-   "Light Ball": 251,
-   "Excadrite": 553,
-   "Babiri Berry": 17,
-   "Blazikenite": 584,
-   "Choice Scarf": 69,
-   "Passho Berry": 329,
-   "Heatranite": 503,
-   "Beedrillite": 628,
+   "Ampharosite": 580,
+   "Garchompite": 573,
+   "Coba Berry": 76,
    "Miracle Seed": 292,
    "Tatsugirinite": 513,
+   "Psychic Seed": 665,
+   "Colbur Berry": 78,
+   "Sharp Beak": 436,
+   "King's Rock": 236,
+   "Roseli Berry": 603,
    "Chandelurite": 557,
-   "Black Glasses": 35,
-   "Froslassite": 551,
-   "Shuca Berry": 443,
-   "Drampanite": 569,
-   "Assault Vest": 581,
-   "Life Orb": 249,
-   "Audinite": 617,
-   "Floettite": 562,
-   "Gengarite": 588,
-   "Kangaskhanite": 592,
-   "Lucarionite Z": 502,
-   "Venusaurite": 608,
-   "Absolite Z": 499,
+   "Gyaradosite": 589,
+   "Flame Orb": 145,
+   "Grassy Seed": 667,
+   "Mawilite": 598,
+   "Mirror Herb": 748,
+   "Raichunite X": 496,
+   "Starminite": 546,
    "Mystic Water": 300,
+   "Baxcalibrite": 514,
+   "Sceptilite": 613,
+   "Black Glasses": 35,
+   "Altarianite": 615,
+   "Electric Seed": 664,
+   "Glimmoranite": 512,
+   "Gengarite": 588,
+   "Meganiumite": 548,
+   "Haban Berry": 185,
+   "Assault Vest": 581,
+   "Choice Scarf": 69,
+   "Wise Glasses": 539,
+   "Chople Berry": 71,
+   "Golisopite": 508,
+   "Dragoninite": 547,
+   "Fairy Feather": 754,
+   "Expert Belt": 132,
+   "Lum Berry": 262,
+   "Wide Lens": 537,
+   "Focus Sash": 151,
+   "Lopunnite": 626,
+   "Malamarite": 563,
+   "Excadrite": 553,
+   "Shuca Berry": 443,
+   "Audinite": 617,
    "Charti Berry": 62,
-   "Fairy Feather": 754
+   "Charizardite Y": 586,
+   "White Herb": 535,
+   "Kasib Berry": 233,
+   "Wacan Berry": 526,
+   "Scope Lens": 429,
+   "Passho Berry": 329,
+   "Leftovers": 242,
+   "Babiri Berry": 17,
+   "Pyroarite": 561,
+   "Latiasite": 629,
+   "Froslassite": 551,
+   "Chimechite": 498,
+   "Magnet": 273,
+   "Metal Coat": 286,
+   "Mental Herb": 285,
+   "Lucarionite Z": 502,
+   "Clefablite": 544,
+   "Kebia Berry": 234,
+   "Air Balloon": 6,
+   "Swampertite": 612,
+   "Venusaurite": 608,
+   "Life Orb": 249,
+   "Never-Melt Ice": 305,
+   "Bright Powder": 51,
+   "Scraftinite": 555,
+   "Salamencite": 627,
+   "Absolite Z": 499,
+   "Iron Ball": 224,
+   "Choice Band": 68,
+   "Choice Specs": 70,
+   "Metagrossite": 618,
+   "Eject Button": 118,
+   "Light Clay": 252,
+   "Tyranitarite": 607,
+   "Rindo Berry": 409,
+   "Silk Scarf": 444,
+   "Hawluchanite": 566,
+   "Gardevoirite": 587,
+   "Sitrus Berry": 448,
+   "Chesnaughtite": 558,
+   "Heatranite": 503,
+   "Cameruptite": 625,
+   "Floettite": 562,
+   "Drampanite": 569,
+   "Latiosite": 630,
+   "Raichunite Y": 497,
+   "Beedrillite": 628,
+   "Blazikenite": 584,
+   "Rocky Helmet": 417,
+   "Scovillainite": 511,
+   "Kangaskhanite": 592,
+   "Weakness Policy": 609,
+   "Galladite": 616,
+   "Delphoxite": 559,
+   "Garchompite Z": 501,
+   "Dragon Fang": 106,
+   "Staraptite": 500,
+   "Charcoal": 61,
+   "Occa Berry": 311,
+   "Light Ball": 251,
+   "Damp Rock": 88
   },
   "moves": {
-   "Round": "Normal",
-   "Dragon Tail": "Dragon",
-   "Dragon Claw": "Dragon",
+   "Volt Tackle": "Electric",
+   "Thunder Punch": "Electric",
+   "Stomping Tantrum": "Ground",
+   "Curse": "Ghost",
+   "Order Up": "Dragon",
+   "Nasty Plot": "Dark",
+   "Heat Wave": "Fire",
+   "Revival Blessing": "Normal",
+   "Light of Ruin": "Fairy",
+   "Thunder Wave": "Electric",
+   "Topsy-Turvy": "Dark",
+   "Perish Song": "Normal",
+   "Cross Chop": "Fighting",
+   "Shadow Claw": "Ghost",
+   "Thunder Cage": "Electric",
+   "Chilling Water": "Water",
+   "Thunder": "Electric",
+   "Gunk Shot": "Poison",
+   "Haze": "Ice",
+   "Triple Arrows": "Fighting",
+   "Calm Mind": "Psychic",
+   "Mortal Spin": "Poison",
+   "Eerie Impulse": "Electric",
+   "Encore": "Normal",
+   "Acrobatics": "Flying",
+   "Parting Shot": "Dark",
+   "Double-Edge": "Normal",
+   "Drain Punch": "Fighting",
+   "Mist Ball": "Psychic",
+   "Accelerock": "Rock",
+   "Volt Switch": "Electric",
+   "Endeavor": "Normal",
+   "Discharge": "Electric",
+   "Sludge Bomb": "Poison",
+   "Make It Rain": "Steel",
+   "Assurance": "Dark",
+   "Psychic Fangs": "Psychic",
+   "Body Slam": "Normal",
+   "Heavy Slam": "Steel",
+   "Dragon Pulse": "Dragon",
+   "Final Gambit": "Fighting",
+   "Grass Knot": "Grass",
+   "Shadow Sneak": "Ghost",
+   "Sludge Wave": "Poison",
+   "Coil": "Poison",
+   "Ice Fang": "Ice",
+   "Low Sweep": "Fighting",
    "Bulk Up": "Fighting",
-   "Decorate": "Fairy",
-   "Armor Cannon": "Fire",
-   "Steel Beam": "Steel",
+   "Mach Punch": "Fighting",
+   "Clanging Scales": "Dragon",
+   "Coaching": "Fighting",
+   "Magma Storm": "Fire",
+   "Rain Dance": "Water",
+   "Burning Jealousy": "Fire",
    "Toxic Spikes": "Poison",
    "Draco Meteor": "Dragon",
-   "Pollen Puff": "Bug",
-   "Rock Slide": "Rock",
-   "Mud Shot": "Ground",
-   "Haze": "Ice",
-   "Ice Beam": "Ice",
-   "Outrage": "Dragon",
-   "Raging Bull": "Normal",
-   "Fire Punch": "Fire",
-   "Psychic": "Psychic",
-   "Overheat": "Fire",
-   "King's Shield": "Steel",
-   "Scorching Sands": "Ground",
-   "Poison Jab": "Poison",
-   "Ally Switch": "Psychic",
-   "Fissure": "Ground",
-   "Snarl": "Dark",
-   "Earthquake": "Ground",
-   "Order Up": "Dragon",
-   "Electroweb": "Electric",
-   "Zen Headbutt": "Psychic",
-   "Mist Ball": "Psychic",
-   "Wide Guard": "Rock",
-   "Explosion": "Normal",
-   "Light of Ruin": "Fairy",
-   "Baneful Bunker": "Poison",
-   "Lumina Crash": "Psychic",
-   "Fiery Dance": "Fire",
-   "Sheer Cold": "Ice",
-   "Body Press": "Fighting",
-   "Waterfall": "Water",
-   "Beat Up": "Dark",
-   "Fling": "Dark",
-   "Detect": "Fighting",
-   "Brick Break": "Fighting",
-   "Trick": "Psychic",
-   "Jet Punch": "Water",
-   "Sing": "Normal",
-   "Dual Wingbeat": "Flying",
-   "Whirlpool": "Water",
-   "Ice Shard": "Ice",
-   "Pyro Ball": "Fire",
-   "Brave Bird": "Flying",
-   "Shed Tail": "Normal",
-   "Hypnosis": "Psychic",
-   "Steel Wing": "Steel",
-   "Imprison": "Psychic",
-   "Solar Beam": "Grass",
-   "Thunder Punch": "Electric",
-   "Psycho Cut": "Psychic",
-   "Moonlight": "Fairy",
-   "Hurricane": "Flying",
-   "Dragon Pulse": "Dragon",
-   "Thunderbolt": "Electric",
-   "Bulldoze": "Ground",
-   "Doodle": "Normal",
-   "Magma Storm": "Fire",
-   "Double Shock": "Electric",
-   "Glaive Rush": "Dragon",
-   "Recover": "Normal",
-   "Volt Switch": "Electric",
-   "Destiny Bond": "Ghost",
-   "Sand Attack": "Ground",
-   "Follow Me": "Normal",
-   "Howl": "Normal",
-   "Rain Dance": "Water",
    "Memento": "Dark",
-   "Bullet Punch": "Steel",
-   "Spirit Break": "Fairy",
-   "Earth Power": "Ground",
-   "Zap Cannon": "Electric",
-   "Dragon Dance": "Dragon",
-   "Skill Swap": "Psychic",
-   "Entrainment": "Normal",
-   "Shadow Claw": "Ghost",
-   "Dragon Cheer": "Dragon",
-   "Ice Fang": "Ice",
-   "Aqua Jet": "Water",
-   "Coaching": "Fighting",
-   "Water Shuriken": "Water",
-   "Sucker Punch": "Dark",
-   "Blaze Kick": "Fire",
-   "Cross Chop": "Fighting",
-   "Liquidation": "Water",
-   "Breaking Swipe": "Dragon",
-   "Volt Tackle": "Electric",
-   "Dragon Energy": "Dragon",
-   "Triple Arrows": "Fighting",
-   "Burn Up": "Fire",
-   "Heat Crash": "Fire",
-   "Hydro Cannon": "Water",
-   "Electro Shot": "Electric",
-   "Giga Drain": "Grass",
-   "Heat Wave": "Fire",
-   "Assurance": "Dark",
-   "Shadow Ball": "Ghost",
-   "Dazzling Gleam": "Fairy",
-   "Hammer Arm": "Fighting",
-   "Scald": "Water",
-   "Phantom Force": "Ghost",
-   "Mystical Fire": "Fire",
-   "Ice Punch": "Ice",
-   "Stomping Tantrum": "Ground",
-   "Low Sweep": "Fighting",
-   "Amnesia": "Psychic",
-   "Scary Face": "Normal",
-   "Topsy-Turvy": "Dark",
-   "Stealth Rock": "Rock",
-   "Grassy Glide": "Grass",
-   "Will-O-Wisp": "Fire",
-   "Calm Mind": "Psychic",
-   "Soak": "Water",
-   "Thunder Cage": "Electric",
-   "Sludge Wave": "Poison",
-   "Energy Ball": "Grass",
-   "After You": "Normal",
-   "Revival Blessing": "Normal",
-   "Knock Off": "Dark",
-   "Foul Play": "Dark",
-   "Slack Off": "Normal",
-   "Triple Axel": "Ice",
-   "U-turn": "Bug",
-   "Counter": "Fighting",
-   "Torch Song": "Fire",
-   "Leaf Blade": "Grass",
-   "Hyper Beam": "Normal",
-   "Light Screen": "Psychic",
-   "Leech Seed": "Grass",
-   "Aura Sphere": "Fighting",
-   "Crush Grip": "Normal",
-   "Acrobatics": "Flying",
-   "Power Whip": "Grass",
-   "Leech Life": "Bug",
-   "Stone Edge": "Rock",
-   "Psychic Fangs": "Psychic",
-   "Wood Hammer": "Grass",
-   "Iron Head": "Steel",
-   "Flower Trick": "Grass",
-   "Chilling Water": "Water",
-   "Clear Smog": "Poison",
-   "Feint": "Normal",
-   "Scale Shot": "Dragon",
-   "Endeavor": "Normal",
-   "High Horsepower": "Ground",
-   "Fake Out": "Normal",
-   "Struggle Bug": "Bug",
-   "Yawn": "Normal",
-   "Flash Cannon": "Steel",
-   "Eruption": "Fire",
-   "Dark Pulse": "Dark",
-   "Heal Pulse": "Psychic",
-   "Gunk Shot": "Poison",
-   "Drum Beating": "Grass",
-   "Storm Throw": "Fighting",
-   "Tailwind": "Flying",
-   "Play Rough": "Fairy",
-   "Mach Punch": "Fighting",
-   "Roost": "Flying",
-   "Wild Charge": "Electric",
-   "Ancient Power": "Rock",
-   "Flip Turn": "Water",
-   "Meteor Mash": "Steel",
-   "Fake Tears": "Dark",
-   "Shadow Sneak": "Ghost",
-   "Extreme Speed": "Normal",
-   "Toxic": "Poison",
-   "Night Slash": "Dark",
-   "Avalanche": "Ice",
-   "Drill Run": "Ground",
-   "Swords Dance": "Normal",
-   "Kowtow Cleave": "Dark",
-   "Electro Ball": "Electric",
-   "Nasty Plot": "Dark",
-   "Discharge": "Electric",
-   "Make It Rain": "Steel",
-   "Aerial Ace": "Flying",
-   "Matcha Gotcha": "Grass",
-   "Spiky Shield": "Grass",
-   "Luster Purge": "Psychic",
-   "Icicle Spear": "Ice",
-   "Stored Power": "Psychic",
-   "Taunt": "Dark",
-   "Sunny Day": "Fire",
-   "Mortal Spin": "Poison",
-   "Rising Voltage": "Electric",
-   "Weather Ball": "Normal",
-   "Mirror Coat": "Psychic",
-   "Thunder Wave": "Electric",
-   "Population Bomb": "Normal",
-   "Clanging Scales": "Dragon",
-   "Headlong Rush": "Ground",
-   "Grass Knot": "Grass",
-   "Steel Roller": "Steel",
-   "Close Combat": "Fighting",
-   "Quiver Dance": "Bug",
-   "Infestation": "Bug",
-   "Screech": "Normal",
-   "Copycat": "Normal",
-   "Body Slam": "Normal",
-   "Healing Wish": "Psychic",
-   "Sleep Powder": "Grass",
-   "Quick Attack": "Normal",
-   "Aqua Step": "Water",
-   "Endure": "Normal",
-   "Drain Punch": "Fighting",
-   "Sacred Sword": "Fighting",
-   "Flare Blitz": "Fire",
-   "Rock Tomb": "Rock",
-   "Roar": "Normal",
-   "Ice Spinner": "Ice",
-   "Hard Press": "Steel",
-   "Superpower": "Fighting",
-   "High Jump Kick": "Fighting",
-   "Freeze-Dry": "Ice",
-   "Moonblast": "Fairy",
-   "Simple Beam": "Normal",
-   "Wave Crash": "Water",
-   "Burning Jealousy": "Fire",
-   "Thunder": "Electric",
-   "Baton Pass": "Normal",
-   "Surf": "Water",
-   "Iron Defense": "Steel",
-   "Head Smash": "Rock",
-   "Psychic Noise": "Psychic",
-   "Disable": "Normal",
-   "Psyshock": "Psychic",
-   "Aurora Veil": "Ice",
-   "Curse": "Ghost",
-   "Darkest Lariat": "Dark",
-   "Accelerock": "Rock",
-   "Spicy Extract": "Grass",
-   "Rage Fist": "Ghost",
-   "Heavy Slam": "Steel",
-   "Parting Shot": "Dark",
-   "Dragon Darts": "Dragon",
-   "Bug Buzz": "Bug",
-   "Trop Kick": "Grass",
    "Low Kick": "Fighting",
-   "Hydro Pump": "Water",
-   "Muddy Water": "Water",
-   "Charm": "Fairy",
-   "Twin Beam": "Psychic",
-   "Upper Hand": "Fighting",
-   "Final Gambit": "Fighting",
-   "Substitute": "Normal",
-   "Last Resort": "Normal",
-   "Sandstorm": "Rock",
-   "Gigaton Hammer": "Steel",
-   "Encore": "Normal",
-   "Psych Up": "Normal",
-   "Draining Kiss": "Fairy",
-   "Icy Wind": "Ice",
-   "Hyper Voice": "Normal",
-   "Lash Out": "Dark",
-   "Expanding Force": "Psychic",
-   "Focus Blast": "Fighting",
-   "Blizzard": "Ice",
-   "Throat Chop": "Dark",
-   "Perish Song": "Normal",
-   "Super Fang": "Normal",
-   "Life Dew": "Water",
-   "Clangorous Soul": "Dragon",
-   "Helping Hand": "Normal",
-   "Worry Seed": "Grass",
-   "Last Respects": "Ghost",
-   "Hex": "Ghost",
-   "Dire Claw": "Poison",
-   "Rage Powder": "Bug",
-   "Tri Attack": "Normal",
+   "Trick": "Psychic",
+   "Copycat": "Normal",
+   "Sand Attack": "Ground",
+   "Bug Buzz": "Bug",
+   "Aqua Jet": "Water",
+   "Hammer Arm": "Fighting",
+   "Sucker Punch": "Dark",
+   "Hydro Cannon": "Water",
    "Fire Blast": "Fire",
-   "Wrap": "Normal",
-   "Flamethrower": "Fire",
-   "Leaf Storm": "Grass",
-   "Eerie Impulse": "Electric",
-   "Power Gem": "Rock",
-   "Icicle Crash": "Ice",
-   "Reflect": "Psychic",
-   "Sludge Bomb": "Poison",
-   "Protect": "Normal",
-   "Sand Tomb": "Ground",
-   "Facade": "Normal",
-   "Double-Edge": "Normal",
+   "Doodle": "Normal",
+   "Baneful Bunker": "Poison",
+   "Upper Hand": "Fighting",
+   "Flare Blitz": "Fire",
+   "Torch Song": "Fire",
+   "Dragon Dance": "Dragon",
+   "Muddy Water": "Water",
+   "Superpower": "Fighting",
+   "Quiver Dance": "Bug",
+   "Psyshock": "Psychic",
+   "King's Shield": "Steel",
+   "Grassy Glide": "Grass",
+   "Rage Fist": "Ghost",
+   "Raging Bull": "Normal",
+   "Flash Cannon": "Steel",
+   "Headlong Rush": "Ground",
+   "Aqua Step": "Water",
+   "Detect": "Fighting",
+   "Fissure": "Ground",
+   "Explosion": "Normal",
+   "Amnesia": "Psychic",
+   "Drill Run": "Ground",
+   "Avalanche": "Ice",
    "Poltergeist": "Ghost",
+   "Lash Out": "Dark",
+   "Moonlight": "Fairy",
+   "Steel Wing": "Steel",
+   "Rock Tomb": "Rock",
+   "Ally Switch": "Psychic",
+   "Iron Defense": "Steel",
+   "Bulldoze": "Ground",
+   "Ice Punch": "Ice",
+   "Ice Shard": "Ice",
+   "Heal Pulse": "Psychic",
+   "Sand Tomb": "Ground",
+   "Power Gem": "Rock",
+   "Dragon Energy": "Dragon",
+   "Expanding Force": "Psychic",
+   "Snarl": "Dark",
+   "Surf": "Water",
+   "Hard Press": "Steel",
+   "High Jump Kick": "Fighting",
+   "Charm": "Fairy",
+   "Thunderbolt": "Electric",
+   "Tailwind": "Flying",
+   "Trop Kick": "Grass",
+   "Soak": "Water",
+   "Sandstorm": "Rock",
+   "Aura Sphere": "Fighting",
+   "Armor Cannon": "Fire",
+   "Glaive Rush": "Dragon",
+   "Hex": "Ghost",
+   "Wrap": "Normal",
+   "Decorate": "Fairy",
+   "After You": "Normal",
+   "Leech Life": "Bug",
+   "Liquidation": "Water",
+   "Hypnosis": "Psychic",
+   "Brave Bird": "Flying",
+   "Bullet Punch": "Steel",
+   "Triple Axel": "Ice",
+   "Extreme Speed": "Normal",
+   "Storm Throw": "Fighting",
+   "Leaf Blade": "Grass",
+   "Quick Attack": "Normal",
+   "Roost": "Flying",
+   "Screech": "Normal",
+   "Sheer Cold": "Ice",
+   "Scary Face": "Normal",
+   "Hydro Pump": "Water",
+   "Counter": "Fighting",
+   "Fake Out": "Normal",
+   "Fling": "Dark",
+   "Imprison": "Psychic",
+   "Electroweb": "Electric",
+   "Crush Grip": "Normal",
+   "Sleep Powder": "Grass",
+   "Eruption": "Fire",
+   "Super Fang": "Normal",
+   "Twin Beam": "Psychic",
+   "Wide Guard": "Rock",
+   "Dragon Claw": "Dragon",
+   "Beat Up": "Dark",
+   "Light Screen": "Psychic",
+   "Lumina Crash": "Psychic",
+   "Last Resort": "Normal",
+   "Psycho Cut": "Psychic",
+   "Play Rough": "Fairy",
+   "Dire Claw": "Poison",
+   "Phantom Force": "Ghost",
+   "Roar": "Normal",
+   "Steel Beam": "Steel",
+   "Darkest Lariat": "Dark",
+   "Psych Up": "Normal",
+   "Taunt": "Dark",
+   "Facade": "Normal",
+   "Hyper Voice": "Normal",
+   "Overheat": "Fire",
+   "Reflect": "Psychic",
+   "Flower Trick": "Grass",
+   "Rage Powder": "Bug",
    "Trick Room": "Psychic",
-   "Wish": "Normal",
-   "Coil": "Poison",
+   "Skill Swap": "Psychic",
+   "Electro Ball": "Electric",
+   "Population Bomb": "Normal",
+   "Blaze Kick": "Fire",
+   "Hyper Beam": "Normal",
+   "Earth Power": "Ground",
+   "Last Respects": "Ghost",
+   "Icicle Crash": "Ice",
+   "Heat Crash": "Fire",
+   "Energy Ball": "Grass",
+   "Freeze-Dry": "Ice",
+   "Water Shuriken": "Water",
+   "Leech Seed": "Grass",
+   "Wood Hammer": "Grass",
+   "Hurricane": "Flying",
+   "Gigaton Hammer": "Steel",
+   "Wild Charge": "Electric",
+   "Close Combat": "Fighting",
+   "Clear Smog": "Poison",
+   "Icicle Spear": "Ice",
    "Quick Guard": "Fighting",
-   "Strength Sap": "Grass"
+   "Rock Slide": "Rock",
+   "Earthquake": "Ground",
+   "Iron Head": "Steel",
+   "Giga Drain": "Grass",
+   "Feint": "Normal",
+   "Weather Ball": "Normal",
+   "Stealth Rock": "Rock",
+   "Helping Hand": "Normal",
+   "Dragon Cheer": "Dragon",
+   "Breaking Swipe": "Dragon",
+   "Howl": "Normal",
+   "Tri Attack": "Normal",
+   "Dual Wingbeat": "Flying",
+   "Ancient Power": "Rock",
+   "Shed Tail": "Normal",
+   "Waterfall": "Water",
+   "Disable": "Normal",
+   "Fiery Dance": "Fire",
+   "Pyro Ball": "Fire",
+   "Kowtow Cleave": "Dark",
+   "Yawn": "Normal",
+   "Endure": "Normal",
+   "Round": "Normal",
+   "Foul Play": "Dark",
+   "Head Smash": "Rock",
+   "Icy Wind": "Ice",
+   "Whirlpool": "Water",
+   "Stone Edge": "Rock",
+   "Aurora Veil": "Ice",
+   "Entrainment": "Normal",
+   "Mirror Coat": "Psychic",
+   "Knock Off": "Dark",
+   "Electro Shot": "Electric",
+   "Clangorous Soul": "Dragon",
+   "Body Press": "Fighting",
+   "Simple Beam": "Normal",
+   "Spiky Shield": "Grass",
+   "Sing": "Normal",
+   "Healing Wish": "Psychic",
+   "Dazzling Gleam": "Fairy",
+   "Mystical Fire": "Fire",
+   "Rising Voltage": "Electric",
+   "Night Slash": "Dark",
+   "Poison Jab": "Poison",
+   "Slack Off": "Normal",
+   "Sacred Sword": "Fighting",
+   "Toxic": "Poison",
+   "Scale Shot": "Dragon",
+   "Recover": "Normal",
+   "Struggle Bug": "Bug",
+   "Protect": "Normal",
+   "Focus Blast": "Fighting",
+   "Solar Beam": "Grass",
+   "Spicy Extract": "Grass",
+   "Brick Break": "Fighting",
+   "Power Whip": "Grass",
+   "Destiny Bond": "Ghost",
+   "Stored Power": "Psychic",
+   "Scorching Sands": "Ground",
+   "Burn Up": "Fire",
+   "Ice Spinner": "Ice",
+   "Wave Crash": "Water",
+   "High Horsepower": "Ground",
+   "Scald": "Water",
+   "Fake Tears": "Dark",
+   "Shadow Ball": "Ghost",
+   "Dark Pulse": "Dark",
+   "Leaf Storm": "Grass",
+   "Flip Turn": "Water",
+   "Psychic": "Psychic",
+   "Luster Purge": "Psychic",
+   "Blizzard": "Ice",
+   "Substitute": "Normal",
+   "Flamethrower": "Fire",
+   "Psychic Noise": "Psychic",
+   "Aerial Ace": "Flying",
+   "Baton Pass": "Normal",
+   "Matcha Gotcha": "Grass",
+   "Infestation": "Bug",
+   "Sunny Day": "Fire",
+   "Life Dew": "Water",
+   "Pollen Puff": "Bug",
+   "Mud Shot": "Ground",
+   "Double Shock": "Electric",
+   "Spirit Break": "Fairy",
+   "Outrage": "Dragon",
+   "U-turn": "Bug",
+   "Zen Headbutt": "Psychic",
+   "Zap Cannon": "Electric",
+   "Fire Punch": "Fire",
+   "Throat Chop": "Dark",
+   "Steel Roller": "Steel",
+   "Meteor Mash": "Steel",
+   "Wish": "Normal",
+   "Will-O-Wisp": "Fire",
+   "Jet Punch": "Water",
+   "Draining Kiss": "Fairy",
+   "Strength Sap": "Grass",
+   "Swords Dance": "Normal",
+   "Worry Seed": "Grass",
+   "Ice Beam": "Ice",
+   "Drum Beating": "Grass",
+   "Follow Me": "Normal",
+   "Dragon Darts": "Dragon",
+   "Dragon Tail": "Dragon",
+   "Moonblast": "Fairy"
   }
  }
 }
