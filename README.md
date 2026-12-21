@@ -45,8 +45,9 @@ Command line: `python scripts/collect.py && python scripts/build_meta.py`.
 
 With **Find the best leads** (on by default), the Test first plays every lead pair of the team (15 for six Pokémon)
 once against each opponent, the AI picking the two in the back. Opponents are grouped by archetype (their first tag);
-each archetype's best lead (its games, shrunk towards the lead's overall result) is then the lead the Test plays
-against it. The result's **Best leads** card gives each lead's share of the meta (how often to use it), the archetypes
+each archetype's best lead (its games, shrunk towards the lead's overall result) is kept. Then, for each of those
+leads, every pair of the other Pokémon is tried in the back (2 games against each opponent of its archetypes), and the
+Test plays each archetype with its best four (lead + back). The result's **Best leads** card gives each lead's share of the meta (how often to use it), the archetypes
 it is for and its win rate. Leads are recorded as the two Pokémon actually sent out first (`lead` in each game).
 
 ## Pokémon tab

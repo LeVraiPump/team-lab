@@ -245,7 +245,7 @@ function playSeries(teamA, teamB, n, seed0 = Math.floor(Math.random() * 1e9), op
 	const games = [];
 	for (let i = 0; i < n; i++) {
 		const swap = i % 2 === 1;
-		const o = swap && opts.leads ? { ...opts, leads: [opts.leads[1], opts.leads[0]] } : opts;
+		const o = !swap ? opts : { ...opts, ...(opts.leads ? { leads: [opts.leads[1], opts.leads[0]] } : {}), ...(opts.picks ? { picks: [opts.picks[1], opts.picks[0]] } : {}) };
 		const r = swap ? playGame(b, a, seed0 + i, o) : playGame(a, b, seed0 + i, o);
 		const flip = x => swap ? [x[1], x[0]] : x;
 		games.push({

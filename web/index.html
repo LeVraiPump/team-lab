@@ -1158,13 +1158,15 @@ function leadsCard(r) {
   const col = x => x >= 0.55 ? 'up' : x <= 0.45 ? 'down' : '';
   const pair = l => `<span style="white-space:nowrap">${mon(l.lead[0])}${mon(l.lead[1])}</span>`;
   return `<div class="card" style="margin-top:16px"><h3 style="margin-top:0">Best leads</h3>
-    <p class="muted" style="font-size:12px;margin:0 0 8px">Each of your ${r.leads.length} lead pairs played ${r.lead_scan.per_lead} games (one against each opponent, the AI picks the two in the back). Against each archetype the test then played its best lead: use them about this often.</p>
-    <table><tr><th>Lead</th><th></th><th class="num">Use</th><th>Against</th><th class="num" title="win rate of the games played with this lead in the test">Win rate</th></tr>
+    <p class="muted" style="font-size:12px;margin:0 0 8px">First every lead pair played one game against each opponent (${r.lead_scan.games.toLocaleString()} games), then for each archetype's best lead every pair of Pokémon was tried in the back${r.lead_scan.back_games ? ` (${r.lead_scan.back_games.toLocaleString()} games)` : ''}. The test then played each archetype with its best four: use them about this often. "Your Pokémon" above counts only these final games.</p>
+    <table><tr><th>Lead</th><th></th><th class="num">Use</th><th>Back</th><th>Against</th><th class="num" title="win rate of the games played with this lead in the test">Win rate</th></tr>
     ${used.map(l => `<tr><td>${pair(l)}</td><td>${esc(l.lead.join(' + '))}</td>
       <td class="num"><b>${pct(l.use, 0)}</b><div class="bar" style="width:48px;margin-left:auto;margin-top:3px"><i style="width:${100 * l.use}%;background:var(--accent)"></i></div></td>
+      <td style="font-size:12px">${(l.backs || []).map(b => `<div style="white-space:nowrap">${mon(b.back[0])}${mon(b.back[1])} <span class="muted">${l.backs.length > 1 ? pct(b.share, 0) : ''}</span></div>`).join('') || '<span class="muted">AI\'s choice</span>'}</td>
       <td class="muted" style="font-size:12px">${l.against.slice(0, 5).map(a => esc(a.tag)).join(', ')}${l.against.length > 5 ? ' +' + (l.against.length - 5) : ''}</td>
       <td class="num wr ${col(l.win_rate)}">${l.win_rate == null ? '–' : pct(l.win_rate, 0)}</td></tr>`).join('')}</table>
-    ${rest.length ? `<details style="margin-top:8px"><summary class="muted" style="cursor:pointer;font-size:13px">Other leads (${rest.length}): win rate when forced against everyone</summary>
+    ${rest.length ? `<details style="margin-top:8px"><summary class="muted" style="cursor:pointer;font-size:13px">Other leads (${rest.length}): not used in the final games</summary>
+      <p class="muted" style="font-size:12px;margin:6px 0 0">Their win rate in the first step only, when each lead was forced once against every opponent: none was the best against any archetype, so the test did not play them afterwards.</p>
       <table style="margin-top:6px">${rest.map(l => `<tr><td>${pair(l)}</td><td>${esc(l.lead.join(' + '))}</td><td class="num wr ${col(l.scan_win_rate)}">${pct(l.scan_win_rate, 0)}</td></tr>`).join('')}</table></details>` : ''}
   </div>`;
 }

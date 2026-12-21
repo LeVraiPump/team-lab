@@ -66,9 +66,14 @@ async function testTeam(pool, paste, opts = {}, progress = () => {}) {
 	// team is played the way it should be, and each lead's share of the meta says how often to use it.
 	const pairs = [];
 	if (opts.leads !== false && sets.length > 4) for (let i = 0; i < sets.length; i++) for (let j = i + 1; j < sets.length; j++) pairs.push([i, j]);
-	const scanGames = pairs.length * opps.length, total = scanGames + opps.length * gamesPer;
-	let played = 0;
-	const tick = n => { played += n; progress(played / total, played <= scanGames && pairs.length ? `Finding the best leads: ${played}/${scanGames} games` : `Playing the meta with them: ${Math.max(0, played - scanGames)}/${total - scanGames} games`); };
+	const scanGames = pairs.length * opps.length;
+	// the back scan's size is known once the leads are chosen: until then, count it as ~1/3 of the lead scan
+	let total = scanGames + opps.length * gamesPer + (pairs.length ? Math.round(scanGames / 3) : 0), backTotal = 0, played = 0, backPlayed = 0;
+	const tick = (n, back) => {
+		played += n; if (back) backPlayed += n;
+		progress(Math.min(1, played / total), back ? `Choosing the Pokémon in the back: ${backPlayed}/${backTotal} games`
+			: played <= scanGames && pairs.length ? `Finding the best leads: ${played}/${scanGames} games` : `Playing the meta with them: ${Math.max(0, played - scanGames - backTotal)}/${opps.length * gamesPer} games`);
+	};
 	const arch = o => (o.tags && o.tags[0]) || 'Other';
 	let plan = null;
 	if (pairs.length) {
@@ -82,11 +87,39 @@ async function testTeam(pool, paste, opts = {}, progress = () => {}) {
 			const est = pairs.map((_, pi) => (ks.reduce((a, k) => a + scan[k][pi], 0) + K * overall[pi]) / (ks.length + K));
 			best[tag] = est.indexOf(Math.max(...est));
 		}
-		plan = { pairs, overall, best, scan };
+		plan = { pairs, overall, best, scan, back: {} };
+		// Back scan: for the lead each archetype gets, every pair of the other Pokémon is tried in the back (2 games
+		// against each opponent of that archetype); the best back pair (shrunk towards the pair's result with that lead
+		// over all its archetypes) completes the four the test then brings against that archetype.
+		const leadTags = {};
+		for (const [tag, pi] of Object.entries(best)) (leadTags[pi] = leadTags[pi] || []).push(tag);
+		const backJobs = [];
+		for (const [pi, tags] of Object.entries(leadTags)) {
+			const pr = pairs[pi], rest = sets.map((_, i) => i).filter(i => !pr.includes(i)), backs = [];
+			for (let a = 0; a < rest.length; a++) for (let b = a + 1; b < rest.length; b++) backs.push([rest[a], rest[b]]);
+			const ks = opps.map((o, k) => k).filter(k => tags.includes(arch(opps[k])));
+			backJobs.push({ pi: +pi, pr, backs, ks, tags });
+		}
+		backTotal = backJobs.reduce((a, j) => a + j.backs.length * j.ks.length * 2, 0);
+		total += backTotal - Math.round(scanGames / 3);
+		for (const j of backJobs) {
+			const res = await Promise.all(j.ks.map(k => Promise.all(j.backs.map((bk, bi) => {
+				const pick = 'team ' + [...j.pr, ...bk].map(i => i + 1).join('');
+				return pool.series(sets, opps[k].paste, 2, (opts.seed || 1000) + 900000 + k * 997 + j.pi * 131 + bi * 17, { ai: AI, picks: [pick, null] })
+					.then(g => { tick(2, true); return (g[0].win + g[1].win) / 2; });
+			}))));
+			const all = j.backs.map((_, bi) => j.ks.reduce((a, _, x) => a + res[x][bi], 0) / j.ks.length);
+			for (const tag of j.tags) {
+				const xs = j.ks.map((k, x) => x).filter(x => arch(opps[j.ks[x]]) === tag);
+				const est = j.backs.map((_, bi) => (xs.reduce((a, x) => a + 2 * res[x][bi], 0) + 4 * all[bi]) / (2 * xs.length + 4));
+				plan.back[tag] = j.backs[est.indexOf(Math.max(...est))];
+			}
+		}
 	}
 	const results = await Promise.all(opps.map(async (o, k) => {
-		const lead = plan ? pairs[plan.best[arch(o)]] : null;
-		const games = await pool.series(sets, o.paste, gamesPer, (opts.seed || 1000) + k * 997, { ai: AI, ...(lead ? { leads: [lead, null] } : {}) });
+		const lead = plan ? pairs[plan.best[arch(o)]] : null, back = plan ? plan.back[arch(o)] : null;
+		const how = !lead ? {} : back ? { picks: ['team ' + [...lead, ...back].map(i => i + 1).join(''), null] } : { leads: [lead, null] };
+		const games = await pool.series(sets, o.paste, gamesPer, (opts.seed || 1000) + k * 997, { ai: AI, ...how });
 		tick(gamesPer);
 		return { o, games };
 	}));
@@ -99,11 +132,14 @@ async function testTeam(pool, paste, opts = {}, progress = () => {}) {
 			const tags = {};
 			for (const k of vs) tags[arch(opps[k])] = (tags[arch(opps[k])] || 0) + opps[k].weight / wsum;
 			const used = vs.flatMap(k => results[k].games);
+			const backs = {};
+			for (const k of vs) { const bk = plan.back[arch(opps[k])]; if (bk) { const key = bk.map(i => sets[i].species).join(' + '); backs[key] = (backs[key] || 0) + opps[k].weight / wsum; } }
 			return { slots: pr, lead: pr.map(i => sets[i].species), use, scan_win_rate: plan.overall[pi],
+				backs: Object.entries(backs).sort((a, b) => b[1] - a[1]).map(([back, share]) => ({ back: back.split(' + '), share })),
 				win_rate: used.length ? used.reduce((a, g) => a + g.win, 0) / used.length : null,
 				against: Object.entries(tags).sort((a, b) => b[1] - a[1]).map(([tag, share]) => ({ tag, share })) };
 		}).sort((a, b) => b.use - a.use || b.scan_win_rate - a.scan_win_rate);
-		R.lead_scan = { games: scanGames, opponents: opps.length, per_lead: opps.length };
+		R.lead_scan = { games: scanGames, opponents: opps.length, per_lead: opps.length, back_games: backTotal };
 	}
 	return R;
 }
