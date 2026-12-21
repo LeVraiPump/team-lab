@@ -61,9 +61,9 @@ async function testTeam(pool, paste, opts = {}, progress = () => {}) {
 	const gamesPer = opts.games || 12;
 	const AI = require('./sim').SMART_AI;
 	// Lead scan (opts.leads !== false, 5+ Pokémon): every lead pair of the team plays one game against every opponent
-	// (the AI picks the two in the back). Opponents are grouped by archetype; the best lead of each archetype (its
-	// games, shrunk towards the lead's overall result) is the one the test then plays against that archetype, so the
-	// team is played the way it should be, and each lead's share of the meta says how often to use it.
+	// (the AI picks the two in the back). The best lead overall is the main lead; an archetype (opponents grouped by
+	// their first tag) gets another lead only when it clearly beat the main one against it. The test then plays each
+	// archetype that way, and each lead's share of the meta says how often to use it.
 	const pairs = [];
 	if (opts.leads !== false && sets.length > 4) for (let i = 0; i < sets.length; i++) for (let j = i + 1; j < sets.length; j++) pairs.push([i, j]);
 	const scanGames = pairs.length * opps.length;
@@ -81,11 +81,20 @@ async function testTeam(pool, paste, opts = {}, progress = () => {}) {
 			pool.series(sets, o.paste, 1, (opts.seed || 1000) + 500000 + k * 997 + pi * 31, { ai: AI, leads: [pr, null] }).then(g => { tick(1); return g[0].win; })))));
 		const wsum = opps.reduce((a, o) => a + o.weight, 0);
 		const overall = pairs.map((_, pi) => opps.reduce((a, o, k) => a + o.weight * scan[k][pi], 0) / wsum);
-		const K = 4, best = {};
+		// One main lead (best against the whole meta, weighted); an archetype gets another lead only when that lead beat
+		// the main one clearly on the same opponents (paired games: mean gain > 5 points and > 2 standard errors, 8+
+		// teams). Otherwise the differences are noise, and following them made the plan change from one test to the next.
+		const main = overall.indexOf(Math.max(...overall)), best = {};
+		const clearlyBetter = (ks, f) => { // f(k) = gain of the alternative over the default on opponent k
+			if (ks.length < 8) return -Infinity;
+			const d = ks.map(f), m = d.reduce((a, x) => a + x, 0) / d.length;
+			const sd = Math.sqrt(d.reduce((a, x) => a + (x - m) ** 2, 0) / (d.length - 1) || 0);
+			return m > Math.max(0.05, 2 * sd / Math.sqrt(d.length)) ? m : -Infinity;
+		};
 		for (const tag of new Set(opps.map(arch))) {
 			const ks = opps.map((o, k) => k).filter(k => arch(opps[k]) === tag);
-			const est = pairs.map((_, pi) => (ks.reduce((a, k) => a + scan[k][pi], 0) + K * overall[pi]) / (ks.length + K));
-			best[tag] = est.indexOf(Math.max(...est));
+			const gains = pairs.map((_, pi) => pi === main ? 0 : clearlyBetter(ks, k => scan[k][pi] - scan[k][main]));
+			best[tag] = gains.indexOf(Math.max(...gains));
 		}
 		plan = { pairs, overall, best, scan, back: {} };
 		// Back scan: for the lead each archetype gets, every pair of the other Pokémon is tried in the back (2 games
@@ -108,11 +117,13 @@ async function testTeam(pool, paste, opts = {}, progress = () => {}) {
 				return pool.series(sets, opps[k].paste, 2, (opts.seed || 1000) + 900000 + k * 997 + j.pi * 131 + bi * 17, { ai: AI, picks: [pick, null] })
 					.then(g => { tick(2, true); return (g[0].win + g[1].win) / 2; });
 			}))));
+			// same rule for the back: the pair that did best with this lead overall, unless another pair clearly beat it
 			const all = j.backs.map((_, bi) => j.ks.reduce((a, _, x) => a + res[x][bi], 0) / j.ks.length);
+			const mainBack = all.indexOf(Math.max(...all));
 			for (const tag of j.tags) {
 				const xs = j.ks.map((k, x) => x).filter(x => arch(opps[j.ks[x]]) === tag);
-				const est = j.backs.map((_, bi) => (xs.reduce((a, x) => a + 2 * res[x][bi], 0) + 4 * all[bi]) / (2 * xs.length + 4));
-				plan.back[tag] = j.backs[est.indexOf(Math.max(...est))];
+				const gains = j.backs.map((_, bi) => bi === mainBack ? 0 : clearlyBetter(xs, x => res[x][bi] - res[x][mainBack]));
+				plan.back[tag] = j.backs[gains.indexOf(Math.max(...gains))];
 			}
 		}
 	}

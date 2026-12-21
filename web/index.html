@@ -1158,7 +1158,7 @@ function leadsCard(r) {
   const col = x => x >= 0.55 ? 'up' : x <= 0.45 ? 'down' : '';
   const pair = l => `<span style="white-space:nowrap">${mon(l.lead[0])}${mon(l.lead[1])}</span>`;
   return `<div class="card" style="margin-top:16px"><h3 style="margin-top:0">Best leads</h3>
-    <p class="muted" style="font-size:12px;margin:0 0 8px">First every lead pair played one game against each opponent (${r.lead_scan.games.toLocaleString()} games), then for each archetype's best lead every pair of Pokémon was tried in the back${r.lead_scan.back_games ? ` (${r.lead_scan.back_games.toLocaleString()} games)` : ''}. The test then played each archetype with its best four: use them about this often. "Your Pokémon" above counts only these final games.</p>
+    <p class="muted" style="font-size:12px;margin:0 0 8px">First every lead pair played one game against each opponent (${r.lead_scan.games.toLocaleString()} games), then for each archetype's best lead every pair of Pokémon was tried in the back${r.lead_scan.back_games ? ` (${r.lead_scan.back_games.toLocaleString()} games)` : ''}. Your main lead is the best one overall; another lead or back is used against an archetype only when it clearly beat the main one there. Use them about this often. "Your Pokémon" above counts only these final games.</p>
     <table><tr><th>Lead</th><th></th><th class="num">Use</th><th>Back</th><th>Against</th><th class="num" title="win rate of the games played with this lead in the test">Win rate</th></tr>
     ${used.map(l => `<tr><td>${pair(l)}</td><td>${esc(l.lead.join(' + '))}</td>
       <td class="num"><b>${pct(l.use, 0)}</b><div class="bar" style="width:48px;margin-left:auto;margin-top:3px"><i style="width:${100 * l.use}%;background:var(--accent)"></i></div></td>
