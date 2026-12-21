@@ -139,6 +139,10 @@ const server = http.createServer(async (req, res) => {
 			}
 			return send(res, 200, { ...meta, ranking });
 		}
+		if (req.method === 'POST' && url.pathname === '/api/stats') {
+			const body = await readBody(req);
+			return send(res, 200, require('./speed').speciesStats(body.species) || { error: 'Unknown Pokémon' });
+		}
 		if (req.method === 'GET' && url.pathname === '/api/speed') {
 			return send(res, 200, require('./speed').speedTable(A.loadMeta()));
 		}

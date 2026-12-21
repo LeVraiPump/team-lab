@@ -78,4 +78,15 @@ function speedTable(meta) {
 	return { rows, max_sp: MAX_SP, built: meta.built };
 }
 
-module.exports = { speedTable, speedOf, legalSpecies, natureSign };
+/** Base stats of a species and of each Mega its stone allows in the format (Pokémon tab detail). */
+function speciesStats(name) {
+	const s = dex.species.get(name);
+	if (!s.exists) return null;
+	const info = x => ({ name: x.name, types: x.types, stats: x.baseStats, bst: Object.values(x.baseStats).reduce((a, b) => a + b, 0),
+		abilities: Object.values(x.abilities).filter(Boolean) });
+	const megas = legalSpecies().filter(x => x.isMega && x.battleOnly === s.name)
+		.map(x => ({ ...info(x), stone: dex.items.get(x.requiredItem || (x.requiredItems || [])[0]).name }));
+	return { ...info(s), megas };
+}
+
+module.exports = { speedTable, speedOf, legalSpecies, natureSign, speciesStats };

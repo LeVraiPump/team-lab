@@ -377,6 +377,32 @@ for t in teams:
         S["spread"][json.dumps(m["spread"], sort_keys=True)] += t["weight"]
 prev_usage = (BASE or {}).get("pokemon", {})
 
+# Usage trend over the last 15 days: for every event of those days (16 players or more, all sources), the share of
+# its players who brought the Pokémon; a straight line through them (weighted by the event's players) gives the change
+# in points over 15 days. Needs events on at least 2 days, 5 days apart or more.
+TREND_DAYS = 15
+_ev_n, _ev_sp, _ev_age = collections.Counter(), collections.defaultdict(collections.Counter), {}
+for f in D["field"]:
+    a = age_days(f.get("date"))
+    if a is None or a > TREND_DAYS or not f.get("species"):
+        continue
+    k = (f["event"], f["date"])
+    _ev_n[k] += 1; _ev_age[k] = a
+    for sp_ in set(clean_species(x) for x in f["species"]):
+        _ev_sp[k][sp_] += 1
+_trend_events = [k for k in _ev_n if _ev_n[k] >= 16]
+
+
+def usage_trend(species):
+    pts = [(-_ev_age[k], 100 * _ev_sp[k][species] / _ev_n[k], _ev_n[k]) for k in _trend_events]
+    ages = [x for x, _, _ in pts]
+    if len(set(ages)) < 2 or max(ages) - min(ages) < 5:
+        return None
+    W = sum(w for _, _, w in pts)
+    mx = sum(x * w for x, _, w in pts) / W; my = sum(y * w for _, y, w in pts) / W
+    var = sum(w * (x - mx) ** 2 for x, _, w in pts)
+    return round(TREND_DAYS * sum(w * (x - mx) * (y - my) for x, y, w in pts) / var, 2) if var else None
+
 
 def item_wr(species, item):
     """[win rate shrunk like the species', games] of the players who brought this Pokémon with this item."""
@@ -406,6 +432,7 @@ for s in usage:
     pokemon.append({
         "species": s, "weighted_usage": round(100 * usage[s] / total_w, 2),
         "prev_weighted_usage": prev_usage.get(s),
+        "trend_15d": usage_trend(s),
         "field_usage": round(100 * e["entries"] / n_entries_w, 2) if n_entries_w else 0, "games": e["games_raw"],
         "last7_usage": round(100 * e["recent"] / n_recent, 2) if n_recent else None,
         "raw_win_rate": round(100 * e["wins"] / g, 1) if g else None,

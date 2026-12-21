@@ -89,6 +89,7 @@ const WEBAPI = (() => {
 			return { ...meta, ranking };
 		}
 		if (p === '/api/speed') return VGC.speed.speedTable(A.loadMeta());
+		if (p === '/api/stats') return VGC.speed.speciesStats(body.species) || { error: 'Unknown Pokémon' };
 		if (p === '/api/validate') {
 			try {
 				const team = await VGC.importer.resolveTeam(body.paste);

@@ -61,19 +61,32 @@ tr.click { cursor: pointer; } tr.click:hover { background: var(--panel2); }
 .mon img { width: 40px; height: 32px; image-rendering: pixelated; object-fit: contain; }
 .mon .fallback { font-size: 9px; color: var(--muted); text-align: center; line-height: 1; }
 .chip { display: inline-block; background: var(--chip); border-radius: 999px; padding: 1px 8px; font-size: 12px; color: var(--muted); margin: 1px 2px; }
+/* Pokémon tab: the table scrolls inside its card so its header row stays on screen (also with the sideways scroll) */
+#monWrap { max-height: calc(100dvh - var(--hdr, 58px) - 24px); overflow: auto; padding-top: 0; scroll-margin-top: calc(var(--hdr, 58px) + 8px); }
+#monTable th { position: sticky; top: 0; background: var(--panel); z-index: 3; box-shadow: 0 1px 0 var(--line); padding-top: 10px; }
+#monTable tr.detail .det { position: sticky; left: 0; }
+.det .dcard { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; }
+.det .bs-row { display: grid; grid-template-columns: 34px 34px 1fr 40px; align-items: center; gap: 8px; font-size: 13px; padding: 2px 0; }
+.det .bs-row .k { color: var(--muted); font-weight: 600; }
+.det .bs-row .n { font-weight: 700; text-align: right; font-variant-numeric: tabular-nums; }
+.det .bs-row .bar { height: 10px; border-radius: 5px; background: var(--panel2); overflow: hidden; }
+.det .bs-row .bar > i { display: block; height: 100%; border-radius: 5px; transition: width .7s cubic-bezier(.3,.8,.3,1); }
+.det .bs-row .d { font-size: 12px; font-weight: 700; text-align: left; transition: opacity .3s; }
+.det .bs-tot { display: flex; justify-content: space-between; margin-top: 6px; font-size: 13px; border-top: 1px solid var(--line); padding-top: 6px; }
+.det .bs-types { font-size: 12px; color: var(--muted); margin: -2px 0 8px; }
 #monTable tr.open > td { background: var(--panel2); border-bottom-color: transparent; }
 #monTable tr.detail > td { background: var(--panel2); padding: 4px 16px 18px; }
 .det .tiles { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 14px; }
 .det .tile { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 10px 16px; min-width: 110px; }
 .det .tile .v { font-size: 24px; font-weight: 700; font-variant-numeric: tabular-nums; }
 .det .tile .l { font-size: 12px; color: var(--muted); }
-.det .detgrid { display: grid; grid-template-columns: minmax(300px, 1.3fr) minmax(260px, 1.2fr) minmax(220px, 1fr); gap: 22px; }
+.det .detgrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(270px, 1fr)); gap: 12px; align-items: start; }
 .det h3 { margin: 0 0 6px; font-size: 13px; }
 .det table.mini td, .det table.mini th { padding: 3px 6px; font-size: 13px; }
 .det .moves { columns: 2; column-gap: 18px; }
 .det .li > span:first-child { white-space: nowrap; }
 .det .li { display: flex; justify-content: space-between; gap: 10px; font-size: 13px; padding: 2px 0; break-inside: avoid; }
-.det .detgrid > div > div { margin-bottom: 12px; }
+
 .ico { display: inline-flex; align-items: center; gap: 5px; }
 .det .itm { width: 24px; height: 24px; margin: -4px 0; background: url(https://play.pokemonshowdown.com/sprites/itemicons-sheet.png) no-repeat; image-rendering: pixelated; }
 .det .typ { width: 32px; height: 14px; }
@@ -213,12 +226,13 @@ input.txt { background: var(--panel2); color: var(--text); border: 1px solid var
   <section class="view" id="v-pokemon">
     <h2>Pokémon</h2>
     <p class="lead">Usage in the weighted team pool, share of all registered players (recency-weighted), win rate across every recorded game of those players (shrunk towards 50% when there are few games), and trend since the last update. VR columns: Victory Road's own Metagame tables (finished events of the regulation, recency-weighted), which weigh more in how strong a Pokémon counts for the team pool.</p>
+    <details class="card" id="megaCard" style="margin-bottom:12px;display:none"><summary style="cursor:pointer;font-weight:600">Megas at Victory Road <span class="muted" id="megaCount" style="font-weight:400"></span></summary><p class="muted" style="font-size:12px;margin:8px 0" id="megaLead"></p><table id="megaTable"></table></details>
     <div class="row" style="gap:10px;margin:0 0 10px;flex-wrap:wrap">
       <input id="monQ" type="search" autocomplete="off" placeholder="Find a Pokémon: Kingambit, or several (Raichu Garchomp)" style="flex:1;min-width:220px;max-width:460px">
       <span class="muted" id="monQInfo" style="font-size:13px"></span>
     </div>
-    <div class="card"><table id="monTable"></table></div>
-    <div class="card" id="megaCard" style="margin-top:14px;display:none"><h3 style="margin-top:0">Megas at Victory Road</h3><p class="muted" style="font-size:12px;margin:4px 0 8px" id="megaLead"></p><table id="megaTable"></table></div>
+    <div class="card" id="monWrap"><table id="monTable"></table></div>
+
   </section>
 
   <!-- SPEED -->
@@ -539,7 +553,7 @@ let MON_SORT = { k: 'usage', dir: -1 };
 const MON_COLS = [
   ['species', 'Pokémon', p => p.species, ''],
   ['usage', 'Pool usage', p => p.weighted_usage, 'num'],
-  ['trend', 'Trend', p => p.prev_weighted_usage == null ? null : p.weighted_usage - p.prev_weighted_usage, 'num'],
+  ['trend', 'Trend', p => p.trend_15d ?? null, 'num'],
   ['players', 'Players', p => p.field_usage, 'num'],
   ['last7', 'Last 7 days', p => p.last7_usage, 'num'],
   ['wr', 'Win rate', p => p.win_rate, 'num'],
@@ -554,6 +568,7 @@ function renderMegas() {
   $('#megaLead').textContent = `A Pokémon counts as its Mega when it holds its own Mega Stone (VR's rule). ${V.events.map(e => e.event + ' (' + e.teams + ' teams)').join(', ')}. In the team pool a Mega holder is judged on its Mega's results, with ${Math.round(100 * V.share)}% of the weight on Victory Road.`;
   const mw = $('#monQ').value.split(/[\s,;+]+/).map(normName).filter(Boolean);
   const megas = V.megas.filter(m => !mw.length || mw.some(w => normName(m.mega).includes(w)));
+  $('#megaCount').textContent = `(${megas.length})`;
   if (!megas.length) return $('#megaCard').style.display = 'none';
   $('#megaTable').innerHTML = `<tr><th></th><th>Mega</th><th class="num">VR usage</th><th class="num">VR win rate</th><th class="num">Games</th></tr>` + megas.map(m =>
     `<tr><td>${mon(m.mega)}</td><td>${esc(m.mega)}</td><td class="num">${m.vr_usage.toFixed(1)}%</td><td class="num wr ${m.vr_win_rate >= 51 ? 'up' : m.vr_win_rate <= 48.5 ? 'down' : ''}">${m.vr_win_rate.toFixed(1)}%</td><td class="num muted">${m.vr_games.toLocaleString()}</td></tr>`).join('');
@@ -572,9 +587,9 @@ function renderMons() {
   $('#monQInfo').textContent = q ? (list.length ? `${list.length} of ${META.pokemon.length}` : `No Pokémon matches ${q}`) : '';
   $('#monTable').innerHTML = `<tr><th></th>${MON_COLS.map(c => `<th class="sort ${c[3]}${c[0] === MON_SORT.k ? ' on' : ''}" data-k="${c[0]}" title="Sort by ${c[1].toLowerCase()}">${c[1]}${c[0] === MON_SORT.k ? (MON_SORT.dir < 0 ? ' ▾' : ' ▴') : ''}</th>`).join('')}<th>Common items</th><th>Common moves</th></tr>` +
     list.map(p => {
-      const tr = p.prev_weighted_usage == null ? '' : (p.weighted_usage - p.prev_weighted_usage);
+      const tr = p.trend_15d == null ? '' : p.trend_15d;
       return `<tr class="click" data-s="${esc(p.species)}"><td>${mon(p.species)}</td><td>${esc(p.species)}</td><td class="num"><b>${p.weighted_usage.toFixed(1)}%</b></td>
-      <td class="num ${tr > 0.2 ? 'up' : tr < -0.2 ? 'down' : 'muted'}">${tr === '' ? '–' : (tr > 0 ? '+' : '') + tr.toFixed(1)}</td>
+      <td class="num ${tr > 1 ? 'up' : tr < -1 ? 'down' : 'muted'}" title="Change of the share of players bringing it over the last 15 days, in points">${tr === '' ? '–' : (tr > 0 ? '+' : '') + tr.toFixed(1)}</td>
       <td class="num">${p.field_usage.toFixed(1)}%</td><td class="num muted">${p.last7_usage == null ? '–' : p.last7_usage.toFixed(1) + '%'}</td>
       <td class="num wr ${p.win_rate >= 51 ? 'up' : p.win_rate <= 48.5 ? 'down' : ''}">${p.win_rate.toFixed(1)}%</td><td class="num muted">${p.games.toLocaleString()}</td>
       <td class="num">${p.vr_usage == null ? '<span class="muted">–</span>' : p.vr_usage.toFixed(1) + '%'}</td>
@@ -601,31 +616,78 @@ function renderMons() {
 const MON_OPEN = new Set();
 function monDetail(species) {
   const p = META.pokemon.find(x => x.species === species);
-  const tr = p.prev_weighted_usage == null ? null : p.weighted_usage - p.prev_weighted_usage;
+  const tr = p.trend_15d ?? null;
   const sp = o => Object.entries(o).map(([k, v]) => `${v} ${k.toUpperCase()}`).join(' / ');
   const tile = (label, value, cls = '') => `<div class="tile"><div class="v ${cls}">${value}</div><div class="l">${label}</div></div>`;
-  const list = (title, rows) => rows.length ? `<div><h3>${title}</h3>${rows.map(i => `<div class="li"><span>${esc(i[0])}</span><span class="muted">${i[1]}%</span></div>`).join('')}</div>` : '';
+  const card = (title, body) => `<div class="dcard"><h3>${title}</h3>${body}</div>`;
+  const lines = rows => rows.map(i => `<div class="li"><span>${esc(i[0])}</span><span class="muted">${i[1]}%</span></div>`).join('');
   const row = document.createElement('tr');
   row.className = 'detail';
   row.innerHTML = `<td colspan="${MON_COLS.length + 3}"><div class="det">
     <div class="tiles">
       ${tile('Pool usage', p.weighted_usage.toFixed(1) + '%')}
-      ${tile('Trend', tr == null ? '–' : (tr > 0 ? '+' : '') + tr.toFixed(1), tr > 0.2 ? 'up' : tr < -0.2 ? 'down' : '')}
+      ${tile('Trend, 15 days', tr == null ? '–' : (tr > 0 ? '+' : '') + tr.toFixed(1) + ' pts', tr > 1 ? 'up' : tr < -1 ? 'down' : '')}
       ${tile('Players', p.field_usage.toFixed(1) + '%')}
       ${tile('Last 7 days', p.last7_usage == null ? '–' : p.last7_usage.toFixed(1) + '%')}
       ${tile('Win rate', p.win_rate.toFixed(1) + '%', p.win_rate >= 51 ? 'up' : p.win_rate <= 48.5 ? 'down' : '')}
       ${tile('Games', p.games.toLocaleString())}
     </div>
     <div class="detgrid">
-      <div><h3>Items</h3><table class="mini"><tr><th></th><th class="num">Usage</th><th class="num" title="Win rate of the players who brought ${esc(p.species)} with this item (red: below its ${p.win_rate.toFixed(1)}%)">Win rate</th><th class="num">Games</th></tr>
+      <div class="dcard bs-card"><h3>Base stats</h3><div class="muted" style="font-size:12px">Loading…</div></div>
+      ${card('Items', `<table class="mini"><tr><th></th><th class="num">Usage</th><th class="num" title="Win rate of the players who brought ${esc(p.species)} with this item (red: below its ${p.win_rate.toFixed(1)}%)">Win rate</th><th class="num">Games</th></tr>
         ${p.items.map(i => `<tr><td><span class="ico">${itemIcon(i[0])}${esc(i[0])}</span></td><td class="num">${i[1]}%</td>
           <td class="num ${i[2] != null && i[2] < p.win_rate ? 'down' : ''}">${i[2] == null ? '–' : i[2].toFixed(1) + '%'}</td><td class="num muted">${(i[3] || 0).toLocaleString()}</td></tr>`).join('')}</table>
-        <p class="muted" style="font-size:11px;margin:6px 0 0">Usage: share of the weighted team pool. Win rate: every recorded game of the players who brought this item (shrunk towards 50% like the Pokémon's), red when below the Pokémon's ${p.win_rate.toFixed(1)}%.</p></div>
-      <div><h3>Moves</h3><div class="moves">${p.moves.map(i => `<div class="li"><span class="ico">${typeIcon(i[0])}${esc(i[0])}</span><span class="muted">${i[1]}%</span></div>`).join('')}</div></div>
-      <div>${list('Abilities', p.abilities)}${list('Natures', p.natures)}
-        ${p.spreads.length ? `<h3>Stat points</h3>${p.spreads.map(i => `<div class="li"><span>${esc(sp(i[0]))}</span><span class="muted">${i[1]}%</span></div>`).join('')}` : ''}</div>
+        <p class="muted" style="font-size:11px;margin:6px 0 0">Usage: share of the weighted team pool. Win rate: every recorded game of the players who brought this item (shrunk towards 50% like the Pokémon's), red when below the Pokémon's ${p.win_rate.toFixed(1)}%.</p>`)}
+      ${card('Moves', `<div class="moves">${p.moves.map(i => `<div class="li"><span class="ico">${typeIcon(i[0])}${esc(i[0])}</span><span class="muted">${i[1]}%</span></div>`).join('')}</div>`)}
+      ${p.abilities.length ? card('Abilities', lines(p.abilities)) : ''}
+      ${p.natures.length ? card('Natures', lines(p.natures)) : ''}
+      ${p.spreads.length ? card('Stat points', p.spreads.map(i => `<div class="li"><span>${esc(sp(i[0]))}</span><span class="muted">${i[1]}%</span></div>`).join('')) : ''}
     </div></div></td>`;
+  // the detail stays as wide as the visible part of the table, even when the table is wider than the screen
+  const fit = () => { const d = row.querySelector('.det'), w = $('#monWrap').clientWidth; if (d && w) d.style.width = (w - 40) + 'px'; };
+  requestAnimationFrame(fit);
+  api('/api/stats', { species }).then(st => renderBaseStats(row.querySelector('.bs-card'), st)).catch(() => {
+    row.querySelector('.bs-card').innerHTML = '<h3>Base stats</h3><div class="muted" style="font-size:12px">Not available.</div>';
+  });
   return row;
+}
+
+// Base stats with a coloured bar per stat; a Pokémon with Megas gets a button per form, and switching form animates
+// each bar (and its number) from the old value to the new one, with the gain or loss shown next to it
+const BS = [['hp', 'HP', '#ff5959'], ['atk', 'Atk', '#f5ac78'], ['def', 'Def', '#fae078'], ['spa', 'SpA', '#9db7f5'], ['spd', 'SpD', '#a7db8d'], ['spe', 'Spe', '#fa92b2']];
+function renderBaseStats(box, st) {
+  if (!st || st.error) { box.innerHTML = '<h3>Base stats</h3><div class="muted" style="font-size:12px">Not available.</div>'; return; }
+  const forms = [{ ...st, label: 'Base' }, ...st.megas.map(m => ({ ...m, label: m.name.replace(st.name + '-', '').replace('Mega-', 'Mega ') }))];
+  box.innerHTML = `<div class="row" style="gap:8px;margin-bottom:6px"><h3 style="margin:0">Base stats</h3><div class="spacer"></div>
+      ${forms.length > 1 ? `<div class="pill-tabs bs-forms">${forms.map((f, i) => `<button data-i="${i}" class="${i ? '' : 'on'}" title="${esc(f.stone ? f.name + ' (' + f.stone + ')' : f.name)}">${esc(f.label)}</button>`).join('')}</div>` : ''}</div>
+    <div class="bs-types"></div>
+    ${BS.map(([k, l, c]) => `<div class="bs-row" data-k="${k}"><span class="k">${l}</span><span class="n">0</span><span class="bar"><i style="width:0;background:${c}"></i></span><span class="d"></span></div>`).join('')}
+    <div class="bs-tot"><span class="muted">Total</span><b class="tot">0</b></div>`;
+  let cur = null;
+  const show = f => {
+    box.querySelector('.bs-types').textContent = `${f.name} · ${f.types.join(' / ')}${f.stone ? ' · ' + f.stone : ''} · ${f.abilities.join(', ')}`;
+    for (const [k] of BS) {
+      const r = box.querySelector(`.bs-row[data-k="${k}"]`), from = cur ? cur.stats[k] : 0, to = f.stats[k];
+      r.querySelector('i').style.width = Math.min(100, 100 * to / 200) + '%';
+      countUp(r.querySelector('.n'), from, to);
+      const d = r.querySelector('.d'), diff = cur && cur !== f ? to - forms[0].stats[k] : 0;
+      d.textContent = f === forms[0] || !diff ? '' : (diff > 0 ? '+' : '') + diff;
+      d.style.color = diff > 0 ? 'var(--good)' : 'var(--bad, #f06a6a)';
+    }
+    countUp(box.querySelector('.tot'), cur ? cur.bst : 0, f.bst);
+    cur = f;
+  };
+  box.querySelectorAll('.bs-forms button').forEach(b => b.onclick = e => {
+    e.stopPropagation();
+    box.querySelectorAll('.bs-forms button').forEach(x => x.classList.toggle('on', x === b));
+    show(forms[+b.dataset.i]);
+  });
+  requestAnimationFrame(() => show(forms[0]));
+}
+function countUp(el, from, to) {
+  const t0 = performance.now(), D = 700;
+  const step = t => { const k = Math.min(1, (t - t0) / D), e = 1 - Math.pow(1 - k, 3); el.textContent = Math.round(from + (to - from) * e); if (k < 1) requestAnimationFrame(step); };
+  requestAnimationFrame(step);
 }
 
 // ---------------------------------------------------------------- SPEED TIERS
