@@ -213,6 +213,10 @@ input.txt { background: var(--panel2); color: var(--text); border: 1px solid var
   <section class="view" id="v-pokemon">
     <h2>Pokémon</h2>
     <p class="lead">Usage in the weighted team pool, share of all registered players (recency-weighted), win rate across every recorded game of those players (shrunk towards 50% when there are few games), and trend since the last update. VR columns: Victory Road's own Metagame tables (finished events of the regulation, recency-weighted), which weigh more in how strong a Pokémon counts for the team pool.</p>
+    <div class="row" style="gap:10px;margin:0 0 10px;flex-wrap:wrap">
+      <input id="monQ" type="search" autocomplete="off" placeholder="Find a Pokémon: Kingambit, or several (Raichu Garchomp)" style="flex:1;min-width:220px;max-width:460px">
+      <span class="muted" id="monQInfo" style="font-size:13px"></span>
+    </div>
     <div class="card"><table id="monTable"></table></div>
     <div class="card" id="megaCard" style="margin-top:14px;display:none"><h3 style="margin-top:0">Megas at Victory Road</h3><p class="muted" style="font-size:12px;margin:4px 0 8px" id="megaLead"></p><table id="megaTable"></table></div>
   </section>
@@ -405,6 +409,7 @@ function rankDelta(t) {
 
 let RANK_PAGE = 0;
 $('#metaQ').oninput = () => { RANK_PAGE = 0; renderMetaTable(); };
+$('#monQ').oninput = () => renderMons();
 function renderMeta() {
   const box = $('#rankBox');
   const R = META.ranking;
@@ -547,17 +552,24 @@ function renderMegas() {
   if (!V || !V.megas || !V.megas.length) return $('#megaCard').style.display = 'none';
   $('#megaCard').style.display = '';
   $('#megaLead').textContent = `A Pokémon counts as its Mega when it holds its own Mega Stone (VR's rule). ${V.events.map(e => e.event + ' (' + e.teams + ' teams)').join(', ')}. In the team pool a Mega holder is judged on its Mega's results, with ${Math.round(100 * V.share)}% of the weight on Victory Road.`;
-  $('#megaTable').innerHTML = `<tr><th></th><th>Mega</th><th class="num">VR usage</th><th class="num">VR win rate</th><th class="num">Games</th></tr>` + V.megas.map(m =>
+  const mw = $('#monQ').value.split(/[\s,;+]+/).map(normName).filter(Boolean);
+  const megas = V.megas.filter(m => !mw.length || mw.some(w => normName(m.mega).includes(w)));
+  if (!megas.length) return $('#megaCard').style.display = 'none';
+  $('#megaTable').innerHTML = `<tr><th></th><th>Mega</th><th class="num">VR usage</th><th class="num">VR win rate</th><th class="num">Games</th></tr>` + megas.map(m =>
     `<tr><td>${mon(m.mega)}</td><td>${esc(m.mega)}</td><td class="num">${m.vr_usage.toFixed(1)}%</td><td class="num wr ${m.vr_win_rate >= 51 ? 'up' : m.vr_win_rate <= 48.5 ? 'down' : ''}">${m.vr_win_rate.toFixed(1)}%</td><td class="num muted">${m.vr_games.toLocaleString()}</td></tr>`).join('');
 }
 function renderMons() {
   renderMegas();
   const val = MON_COLS.find(c => c[0] === MON_SORT.k)[2];
-  const list = META.pokemon.slice().sort((a, b) => {
+  // live filter (#monQ): a Pokémon is shown when its name contains one of the words typed
+  const q = $('#monQ').value.trim(), words = q.split(/[\s,;+]+/).map(normName).filter(Boolean);
+  const keep = p => !words.length || words.some(w => normName(p.species).includes(w));
+  const list = META.pokemon.filter(keep).sort((a, b) => {
     const x = val(a), y = val(b);
     if (x == null || y == null) return (x == null) - (y == null);
     return (typeof x === 'string' ? x.localeCompare(y) : x - y) * MON_SORT.dir || b.weighted_usage - a.weighted_usage;
   });
+  $('#monQInfo').textContent = q ? (list.length ? `${list.length} of ${META.pokemon.length}` : `No Pokémon matches ${q}`) : '';
   $('#monTable').innerHTML = `<tr><th></th>${MON_COLS.map(c => `<th class="sort ${c[3]}${c[0] === MON_SORT.k ? ' on' : ''}" data-k="${c[0]}" title="Sort by ${c[1].toLowerCase()}">${c[1]}${c[0] === MON_SORT.k ? (MON_SORT.dir < 0 ? ' ▾' : ' ▴') : ''}</th>`).join('')}<th>Common items</th><th>Common moves</th></tr>` +
     list.map(p => {
       const tr = p.prev_weighted_usage == null ? '' : (p.weighted_usage - p.prev_weighted_usage);
