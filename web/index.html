@@ -1141,6 +1141,7 @@ function renderTest(r, title) {
         <td style="width:90px"><div class="bar"><i style="width:${100 * a.win_rate}%; background:${a.win_rate >= .5 ? 'var(--good)' : 'var(--bad)'}"></i></div></td><td class="num wr">${pct(a.win_rate, 0)}</td></tr>`).join('')}</table></div>
     </div>
     ${r.leads ? leadsCard(r) : ''}
+    ${r.bench && r.bench.length ? benchCard(r) : ''}
     <div class="grid2" style="margin-top:16px">
       <div class="card"><h3 style="margin-top:0">Hardest matchups</h3><table>${worst.map(row).join('')}</table></div>
       <div class="card"><h3 style="margin-top:0">Biggest threats</h3><p class="muted" style="font-size:12px; margin:0 0 6px">Opposing Pokémon that cost you the most win rate (how often they were brought × how much you lose when they are).</p>
@@ -1259,6 +1260,21 @@ async function testPoll(soon) {
   }
   renderTestGh();
   if (lsList(TEST_PENDING).length) testTimer = setTimeout(() => testPoll(false), localStorage.getItem(GH_KEY) ? 20e3 : 60e3);
+}
+
+// Bench check: for each Pokémon the plan never brought, where it helps in place of one of the four (paired games)
+function benchCard(r) {
+  return `<div class="card" style="margin-top:16px"><h3 style="margin-top:0">Pokémon the plan does not bring</h3>
+    <p class="muted" style="font-size:12px;margin:0 0 8px">Each one replaced each of the four in turn against every opponent (same games as the plan's four). Promising swaps got 12 more games per team; <b>✔ used</b> when the gain held up, and the test then brought it against that archetype.</p>
+    ${r.bench.map(b => {
+      const rows = b.by_archetype.filter(a => a.gain > 0.02 && a.teams >= 3).slice(0, 4);
+      return `<div style="margin:10px 0 4px"><span class="ico">${mon(b.species)}</span><b>${esc(b.species)}</b></div>` + (rows.length
+        ? `<table>${rows.map(a => `<tr><td>${esc(a.tag)} <span class="muted" style="font-size:12px">${a.teams} teams · ${pct(a.share, 0)} of meta</span></td>
+            <td class="muted" style="font-size:12px">instead of ${esc(a.instead_of)}</td><td class="num up">+${(100 * a.gain).toFixed(0)} pts</td>
+            <td style="font-size:12px">${a.used ? '<b class="up">✔ used</b>' : `<span class="muted">${a.games >= 12 ? 'not proven' : 'too few games'}</span>`}</td></tr>`).join('')}</table>`
+        : `<div class="muted" style="font-size:13px">No archetype where it does better than the plan's four.</div>`);
+    }).join('')}
+  </div>`;
 }
 
 // ---------------------------------------------------------------- EVOLVE

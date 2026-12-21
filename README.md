@@ -52,6 +52,10 @@ next and scored ~5 points lower than the main four. Then, for each of those
 leads, every pair of the other Pokémon is tried in the back (2 games against each opponent of its archetypes), and the
 Test plays each archetype with its best four (lead + back). The result's **Best leads** card gives each lead's share of the meta (how often to use it), the archetypes
 it is for and its win rate. Leads are recorded as the two Pokémon actually sent out first (`lead` in each game).
+**Bench check**: a Pokémon the plan never brings replaces each of the plan's four in turn against every opponent (4
+games, same seeds as the plan's four); for an archetype where a swap gains more than 5 points, 12 new paired games per
+team decide (one-sided 95%): if the gain holds, the Test brings that four there. The result card lists, per bench
+Pokémon, where it helps and whether it was used.
 
 ## Pokémon tab
 

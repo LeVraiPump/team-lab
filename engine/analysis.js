@@ -75,6 +75,12 @@ async function testTeam(pool, paste, opts = {}, progress = () => {}) {
 			: played <= scanGames && pairs.length ? `Finding the best leads: ${played}/${scanGames} games` : `Playing the meta with them: ${Math.max(0, played - scanGames - backTotal)}/${opps.length * gamesPer} games`);
 	};
 	const arch = o => (o.tags && o.tags[0]) || 'Other';
+	const clearlyBetter = (ks, f) => { // f(k) = gain of the alternative over the default on opponent k
+		if (ks.length < 8) return -Infinity;
+		const d = ks.map(f), m = d.reduce((a, x) => a + x, 0) / d.length;
+		const sd = Math.sqrt(d.reduce((a, x) => a + (x - m) ** 2, 0) / (d.length - 1) || 0);
+		return m > Math.max(0.05, 2 * sd / Math.sqrt(d.length)) ? m : -Infinity;
+	};
 	let plan = null;
 	if (pairs.length) {
 		const scan = await Promise.all(opps.map((o, k) => Promise.all(pairs.map((pr, pi) =>
@@ -85,12 +91,6 @@ async function testTeam(pool, paste, opts = {}, progress = () => {}) {
 		// the main one clearly on the same opponents (paired games: mean gain > 5 points and > 2 standard errors, 8+
 		// teams). Otherwise the differences are noise, and following them made the plan change from one test to the next.
 		const main = overall.indexOf(Math.max(...overall)), best = {};
-		const clearlyBetter = (ks, f) => { // f(k) = gain of the alternative over the default on opponent k
-			if (ks.length < 8) return -Infinity;
-			const d = ks.map(f), m = d.reduce((a, x) => a + x, 0) / d.length;
-			const sd = Math.sqrt(d.reduce((a, x) => a + (x - m) ** 2, 0) / (d.length - 1) || 0);
-			return m > Math.max(0.05, 2 * sd / Math.sqrt(d.length)) ? m : -Infinity;
-		};
 		for (const tag of new Set(opps.map(arch))) {
 			const ks = opps.map((o, k) => k).filter(k => arch(opps[k]) === tag);
 			const gains = pairs.map((_, pi) => pi === main ? 0 : clearlyBetter(ks, k => scan[k][pi] - scan[k][main]));
@@ -127,8 +127,58 @@ async function testTeam(pool, paste, opts = {}, progress = () => {}) {
 			}
 		}
 	}
+	// Bench check: a Pokémon the plan never brings gets its own chance. In each four of the plan it replaces each
+	// Pokémon in turn (taking its place, in the lead or the back), and each variant plays the same games (same seeds)
+	// as the plan's four against every opponent of those archetypes. Where a variant clearly beats the plan against
+	// an archetype (same rule as for the leads), the test brings it there; the gains are reported either way.
+	const four = tag => plan ? [...pairs[plan.best[tag]], ...(plan.back[tag] || [])] : null;
+	let bench = [];
+	if (plan && opts.bench !== false) {
+		const tags = [...new Set(opps.map(arch))];
+		const used = new Set(tags.flatMap(t => four(t)).filter(i => i != null));
+		const benchMons = sets.map((_, i) => i).filter(i => !used.has(i) && tags.every(t => four(t).length === 4));
+		const G = 4, pickOf = f => 'team ' + f.map(i => i + 1).join('');
+		const variantsOf = (b, f) => f.map((x, si) => { const v = f.slice(); v[si] = b; return { v, out: x }; });
+		const benchGames = benchMons.length * opps.length * G * 5 + (benchMons.length ? opps.length * G : 0);
+		total += benchGames;
+		let benchPlayed = 0;
+		const btick = n => { benchPlayed += n; played += n; if (played > total) total = played; progress(Math.min(1, played / total), `Checking the Pokémon never brought: ${benchPlayed} games`); };
+		const seedOf = k => (opts.seed || 1000) + 1300000 + k * 997;
+		const score = g => g.reduce((a, x) => a + x.win, 0) / g.length;
+		const mainRes = benchMons.length ? await Promise.all(opps.map((o, k) => pool.series(sets, o.paste, G, seedOf(k), { ai: AI, picks: [pickOf(four(arch(o))), null] }).then(g => { btick(G); return score(g); }))) : [];
+		plan.override = {};
+		for (const b of benchMons) {
+			const res = await Promise.all(opps.map((o, k) => Promise.all(variantsOf(b, four(arch(o))).map(({ v }) =>
+				pool.series(sets, o.paste, G, seedOf(k), { ai: AI, picks: [pickOf(v), null] }).then(g => { btick(G); return score(g) - mainRes[k]; })))));
+			const report = { species: sets[b].species, by_archetype: [] };
+			for (const tag of tags) {
+				const ks = opps.map((o, k) => k).filter(k => arch(opps[k]) === tag);
+				const vs = variantsOf(b, four(tag));
+				const means = vs.map((_, vi) => ks.reduce((a, k) => a + res[k][vi], 0) / ks.length);
+				const vi = means.indexOf(Math.max(...means));
+				let clear = clearlyBetter(ks, k => res[k][vi]), gain = means[vi], games = G;
+				// promising (> 5 points) but not clear on 4 games: a second look on 12 new games of the plan and of the variant
+				// against each team of the archetype (new seeds, paired). The decision uses only these new games, which
+				// the choice of the variant did not see (no selection bias), so a one-sided 95% bar is enough.
+				if (clear === -Infinity && gain > 0.05 && ks.length >= 8) {
+					const more = await Promise.all(ks.map(k => Promise.all([four(tag), vs[vi].v].map(f =>
+						pool.series(sets, opps[k].paste, 12, seedOf(k) + 50000, { ai: AI, picks: [pickOf(f), null] }).then(g => { btick(12); return score(g); })))));
+					const d = more.map(([m, v]) => v - m), m = d.reduce((a, x) => a + x, 0) / d.length;
+					const se = Math.sqrt(d.reduce((a, x) => a + (x - m) ** 2, 0) / (d.length - 1)) / Math.sqrt(d.length);
+					clear = m > Math.max(0.05, 1.65 * se) ? m : -Infinity;
+					gain = m; games = 12;
+				}
+				const share = ks.reduce((a, k) => a + opps[k].weight, 0) / opps.reduce((a, o) => a + o.weight, 0);
+				report.by_archetype.push({ tag, teams: ks.length, share, gain, games, instead_of: sets[vs[vi].out].species, used: clear > -Infinity });
+				if (clear > -Infinity && !(plan.override[tag] && plan.override[tag].gain >= gain)) plan.override[tag] = { four: vs[vi].v, gain, species: sets[b].species };
+			}
+			report.by_archetype.sort((x, y) => y.gain - x.gain);
+			bench.push(report);
+		}
+	}
 	const results = await Promise.all(opps.map(async (o, k) => {
-		const lead = plan ? pairs[plan.best[arch(o)]] : null, back = plan ? plan.back[arch(o)] : null;
+		const ov = plan && plan.override && plan.override[arch(o)];
+		const lead = plan ? (ov ? ov.four.slice(0, 2) : pairs[plan.best[arch(o)]]) : null, back = plan ? (ov ? ov.four.slice(2) : plan.back[arch(o)]) : null;
 		const how = !lead ? {} : back ? { picks: ['team ' + [...lead, ...back].map(i => i + 1).join(''), null] } : { leads: [lead, null] };
 		const games = await pool.series(sets, o.paste, gamesPer, (opts.seed || 1000) + k * 997, { ai: AI, ...how });
 		tick(gamesPer);
@@ -137,20 +187,25 @@ async function testTeam(pool, paste, opts = {}, progress = () => {}) {
 	const R = summarise(sets, results, problems);
 	if (plan) {
 		const wsum = opps.reduce((a, o) => a + o.weight, 0);
+		// the lead and back actually played against an archetype (a bench Pokémon may have changed them)
+		const effLead = tag => { const ov = plan.override && plan.override[tag]; if (!ov) return plan.best[tag]; const l = ov.four.slice(0, 2).sort((a, b) => a - b); return pairs.findIndex(p => p[0] === l[0] && p[1] === l[1]); };
+		const effBack = tag => { const ov = plan.override && plan.override[tag]; return ov ? ov.four.slice(2) : plan.back[tag]; };
 		R.leads = pairs.map((pr, pi) => {
-			const vs = opps.map((o, k) => k).filter(k => plan.best[arch(opps[k])] === pi);
+			const vs = opps.map((o, k) => k).filter(k => effLead(arch(opps[k])) === pi);
 			const use = vs.reduce((a, k) => a + opps[k].weight, 0) / wsum;
 			const tags = {};
 			for (const k of vs) tags[arch(opps[k])] = (tags[arch(opps[k])] || 0) + opps[k].weight / wsum;
 			const used = vs.flatMap(k => results[k].games);
 			const backs = {};
-			for (const k of vs) { const bk = plan.back[arch(opps[k])]; if (bk) { const key = bk.map(i => sets[i].species).join(' + '); backs[key] = (backs[key] || 0) + opps[k].weight / wsum; } }
+			for (const k of vs) { const bk = effBack(arch(opps[k])); if (bk) { const key = bk.map(i => sets[i].species).join(' + '); backs[key] = (backs[key] || 0) + opps[k].weight / wsum; } }
 			return { slots: pr, lead: pr.map(i => sets[i].species), use, scan_win_rate: plan.overall[pi],
 				backs: Object.entries(backs).sort((a, b) => b[1] - a[1]).map(([back, share]) => ({ back: back.split(' + '), share })),
 				win_rate: used.length ? used.reduce((a, g) => a + g.win, 0) / used.length : null,
 				against: Object.entries(tags).sort((a, b) => b[1] - a[1]).map(([tag, share]) => ({ tag, share })) };
 		}).sort((a, b) => b.use - a.use || b.scan_win_rate - a.scan_win_rate);
 		R.lead_scan = { games: scanGames, opponents: opps.length, per_lead: opps.length, back_games: backTotal };
+		R.bench = bench;
+		R.plan_overrides = Object.entries(plan.override || {}).map(([tag, o]) => ({ tag, four: o.four.map(i => sets[i].species), gain: o.gain, species: o.species }));
 	}
 	return R;
 }
