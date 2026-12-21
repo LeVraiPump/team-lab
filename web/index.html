@@ -200,7 +200,13 @@ input.txt { background: var(--panel2); color: var(--text); border: 1px solid var
       </div>
     </div>
     <div class="card" id="rankBox" style="display:none; margin-bottom: 14px;"></div>
+    <div class="row" style="gap:10px;margin:0 0 10px;flex-wrap:wrap">
+      <input id="metaQ" type="search" autocomplete="off" placeholder="Filter by Pokémon: Kingambit, or several (Raichu Garchomp)" style="flex:1;min-width:220px;max-width:460px">
+      <span class="muted" id="metaQInfo" style="font-size:13px"></span>
+    </div>
+    <div id="metaPagerTop"></div>
     <div class="card"><table id="metaTable"></table></div>
+    <div id="rkPagerBottom"></div>
   </section>
 
   <!-- POKEMON -->
@@ -380,7 +386,7 @@ async function runJob(type, payload, box, onDone) {
 
 // ---------------------------------------------------------------- META
 let metaMode = 'sim'; // default view: the simulated ranking
-$$('#metaMode button').forEach(b => b.onclick = () => { metaMode = b.dataset.m; $$('#metaMode button').forEach(x => x.classList.toggle('on', x === b)); renderMeta(); });
+$$('#metaMode button').forEach(b => b.onclick = () => { metaMode = b.dataset.m; RANK_PAGE = 0; $$('#metaMode button').forEach(x => x.classList.toggle('on', x === b)); renderMeta(); });
 
 async function loadMeta() {
   META = await api('/api/meta');
@@ -398,6 +404,7 @@ function rankDelta(t) {
 }
 
 let RANK_PAGE = 0;
+$('#metaQ').oninput = () => { RANK_PAGE = 0; renderMetaTable(); };
 function renderMeta() {
   const box = $('#rankBox');
   const R = META.ranking;
@@ -423,30 +430,40 @@ function renderMeta() {
     est();
     if ($('#btnRankGh')) $('#btnRankGh').onclick = () => rankOnGithub(+$('#rkTeams').value, +$('#rkGames').value);
     $('#btnRank').onclick = () => runJob('rank', { options: { teams: +$('#rkTeams').value, games: +$('#rkGames').value } }, '#rankJob', () => loadMeta());
-    // 100 teams a page: pages at the top and the bottom of the table
-    const all = R ? R.ranking : [], pages = Math.max(1, Math.ceil(all.length / 100));
-    RANK_PAGE = Math.min(RANK_PAGE, pages - 1);
-    const from = RANK_PAGE * 100, rows = all.slice(from, from + 100);
-    const pager = pages < 2 ? '' : `<div class="row rk-pager" style="gap:6px;margin:10px 0;flex-wrap:wrap"><button class="ghost" data-pg="${RANK_PAGE - 1}" ${RANK_PAGE ? '' : 'disabled'} style="padding:3px 10px">‹</button>` +
-      Array.from({ length: pages }, (_, k) => `<button class="${k === RANK_PAGE ? 'primary' : 'ghost'}" data-pg="${k}" style="padding:3px 10px;font-size:12px">${k * 100 + 1}–${Math.min(all.length, k * 100 + 100)}</button>`).join('') +
-      `<button class="ghost" data-pg="${RANK_PAGE + 1}" ${RANK_PAGE < pages - 1 ? '' : 'disabled'} style="padding:3px 10px">›</button></div>`;
-    box.insertAdjacentHTML('beforeend', pager);
-    let bottom = $('#rkPagerBottom');
-    if (!bottom) { bottom = document.createElement('div'); bottom.id = 'rkPagerBottom'; $('#metaTable').after(bottom); }
-    bottom.innerHTML = pager;
-    $$('.rk-pager button[data-pg]').forEach(b => b.onclick = () => {
-      RANK_PAGE = +b.dataset.pg; renderMeta();
-      if (b.closest('#rkPagerBottom')) $('#rankBox').scrollIntoView({ block: 'start' });
-    });
+  } else box.style.display = 'none';
+  renderMetaTable();
+}
+
+// The team table of the Meta tab (simulated ranking or meta weight), filtered as you type by the Pokémon in #metaQ
+// (each word must match one of the team's Pokémon), 100 teams a page. # keeps the team's real place in the full list.
+const normName = x => String(x || '').toLowerCase().replace(/[^a-z0-9]/g, '');
+function renderMetaTable() {
+  const sim = metaMode === 'sim', R = META.ranking;
+  const list = sim ? (R ? R.ranking : []) : META.teams;
+  const q = $('#metaQ').value.trim(), words = q.split(/[\s,;+]+/).map(normName).filter(Boolean);
+  const hits = list.map((t, i) => ({ t, rank: sim ? i + 1 : t.meta_rank }))
+    .filter(({ t }) => { if (!words.length) return true; const sp = (t.species || []).map(normName); return words.every(w => sp.some(x => x.includes(w))); });
+  const pages = Math.max(1, Math.ceil(hits.length / 100));
+  RANK_PAGE = Math.max(0, Math.min(RANK_PAGE, pages - 1));
+  const from = RANK_PAGE * 100, rows = hits.slice(from, from + 100);
+  $('#metaQInfo').textContent = q ? (hits.length ? `${hits.length} team${hits.length > 1 ? 's' : ''} of ${list.length}` : `No team with ${q}`) : '';
+  const pager = pages < 2 ? '' : `<div class="row rk-pager" style="gap:6px;margin:10px 0;flex-wrap:wrap"><button class="ghost" data-pg="${RANK_PAGE - 1}" ${RANK_PAGE ? '' : 'disabled'} style="padding:3px 10px">‹</button>` +
+    Array.from({ length: pages }, (_, k) => `<button class="${k === RANK_PAGE ? 'primary' : 'ghost'}" data-pg="${k}" style="padding:3px 10px;font-size:12px">${k * 100 + 1}–${Math.min(hits.length, k * 100 + 100)}</button>`).join('') +
+    `<button class="ghost" data-pg="${RANK_PAGE + 1}" ${RANK_PAGE < pages - 1 ? '' : 'disabled'} style="padding:3px 10px">›</button></div>`;
+  $('#metaPagerTop').innerHTML = $('#rkPagerBottom').innerHTML = pager;
+  $$('.rk-pager button[data-pg]').forEach(b => b.onclick = () => {
+    const bottom = !!b.closest('#rkPagerBottom');
+    RANK_PAGE = +b.dataset.pg; renderMetaTable();
+    if (bottom) $('#metaQ').scrollIntoView({ block: 'start' });
+  });
+  if (sim) {
     $('#metaTable').innerHTML = `<tr><th>#</th><th>Team</th><th>Archetype</th><th>Origin</th><th class="num">Meta share</th><th class="num">Sim win rate</th></tr>` +
-      rows.map((t, i) => `<tr class="click" data-id="${t.id}"><td>${from + i + 1}</td><td>${mons(t.species, t.items)}</td><td>${esc(t.label)}</td>
+      rows.map(({ t, rank }) => `<tr class="click" data-id="${t.id}"><td>${rank}</td><td>${mons(t.species, t.items)}</td><td>${esc(t.label)}</td>
         <td class="muted">${esc(t.player || '')}${t.rank ? ' · #' + t.rank : ''}<br><span style="font-size:12px">${esc(t.event)}</span></td>
         <td class="num">${t.share.toFixed(2)}%</td><td class="num wr">${pct(t.win_rate)}</td></tr>`).join('');
   } else {
-    box.style.display = 'none';
-    if ($('#rkPagerBottom')) $('#rkPagerBottom').innerHTML = '';
     $('#metaTable').innerHTML = `<tr><th>#</th><th></th><th>Team</th><th>Archetype</th><th>Origin</th><th class="num">Age</th><th class="num">Meta share</th></tr>` +
-      META.teams.slice(0, 150).map(t => `<tr class="click" data-id="${t.id}"><td>${t.meta_rank}</td><td>${rankDelta(t)}</td><td>${mons(t.species, t.items)}</td>
+      rows.map(({ t }) => `<tr class="click" data-id="${t.id}"><td>${t.meta_rank}</td><td>${rankDelta(t)}</td><td>${mons(t.species, t.items)}</td>
         <td>${esc(t.label)}</td><td class="muted">${esc(t.player || '')}${t.rank ? ' · #' + t.rank : ''}${t.record ? ' (' + t.record + ')' : ''}<br><span style="font-size:12px">${esc(t.event)}${t.sources.length > 1 ? ' +' + (t.sources.length - 1) : ''}</span></td>
         <td class="num muted">${t.age_days}d</td><td class="num"><b>${t.meta_share.toFixed(2)}%</b></td></tr>`).join('');
   }
