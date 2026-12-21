@@ -281,7 +281,7 @@ input.txt { background: var(--panel2); color: var(--text); border: 1px solid var
     <p class="lead">Starting from the team in the Test tab, the coach tries changes taken from what works in the meta (other Pokémon and their common sets, items, moves, natures, stat point spreads and small stat point shifts). Each generation keeps a change only when it raises the win rate against the meta beyond noise.</p>
     <div class="card">
       <div class="row">
-        <label class="opt">Generations <input type="number" id="evoGen" value="4" min="1" max="20"></label>
+        <label class="opt">Generations <input type="number" id="evoGen" value="4" min="1" max="200" title="On GitHub a run can last up to about 5 h 15 min: past that, the search stops at the last full generation and says so"></label>
         <label class="opt">Opponents <input type="number" id="evoOpp" value="30" min="10" max="120"></label>
         <label class="opt">Changes per generation <input type="number" id="evoCand" value="40" min="10" max="150"></label>
         <label class="opt">Games for each check <input type="number" id="evoGames" value="16" min="6" max="60" step="2"></label>
@@ -1061,9 +1061,10 @@ function renderEvolve(r, title) {
       <div class="card"><div class="muted">Win rate vs the top ${r.opponents} meta teams${r.ran_on === 'github' ? ' · run on GitHub' : ''}</div>
         <div class="big">${pct(r.start_win_rate)} → <span class="${delta > 0 ? 'up' : ''}">${pct(r.final_win_rate)}</span></div>
         <div class="${delta > 0 ? 'up' : 'muted'}">${delta > 0 ? '+' + (100 * delta).toFixed(1) + ' points during the search' : 'No change beat your team by more than the noise.'}</div>
+        ${r.stopped ? `<div class="chip" style="color:var(--warn);margin-top:6px">Stopped after ${r.stopped.after} of ${r.stopped.asked} generations: GitHub's time limit (about 5 h per run). Run Evolve again on the evolved team to go on.</div>` : ''}
         ${r.verified ? `<div style="margin-top:8px"><b>Checked on ${r.verified.games.toLocaleString()} new games:</b> ${pct(r.verified.start)} → <b class="${r.verified.final > r.verified.start ? 'up' : 'down'}">${pct(r.verified.final)}</b> (${r.verified.final >= r.verified.start ? '+' : ''}${(100 * (r.verified.final - r.verified.start)).toFixed(1)} points). <span class="muted">This is the number to trust: the search keeps the luckiest changes, so its own figures run high.</span></div>` : ''}
         <h3>Generations</h3>${r.history.map(h => `<div class="diff ${h.accepted ? 'ok' : 'no'}"><b>Gen ${h.generation}</b> · ${h.tested} changes tested<br>
-          ${h.accepted ? '✔ ' : 'Best try, not kept: '}${esc(h.best || '–')} <span class="muted">(${pct(h.before)} → ${pct(h.after)})</span>
+          ${h.accepted ? '✔ ' : 'Best try, not kept: '}${esc(h.best || '–')} <span class="muted">(${pct(h.before)} → ${pct(h.after)})</span>${h.second ? ` <span class="muted" style="font-size:12px">· second look on new games: ${h.second.gain >= 0 ? '+' : ''}${(100 * h.second.gain).toFixed(1)} pts</span>` : ''}
           ${h.runners_up.length ? `<div class="muted" style="font-size:12px">Also good: ${h.runners_up.map(x => esc(x.desc) + ' ' + pct(x.win_rate)).join(' · ')}</div>` : ''}</div>`).join('')}</div>
       <div class="card"><div class="row"><h3 style="margin:0">Evolved team</h3><div class="spacer"></div><button class="ghost" id="evoCopy">Copy</button><button class="ghost" id="evoUse">Use in Test</button></div><pre class="paste">${esc(r.paste)}</pre></div></div>`;
     $('#evoCopy').onclick = () => { navigator.clipboard.writeText(r.paste); toast('Paste copied'); };

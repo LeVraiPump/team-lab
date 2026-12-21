@@ -36,17 +36,23 @@ async function main() {
 		if (problems.length) throw new Error('This team is not legal in Reg M-D: ' + problems.join(' · '));
 		const o = req.options || {};
 		const options = {
-			generations: clamp(o.generations, 1, 20, 4),
+			generations: clamp(o.generations, 1, 200, 4),
 			opponents: clamp(o.opponents, 10, 120, 30),
 			candidates: clamp(o.candidates, 10, 150, 40),
 			baseGames: clamp(o.baseGames, 6, 60, 16),
 		};
 		console.log(`Request ${req.id}: Evolve ${JSON.stringify(options)}, ${pool.size} workers`);
+		// GitHub stops a job after 6 h (evolve.yml: timeout 355 min): the search stops starting generations in time
+		// to check the result and publish it, and says so
+		const hours = Number(process.env.EVOLVE_HOURS) || 5.25;
+		options.deadline = t0 + hours * 3600e3;
 		const R = await A.evolveTeam(pool, paste, options, (p, msg) => {
 			if (Date.now() - last > 30e3) { last = Date.now(); console.log(`${(100 * p).toFixed(0)}%  ${msg || ''}  ${Math.round((Date.now() - t0) / 1000)} s`); }
 		});
 		R.ran_on = 'github';
 		R.seconds = Math.round((Date.now() - t0) / 1000);
+		delete options.deadline;
+		if (R.stopped) console.log(`Stopped after ${R.stopped.after} of ${R.stopped.asked} generations: time limit`);
 		fs.writeFileSync(file, JSON.stringify({ ...about, options, ok: true, finished: new Date().toISOString(), result: R }));
 		console.log(`Done in ${R.seconds} s -> ${file}`);
 	} catch (e) {

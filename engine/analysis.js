@@ -336,8 +336,18 @@ async function evolveTeam(pool, paste, opts = {}, progress = () => {}) {
 	progress(0, 'Measuring your team');
 	let base = await evalSets(pool, current, opps, opts.baseGames || 16, baseSeed);
 	const start = base.wr;
+	// opts.deadline (ms timestamp, GitHub's run time limit): no new generation that would not finish before it
+	const tLoop = Date.now();
+	let stopped = null;
+	// changes already confirmed and refused against the current team: the confirmation games are always the same
+	// (same seeds), so testing one again would give the same number and waste a generation. Cleared when a change is kept.
+	let refused = new Set();
 	for (let gen = 1; gen <= generations; gen++) {
-		const cands = mutations(current, rng, opts.candidates || 40).filter(c => validate(c.sets).length === 0);
+		if (opts.deadline && gen > 1 && Date.now() + 1.3 * (Date.now() - tLoop) / (gen - 1) > opts.deadline) {
+			stopped = { after: gen - 1, asked: generations, reason: 'time limit' };
+			break;
+		}
+		const cands = mutations(current, rng, opts.candidates || 40).filter(c => !refused.has(c.desc) && validate(c.sets).length === 0);
 		progress((gen - 1) / generations, `Generation ${gen}: testing ${cands.length} changes`);
 		// successive halving: many candidates on few games, the best ones on more games
 		let pool1 = await Promise.all(cands.map(async c => ({ c, r: await evalSets(pool, c.sets, opps, 2, baseSeed + gen * 100) })));
@@ -357,12 +367,24 @@ async function evolveTeam(pool, paste, opts = {}, progress = () => {}) {
 		}));
 		confirmed.sort((a, b) => b.wr - a.wr);
 		const best = confirmed[0];
-		const se = Math.sqrt(0.25 / best.n + 0.25 / base.n);
-		const accepted = best && best.wr - base.wr > Math.max(0.01, 1.2 * se);
+		const se = Math.sqrt(0.25 / best.n + 0.25 / base.n), bar = Math.max(0.01, 1.2 * se);
+		let accepted = best && best.wr - base.wr > bar, second = null;
+		// a promising change just under the bar gets a second look on new games (the same new games for the current
+		// team and the change), and both looks are pooled: twice the games, so a smaller real gain can pass
+		if (best && !accepted && best.wr - base.wr > bar / 2) {
+			progress((gen - 0.1) / generations, `Generation ${gen}: second look at ${best.c.desc}`);
+			const s2 = baseSeed + 500000 + gen * 1000;
+			const [a, b] = await Promise.all([evalSets(pool, current, opps, opts.baseGames || 16, s2), evalSets(pool, best.c.sets, opps, opts.baseGames || 16, s2)]);
+			const gain = ((best.wr - base.wr) * best.n + (b.wr - a.wr) * b.n) / (best.n + b.n);
+			const se2 = Math.sqrt(0.25 / (best.n + b.n) + 0.25 / (base.n + a.n));
+			second = { gain: b.wr - a.wr, pooled: gain };
+			accepted = b.wr > a.wr && gain > Math.max(0.01, 1.2 * se2);
+		}
+		confirmed.forEach(x => { if (!(accepted && x === best)) refused.add(x.c.desc); });
 		history.push({ generation: gen, tested: cands.length, best: best ? best.c.desc : null, kind: best?.c.kind,
-			before: base.wr, after: best ? best.wr : base.wr, accepted,
+			before: base.wr, after: best ? best.wr : base.wr, accepted, second,
 			runners_up: confirmed.slice(1).map(x => ({ desc: x.c.desc, win_rate: x.wr })) });
-		if (accepted) { current = best.c.sets; base = { wr: best.wr, n: best.n }; }
+		if (accepted) { current = best.c.sets; base = { wr: best.wr, n: best.n }; refused = new Set(); }
 	}
 	// independent check on fresh games: the search picks the luckiest changes, so its own numbers run high
 	const original = toSets(paste);
@@ -374,7 +396,7 @@ async function evolveTeam(pool, paste, opts = {}, progress = () => {}) {
 		verified = { start: v0.wr, final: v1.wr, games: v0.n };
 	}
 	progress(1, 'Done');
-	return { start_win_rate: start, final_win_rate: base.wr, verified, history, paste: Teams.export(current), opponents: opps.length };
+	return { start_win_rate: start, final_win_rate: base.wr, verified, history, paste: Teams.export(current), opponents: opps.length, stopped };
 }
 
 module.exports = {
