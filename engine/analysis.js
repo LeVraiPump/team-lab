@@ -59,14 +59,53 @@ async function testTeam(pool, paste, opts = {}, progress = () => {}) {
 	const problems = validate(sets);
 	const opps = opponents(opts.opponents || 60);
 	const gamesPer = opts.games || 12;
-	let done = 0;
+	const AI = require('./sim').SMART_AI;
+	// Lead scan (opts.leads !== false, 5+ Pokémon): every lead pair of the team plays one game against every opponent
+	// (the AI picks the two in the back). Opponents are grouped by archetype; the best lead of each archetype (its
+	// games, shrunk towards the lead's overall result) is the one the test then plays against that archetype, so the
+	// team is played the way it should be, and each lead's share of the meta says how often to use it.
+	const pairs = [];
+	if (opts.leads !== false && sets.length > 4) for (let i = 0; i < sets.length; i++) for (let j = i + 1; j < sets.length; j++) pairs.push([i, j]);
+	const scanGames = pairs.length * opps.length, total = scanGames + opps.length * gamesPer;
+	let played = 0;
+	const tick = n => { played += n; progress(played / total, played <= scanGames && pairs.length ? `Finding the best leads: ${played}/${scanGames} games` : `Playing the meta with them: ${Math.max(0, played - scanGames)}/${total - scanGames} games`); };
+	const arch = o => (o.tags && o.tags[0]) || 'Other';
+	let plan = null;
+	if (pairs.length) {
+		const scan = await Promise.all(opps.map((o, k) => Promise.all(pairs.map((pr, pi) =>
+			pool.series(sets, o.paste, 1, (opts.seed || 1000) + 500000 + k * 997 + pi * 31, { ai: AI, leads: [pr, null] }).then(g => { tick(1); return g[0].win; })))));
+		const wsum = opps.reduce((a, o) => a + o.weight, 0);
+		const overall = pairs.map((_, pi) => opps.reduce((a, o, k) => a + o.weight * scan[k][pi], 0) / wsum);
+		const K = 4, best = {};
+		for (const tag of new Set(opps.map(arch))) {
+			const ks = opps.map((o, k) => k).filter(k => arch(opps[k]) === tag);
+			const est = pairs.map((_, pi) => (ks.reduce((a, k) => a + scan[k][pi], 0) + K * overall[pi]) / (ks.length + K));
+			best[tag] = est.indexOf(Math.max(...est));
+		}
+		plan = { pairs, overall, best, scan };
+	}
 	const results = await Promise.all(opps.map(async (o, k) => {
-		const games = await pool.series(sets, o.paste, gamesPer, (opts.seed || 1000) + k * 997, { ai: require('./sim').SMART_AI });
-		done++;
-		progress(done / opps.length, `${done}/${opps.length} opponents`);
+		const lead = plan ? pairs[plan.best[arch(o)]] : null;
+		const games = await pool.series(sets, o.paste, gamesPer, (opts.seed || 1000) + k * 997, { ai: AI, ...(lead ? { leads: [lead, null] } : {}) });
+		tick(gamesPer);
 		return { o, games };
 	}));
-	return summarise(sets, results, problems);
+	const R = summarise(sets, results, problems);
+	if (plan) {
+		const wsum = opps.reduce((a, o) => a + o.weight, 0);
+		R.leads = pairs.map((pr, pi) => {
+			const vs = opps.map((o, k) => k).filter(k => plan.best[arch(opps[k])] === pi);
+			const use = vs.reduce((a, k) => a + opps[k].weight, 0) / wsum;
+			const tags = {};
+			for (const k of vs) tags[arch(opps[k])] = (tags[arch(opps[k])] || 0) + opps[k].weight / wsum;
+			const used = vs.flatMap(k => results[k].games);
+			return { slots: pr, lead: pr.map(i => sets[i].species), use, scan_win_rate: plan.overall[pi],
+				win_rate: used.length ? used.reduce((a, g) => a + g.win, 0) / used.length : null,
+				against: Object.entries(tags).sort((a, b) => b[1] - a[1]).map(([tag, share]) => ({ tag, share })) };
+		}).sort((a, b) => b.use - a.use || b.scan_win_rate - a.scan_win_rate);
+		R.lead_scan = { games: scanGames, opponents: opps.length, per_lead: opps.length };
+	}
+	return R;
 }
 
 function summarise(sets, results, problems = []) {
@@ -90,7 +129,7 @@ function summarise(sets, results, problems = []) {
 				const key = Object.keys(mine).find(k => dex.species.get(k).baseSpecies === dex.species.get(sp).baseSpecies || k === sp);
 				if (!key) return;
 				mine[key].brought += gw; mine[key].wins += gw * g.win; mine[key].games += gw;
-				if (i < 2) mine[key].lead += gw;
+				if (g.lead ? g.lead[0].some(l => dex.species.get(l).baseSpecies === dex.species.get(sp).baseSpecies) : i < 2) mine[key].lead += gw;
 			});
 			for (const sp of g.brought[1]) {
 				threat[sp] = threat[sp] || { w: 0, ww: 0 };

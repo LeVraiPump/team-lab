@@ -264,6 +264,7 @@ input.txt { background: var(--panel2); color: var(--text); border: 1px solid var
         <div class="row">
           <label class="opt">Opponents <input type="number" id="optOpp" value="60" min="10" max="300"></label>
           <label class="opt">Games each <input type="number" id="optGames" value="12" min="2" max="100" step="2"></label>
+          <label class="opt" title="Every lead pair plays a game against each opponent first; then each archetype is played with its best lead. About 2x longer."><input type="checkbox" id="optLeads" checked> Find the best leads</label>
           <div class="spacer"></div>
           <select id="saved"><option value="">Saved teams…</option></select>
           <button class="ghost" id="btnSave">Save</button>
@@ -1118,7 +1119,7 @@ $('#btnTest').onclick = () => {
   const paste = $('#paste').value.trim();
   if (!paste) return toast('Paste a team first');
   $('#testResult').innerHTML = '';
-  runJob('test', { paste, options: { opponents: +$('#optOpp').value, games: +$('#optGames').value } }, '#testJob', r => renderTest(r));
+  runJob('test', { paste, options: { opponents: +$('#optOpp').value, games: +$('#optGames').value, leads: $('#optLeads').checked } }, '#testJob', r => renderTest(r));
 };
 
 function renderTest(r) {
@@ -1135,6 +1136,7 @@ function renderTest(r) {
       <div class="card"><div class="muted" style="margin-bottom:6px">By archetype</div><table>${r.by_archetype.slice(0, 9).map(a => `<tr><td>${esc(a.tag)}</td><td class="num muted">${pct(a.share, 0)} of meta</td>
         <td style="width:90px"><div class="bar"><i style="width:${100 * a.win_rate}%; background:${a.win_rate >= .5 ? 'var(--good)' : 'var(--bad)'}"></i></div></td><td class="num wr">${pct(a.win_rate, 0)}</td></tr>`).join('')}</table></div>
     </div>
+    ${r.leads ? leadsCard(r) : ''}
     <div class="grid2" style="margin-top:16px">
       <div class="card"><h3 style="margin-top:0">Hardest matchups</h3><table>${worst.map(row).join('')}</table></div>
       <div class="card"><h3 style="margin-top:0">Biggest threats</h3><p class="muted" style="font-size:12px; margin:0 0 6px">Opposing Pokémon that cost you the most win rate (how often they were brought × how much you lose when they are).</p>
@@ -1143,6 +1145,24 @@ function renderTest(r) {
     </div>
     <div class="card" style="margin-top:16px"><h3 style="margin-top:0">All matchups</h3><table>${r.matchups.map(row).join('')}</table></div>`;
   $$('#testResult tr.click').forEach(tr => tr.onclick = () => showTeam(tr.dataset.id));
+}
+
+// Best leads (Test with "Find the best leads"): each lead pair's share of the meta where it is the best lead, the
+// archetypes it is for, and its results; then the other leads by how they did when forced against everyone
+function leadsCard(r) {
+  const used = r.leads.filter(l => l.use > 0), rest = r.leads.filter(l => !l.use).sort((a, b) => b.scan_win_rate - a.scan_win_rate);
+  const col = x => x >= 0.55 ? 'up' : x <= 0.45 ? 'down' : '';
+  const pair = l => `<span style="white-space:nowrap">${mon(l.lead[0])}${mon(l.lead[1])}</span>`;
+  return `<div class="card" style="margin-top:16px"><h3 style="margin-top:0">Best leads</h3>
+    <p class="muted" style="font-size:12px;margin:0 0 8px">Each of your ${r.leads.length} lead pairs played ${r.lead_scan.per_lead} games (one against each opponent, the AI picks the two in the back). Against each archetype the test then played its best lead: use them about this often.</p>
+    <table><tr><th>Lead</th><th></th><th class="num">Use</th><th>Against</th><th class="num" title="win rate of the games played with this lead in the test">Win rate</th></tr>
+    ${used.map(l => `<tr><td>${pair(l)}</td><td>${esc(l.lead.join(' + '))}</td>
+      <td class="num"><b>${pct(l.use, 0)}</b><div class="bar" style="width:48px;margin-left:auto;margin-top:3px"><i style="width:${100 * l.use}%;background:var(--accent)"></i></div></td>
+      <td class="muted" style="font-size:12px">${l.against.slice(0, 5).map(a => esc(a.tag)).join(', ')}${l.against.length > 5 ? ' +' + (l.against.length - 5) : ''}</td>
+      <td class="num wr ${col(l.win_rate)}">${l.win_rate == null ? '–' : pct(l.win_rate, 0)}</td></tr>`).join('')}</table>
+    ${rest.length ? `<details style="margin-top:8px"><summary class="muted" style="cursor:pointer;font-size:13px">Other leads (${rest.length}): win rate when forced against everyone</summary>
+      <table style="margin-top:6px">${rest.map(l => `<tr><td>${pair(l)}</td><td>${esc(l.lead.join(' + '))}</td><td class="num wr ${col(l.scan_win_rate)}">${pct(l.scan_win_rate, 0)}</td></tr>`).join('')}</table></details>` : ''}
+  </div>`;
 }
 
 // ---------------------------------------------------------------- EVOLVE

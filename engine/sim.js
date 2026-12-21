@@ -93,8 +93,8 @@ function playGame(teamA, teamB, seed = Math.floor(Math.random() * 1e9), opts = {
 	const base = opts.params ? null : tunedParams();
 	let pa = opts.params ? opts.params[0] : base, pb = opts.params ? opts.params[1] : base;
 	if (opts.ai) { pa = Object.assign({}, pa, opts.ai); pb = Object.assign({}, pb, opts.ai); } // e.g. { preview_sims: 60 }: see SMART_AI
-	const picks = opts.picks || [null, null];
-	const bots = [new Bot({ rng, params: pa, temperature: opts.temperature, pick: picks[0] }), new Bot({ rng, params: pb, temperature: opts.temperature, pick: picks[1] })];
+	const picks = opts.picks || [null, null], leads = opts.leads || [null, null]; // leads: [[i, j] | null, ...] forced lead slots
+	const bots = [new Bot({ rng, params: pa, temperature: opts.temperature, pick: picks[0], lead: leads[0] }), new Bot({ rng, params: pb, temperature: opts.temperature, pick: picks[1], lead: leads[1] })];
 	let battle;
 	try {
 		battle = new Battle({ formatid: FORMAT, seed: seedFrom(seed) });
@@ -105,7 +105,9 @@ function playGame(teamA, teamB, seed = Math.floor(Math.random() * 1e9), opts = {
 	battle.setPlayer('p2', { name: 'B', team: toSets(teamB) });
 	const maxTurns = opts.maxTurns || 60;
 	let guard = 0;
+	let leadsSeen = null; // the two Pokémon each side sent out first (side.pokemon is reordered by switches)
 	while (!battle.ended && battle.turn <= maxTurns && guard++ < 1000) {
+		if (!leadsSeen && battle.turn >= 1) leadsSeen = battle.sides.map(side => side.active.filter(Boolean).map(p => p.baseSpecies.name));
 		let progressed = false;
 		for (let s = 0; s < 2; s++) {
 			const side = battle.sides[s];
@@ -132,7 +134,7 @@ function playGame(teamA, teamB, seed = Math.floor(Math.random() * 1e9), opts = {
 	if (battle.ended) winner = battle.winner === 'A' ? 0 : battle.winner === 'B' ? 1 : null;
 	else if (left[0] !== left[1]) winner = left[0] > left[1] ? 0 : 1; // turn limit: more Pokémon left wins
 	const mega = battle.sides.map(side => side.pokemon.find(p => p.species.isMega)?.species.name || null);
-	return { winner, turns: battle.turn, brought, left, mega, ...(opts.returnLog ? { log: battle.log } : {}) };
+	return { winner, turns: battle.turn, brought, left, mega, lead: leadsSeen || [[], []], ...(opts.returnLog ? { log: battle.log } : {}) };
 }
 
 /**
@@ -243,11 +245,12 @@ function playSeries(teamA, teamB, n, seed0 = Math.floor(Math.random() * 1e9), op
 	const games = [];
 	for (let i = 0; i < n; i++) {
 		const swap = i % 2 === 1;
-		const r = swap ? playGame(b, a, seed0 + i, opts) : playGame(a, b, seed0 + i, opts);
+		const o = swap && opts.leads ? { ...opts, leads: [opts.leads[1], opts.leads[0]] } : opts;
+		const r = swap ? playGame(b, a, seed0 + i, o) : playGame(a, b, seed0 + i, o);
 		const flip = x => swap ? [x[1], x[0]] : x;
 		games.push({
 			win: r.winner === null ? 0.5 : (swap ? (r.winner === 1 ? 1 : 0) : (r.winner === 0 ? 1 : 0)),
-			turns: r.turns, brought: flip(r.brought), left: flip(r.left), mega: flip(r.mega),
+			turns: r.turns, brought: flip(r.brought), left: flip(r.left), mega: flip(r.mega), lead: flip(r.lead),
 		});
 	}
 	return games;
