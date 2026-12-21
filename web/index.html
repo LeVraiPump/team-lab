@@ -265,12 +265,14 @@ input.txt { background: var(--panel2); color: var(--text); border: 1px solid var
           <label class="opt">Opponents <input type="number" id="optOpp" value="60" min="10" max="300"></label>
           <label class="opt">Games each <input type="number" id="optGames" value="12" min="2" max="100" step="2"></label>
           <label class="opt" title="Every lead pair plays a game against each opponent first; then each archetype is played with its best lead. About 2x longer."><input type="checkbox" id="optLeads" checked> Find the best leads</label>
+          <label class="opt" id="testWhereBox" title="This device: the games run in this browser, on this device's processor. GitHub: they run on a free GitHub runner, so the phone does no work; the result shows up here when it is done, even if you close the app.">Run on <select id="testWhere"><option value="here">This device</option><option value="github">GitHub</option></select></label>
           <div class="spacer"></div>
           <select id="saved"><option value="">Saved teams…</option></select>
           <button class="ghost" id="btnSave">Save</button>
           <button class="primary" id="btnTest">Test vs meta</button>
         </div>
         <div id="testJob"></div>
+        <div id="testGh"></div>
       </div>
       <div class="card" id="staticBox"><div class="muted">Type chart and speed tiers appear here once a team is pasted.</div></div>
     </div>
@@ -1119,15 +1121,17 @@ $('#btnTest').onclick = () => {
   const paste = $('#paste').value.trim();
   if (!paste) return toast('Paste a team first');
   $('#testResult').innerHTML = '';
-  runJob('test', { paste, options: { opponents: +$('#optOpp').value, games: +$('#optGames').value, leads: $('#optLeads').checked } }, '#testJob', r => renderTest(r));
+  const options = { opponents: +$('#optOpp').value, games: +$('#optGames').value, leads: $('#optLeads').checked };
+  if ($('#testWhere') && $('#testWhere').value === 'github') return testOnGithub(paste, options);
+  runJob('test', { paste, options }, '#testJob', r => renderTest(r));
 };
 
-function renderTest(r) {
+function renderTest(r, title) {
   const col = x => x >= 0.55 ? 'up' : x <= 0.45 ? 'down' : '';
   const worst = r.matchups.slice(0, 12), best = r.matchups.slice(-8).reverse();
   const row = m => `<tr class="click" data-id="${m.id}"><td>${mons(m.species, m.items)}</td><td>${esc(m.label)}<br><span class="muted" style="font-size:12px">meta #${m.meta_rank} · ${m.share.toFixed(2)}%</span></td><td class="num wr ${col(m.win_rate)}">${pct(m.win_rate, 0)}</td></tr>`;
-  $('#testResult').innerHTML = `
-    <div class="grid3" style="margin-top:16px">
+  $('#testResult').innerHTML = (title ? `<div class="muted" style="margin-top:14px">${title}</div>` : '') + `
+    <div class="grid3" style="margin-top:${title ? 6 : 16}px">
       <div class="card"><div class="muted">Win rate vs the meta (weighted)</div><div class="big ${col(r.win_rate)}">${pct(r.win_rate)}</div>
         <div class="muted">${r.games.toLocaleString()} games vs ${r.opponents} teams · unweighted ${pct(r.unweighted_win_rate)} · 95% CI ${pct(r.ci95[0])}–${pct(r.ci95[1])}</div></div>
       <div class="card"><div class="muted" style="margin-bottom:6px">Your Pokémon</div><table>${r.mons.map(m => `<tr><td>${mon(m.species)}</td><td>${esc(m.species)}</td>
@@ -1163,6 +1167,96 @@ function leadsCard(r) {
     ${rest.length ? `<details style="margin-top:8px"><summary class="muted" style="cursor:pointer;font-size:13px">Other leads (${rest.length}): win rate when forced against everyone</summary>
       <table style="margin-top:6px">${rest.map(l => `<tr><td>${pair(l)}</td><td>${esc(l.lead.join(' + '))}</td><td class="num wr ${col(l.scan_win_rate)}">${pct(l.scan_win_rate, 0)}</td></tr>`).join('')}</table></details>` : ''}
   </div>`;
+}
+
+// Test on GitHub (workflow team-test.yml, result on the deep-results branch, folder test/): same steps as Evolve on
+// GitHub. The 10 latest finished GitHub tests stay listed (in this browser) so a result is never lost once shown.
+const TEST_WHERE = 'vgccoach.testWhere', TEST_PENDING = 'vgccoach.testPending', TEST_DONE = 'vgccoach.testDone';
+const TEST_WF_URL = () => `https://github.com/${GH_REPO}/actions/workflows/team-test.yml`;
+const lsList = k => { try { return JSON.parse(localStorage.getItem(k) || '[]'); } catch (e) { return []; } };
+const lsSet = (k, l) => localStorage.setItem(k, JSON.stringify(l));
+function initTestWhere() {
+  if (!window.VGC_WEB || !GH_REPO) return $('#testWhereBox').remove();
+  $('#testWhere').value = localStorage.getItem(TEST_WHERE) || (matchMedia('(pointer: fine)').matches ? 'here' : 'github');
+  $('#testWhere').onchange = () => localStorage.setItem(TEST_WHERE, $('#testWhere').value);
+  renderTestGh(); testPoll(false);
+}
+async function testOnGithub(paste, options) {
+  let team;
+  try { team = await api('/api/validate', { paste }); } catch (e) { return toast(e.message); }
+  if (!team.paste || (team.problems && team.problems.length)) { $('#testJob').innerHTML = `<div class="problems">${(team.problems || ['This team could not be read']).map(esc).join('<br>')}</div>`; return; }
+  $('#testJob').innerHTML = '';
+  const id = Math.random().toString(36).slice(2, 10) + Date.now().toString(36).slice(-4);
+  const name = team.title || shortName(paste);
+  const request = b64url(JSON.stringify({ id, paste: team.paste, options, name }));
+  const p = { id, name, options, created: Date.now(), request };
+  lsSet(TEST_PENDING, [p, ...lsList(TEST_PENDING)].slice(0, 5));
+  if (localStorage.getItem(GH_KEY)) {
+    const r = await gh('/actions/workflows/team-test.yml/dispatches', { method: 'POST', body: JSON.stringify({ ref: 'main', inputs: { request, label: name } }) });
+    if (r.status === 204) { p.started = true; lsSet(TEST_PENDING, lsList(TEST_PENDING).map(x => x.id === id ? p : x)); toast('Test started on GitHub'); }
+    else toast(`GitHub refused the run (${r.status}): check your GitHub key, or paste the request by hand`, 9000);
+  } else {
+    try { await navigator.clipboard.writeText(request); p.copied = true; lsSet(TEST_PENDING, lsList(TEST_PENDING).map(x => x.id === id ? p : x)); } catch (e) {}
+    window.open(TEST_WF_URL(), '_blank', 'noopener');
+  }
+  renderTestGh(); testPoll(true);
+}
+function renderTestGh() {
+  const list = lsList(TEST_PENDING), done = lsList(TEST_DONE), box = $('#testGh');
+  const pend = list.map(p => {
+    const min = Math.round((Date.now() - p.created) / 60000);
+    const steps = p.started ? '' : `<ol><li>${p.copied ? 'The request is copied.' : 'Copy the request below.'}</li><li>On the GitHub page (<a style="color:var(--accent)" target="_blank" href="${TEST_WF_URL()}">open it</a>), press <b>Run workflow</b>, paste it into <b>request</b>, then the green <b>Run workflow</b>.</li><li>Come back here: the result shows up on its own, even if you close the app.</li></ol>
+      <textarea readonly onclick="this.select()">${esc(p.request)}</textarea>`;
+    return `<div class="mu-deep"><div class="row" style="gap:8px"><b>Test on GitHub</b> <span class="muted">${esc(p.name)} · ${p.options.opponents} teams × ${p.options.games} · ${min} min ago</span><div class="spacer"></div>
+      <span class="muted">${esc(p.status || 'waiting for the result')}</span><button class="ghost" data-forget="${p.id}" style="padding:2px 10px;font-size:12px">Forget</button></div>${steps}</div>`;
+  }).join('');
+  const past = done.length ? `<details style="margin-top:8px"><summary class="muted" style="cursor:pointer;font-size:13px">Latest tests on GitHub (${done.length})</summary>
+    ${done.map(d => `<div class="row click" data-open="${d.id}" style="gap:8px;padding:5px 2px;cursor:pointer"><span class="muted" style="font-size:12px;width:92px">${evoDate(d.finished)}</span><span style="flex:1">${esc(d.name)}</span><b>${pct(d.win_rate)}</b></div>`).join('')}</details>` : '';
+  box.innerHTML = pend + past + (list.length ? `<div class="muted" style="font-size:12px;margin-top:6px">One-tap runs: the same GitHub key as Evolve and Deep matchup (Evolve tab, "One-tap runs").</div>` : '');
+  box.querySelectorAll('[data-forget]').forEach(x => x.onclick = () => { lsSet(TEST_PENDING, lsList(TEST_PENDING).filter(p => p.id !== x.dataset.forget)); renderTestGh(); });
+  box.querySelectorAll('[data-open]').forEach(x => x.onclick = async () => {
+    const d = done.find(y => y.id === x.dataset.open);
+    try {
+      const r = await fetch(`https://raw.githubusercontent.com/${GH_REPO}/deep-results/test/${d.id}.json`, { cache: 'no-store' });
+      const j = await r.json();
+      renderTest(j.result, `<b>${esc(d.name)}</b> · ${evoDate(d.finished)} · run on GitHub`);
+      $('#testResult').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    } catch (e) { toast('Could not load this test: try again in a moment'); }
+  });
+}
+let testTimer = null, testTicks = 0;
+async function testPoll(soon) {
+  clearTimeout(testTimer);
+  if (!lsList(TEST_PENDING).length || !GH_REPO) return;
+  if (!soon) {
+    testTicks++;
+    for (const p of lsList(TEST_PENDING)) {
+      try {
+        const r = await gh(`/contents/test/${p.id}.json?ref=deep-results`, { raw: true });
+        if (r.status !== 200) continue;
+        const d = await r.json();
+        lsSet(TEST_PENDING, lsList(TEST_PENDING).filter(x => x.id !== p.id));
+        if (d.ok) {
+          lsSet(TEST_DONE, [{ id: p.id, name: p.name, finished: d.finished, win_rate: d.result.win_rate }, ...lsList(TEST_DONE).filter(x => x.id !== p.id)].slice(0, 10));
+          renderTest(d.result, `<b>${esc(p.name)}</b> · just finished on GitHub`); toast(`Test ready: ${esc(p.name)}`, 9000);
+        } else toast(`Test failed: ${esc(d.error)}`, 12000);
+      } catch (e) {}
+    }
+    if (testTicks % 4 === 1 || localStorage.getItem(GH_KEY)) {
+      try {
+        const runs = (await (await gh('/actions/workflows/team-test.yml/runs?per_page=10')).json()).workflow_runs || [];
+        const l = lsList(TEST_PENDING);
+        for (const p of l) {
+          const run = runs.filter(r => Date.parse(r.created_at) > p.created - 120e3).pop();
+          p.status = !run ? (p.started ? 'starting' : 'not started yet') : run.status !== 'completed' ? (run.status === 'in_progress' ? 'running on GitHub' : 'queued on GitHub')
+            : run.conclusion === 'success' ? 'finished, fetching' : 'the run failed: open it on GitHub';
+        }
+        lsSet(TEST_PENDING, l);
+      } catch (e) {}
+    }
+  }
+  renderTestGh();
+  if (lsList(TEST_PENDING).length) testTimer = setTimeout(() => testPoll(false), localStorage.getItem(GH_KEY) ? 20e3 : 60e3);
 }
 
 // ---------------------------------------------------------------- EVOLVE
@@ -1329,6 +1423,7 @@ async function openEvoRun(id) {
   } catch (e) { toast('Could not load this run: try again in a moment'); }
 }
 $('#evoHistQ').oninput = () => { evoShown = 10; renderEvoHistory(); };
+initTestWhere();
 renderEvoGh(); evoPoll(false); evoHistory(true);
 
 renderSaved();
