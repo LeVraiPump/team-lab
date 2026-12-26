@@ -1,0 +1,668 @@
+{
+ "rejects": 20,
+ "meta_built": "2026-12-26 11:06",
+ "replays": 6733,
+ "human": 7690,
+ "history": [
+  {
+   "date": "2026-12-17T02:37:00.792Z",
+   "verdict": "rejected: no clear gain",
+   "challenger": "pmmxqy15uz",
+   "champion": "rule",
+   "deep_choices": 11012,
+   "real_choices": 1098,
+   "duel": {
+    "mean": 0.4565,
+    "z": -6.03,
+    "pairs": 2000
+   },
+   "real_matches": {
+    "challenger": {
+     "accuracy": 0.5203,
+     "log_loss": 0.6912
+    },
+    "champion": {
+     "accuracy": 0.5327,
+     "log_loss": 0.69
+    }
+   },
+   "real_players": {
+    "games": 103,
+    "exact": 0.11650485436893204,
+    "lead": 0.17475728155339806,
+    "loss": {
+     "challenger": 4.266976643632439,
+     "champion": 4.2876304204496165
+    }
+   },
+   "minutes": 110
+  },
+  {
+   "date": "2026-12-17T14:41:26.704Z",
+   "verdict": "rejected: no clear gain",
+   "challenger": "pmmxrnxyba",
+   "champion": "rule",
+   "deep_choices": 20152,
+   "real_choices": 1150,
+   "duel": {
+    "mean": 0.464,
+    "z": -4.97,
+    "pairs": 2000
+   },
+   "real_matches": {
+    "challenger": {
+     "accuracy": 0.5337,
+     "log_loss": 0.6903
+    },
+    "champion": {
+     "accuracy": 0.5357,
+     "log_loss": 0.6902
+    }
+   },
+   "real_players": {
+    "games": 109,
+    "exact": 0.13761467889908258,
+    "lead": 0.1834862385321101,
+    "loss": {
+     "challenger": 4.471594531158402,
+     "champion": 4.279151988540879
+    }
+   },
+   "minutes": 79
+  },
+  {
+   "date": "2026-12-17T22:37:04.255Z",
+   "verdict": "rejected: no clear gain",
+   "challenger": "pmmxs4xn6j",
+   "champion": "rule",
+   "deep_choices": 22206,
+   "real_choices": 1211,
+   "duel": {
+    "mean": 0.4682,
+    "z": -4.37,
+    "pairs": 2000
+   },
+   "real_matches": {
+    "challenger": {
+     "accuracy": 0.5383,
+     "log_loss": 0.6897
+    },
+    "champion": {
+     "accuracy": 0.5357,
+     "log_loss": 0.6902
+    }
+   },
+   "real_players": {
+    "games": 119,
+    "exact": 0.11764705882352941,
+    "lead": 0.17647058823529413,
+    "loss": {
+     "challenger": 4.351166417783711,
+     "champion": 4.2884626148368925
+    }
+   },
+   "minutes": 22
+  },
+  {
+   "date": "2026-12-18T13:50:21.707Z",
+   "verdict": "rejected: no clear gain",
+   "challenger": "pmmxt1g3ta",
+   "champion": "rule",
+   "deep_choices": 25376,
+   "real_choices": 1336,
+   "duel": {
+    "mean": 0.469,
+    "z": -4.29,
+    "pairs": 2000
+   },
+   "real_matches": {
+    "challenger": {
+     "accuracy": 0.5327,
+     "log_loss": 0.6898
+    },
+    "champion": {
+     "accuracy": 0.5357,
+     "log_loss": 0.6902
+    }
+   },
+   "real_players": {
+    "games": 131,
+    "exact": 0.11450381679389313,
+    "lead": 0.17557251908396945,
+    "loss": {
+     "challenger": 4.309246696971589,
+     "champion": 4.277372390557169
+    }
+   },
+   "minutes": 52
+  },
+  {
+   "date": "2026-12-19T05:55:23.571Z",
+   "verdict": "rejected: no clear gain",
+   "challenger": "pmmxtzyjw4",
+   "champion": "rule",
+   "deep_choices": 27206,
+   "real_choices": 1487,
+   "duel": {
+    "mean": 0.4672,
+    "z": -4.45,
+    "pairs": 2000
+   },
+   "real_matches": {
+    "challenger": {
+     "accuracy": 0.5307,
+     "log_loss": 0.6896
+    },
+    "champion": {
+     "accuracy": 0.5357,
+     "log_loss": 0.6902
+    }
+   },
+   "real_players": {
+    "games": 148,
+    "exact": 0.10135135135135136,
+    "lead": 0.16891891891891891,
+    "loss": {
+     "challenger": 4.321124611780728,
+     "champion": 4.259180113934129
+    }
+   },
+   "minutes": 29
+  },
+  {
+   "date": "2026-12-19T23:36:49.144Z",
+   "verdict": "rejected: no clear gain",
+   "challenger": "pmmxv1wnqo",
+   "champion": "rule",
+   "deep_choices": 40000,
+   "real_choices": 1647,
+   "duel": {
+    "mean": 0.4657,
+    "z": -4.63,
+    "pairs": 2000
+   },
+   "real_matches": {
+    "challenger": {
+     "accuracy": 0.5193,
+     "log_loss": 0.6917
+    },
+    "champion": {
+     "accuracy": 0.5363,
+     "log_loss": 0.69
+    }
+   },
+   "real_players": {
+    "games": 164,
+    "exact": 0.08536585365853659,
+    "lead": 0.16463414634146342,
+    "loss": {
+     "challenger": 4.750213406014725,
+     "champion": 4.258333094762018
+    }
+   },
+   "minutes": 126
+  },
+  {
+   "date": "2026-12-20T07:21:49.148Z",
+   "verdict": "rejected: no clear gain",
+   "challenger": "pmmxvih23g",
+   "champion": "rule",
+   "deep_choices": 40000,
+   "real_choices": 1701,
+   "duel": {
+    "mean": 0.4607,
+    "z": -5.54,
+    "pairs": 2000
+   },
+   "real_matches": {
+    "challenger": {
+     "accuracy": 0.5213,
+     "log_loss": 0.692
+    },
+    "champion": {
+     "accuracy": 0.5363,
+     "log_loss": 0.69
+    }
+   },
+   "real_players": {
+    "games": 172,
+    "exact": 0.08139534883720931,
+    "lead": 0.1511627906976744,
+    "loss": {
+     "challenger": 4.222936730055051,
+     "champion": 4.239985514932446
+    }
+   },
+   "minutes": 125
+  },
+  {
+   "date": "2026-12-20T12:57:04.292Z",
+   "verdict": "rejected: no clear gain",
+   "challenger": "pmmxvujedr",
+   "champion": "rule",
+   "deep_choices": 40000,
+   "real_choices": 1765,
+   "duel": {
+    "mean": 0.463,
+    "z": -5.13,
+    "pairs": 2000
+   },
+   "real_matches": {
+    "challenger": {
+     "accuracy": 0.5173,
+     "log_loss": 0.6922
+    },
+    "champion": {
+     "accuracy": 0.5363,
+     "log_loss": 0.69
+    }
+   },
+   "real_players": {
+    "games": 178,
+    "exact": 0.0898876404494382,
+    "lead": 0.16292134831460675,
+    "loss": {
+     "challenger": 4.4955323255256925,
+     "champion": 4.236399674230484
+    }
+   },
+   "minutes": 24
+  },
+  {
+   "date": "2026-12-21T06:00:26.595Z",
+   "verdict": "rejected: no clear gain",
+   "challenger": "pmmxwv39o2",
+   "champion": "rule",
+   "deep_choices": 40000,
+   "real_choices": 1878,
+   "duel": {
+    "mean": 0.459,
+    "z": -5.61,
+    "pairs": 2000
+   },
+   "real_matches": {
+    "challenger": {
+     "accuracy": 0.5213,
+     "log_loss": 0.6918
+    },
+    "champion": {
+     "accuracy": 0.5363,
+     "log_loss": 0.69
+    }
+   },
+   "real_players": {
+    "games": 188,
+    "exact": 0.09574468085106383,
+    "lead": 0.1595744680851064,
+    "loss": {
+     "challenger": 4.277198333079142,
+     "champion": 4.232879797076194
+    }
+   },
+   "minutes": 7
+  },
+  {
+   "date": "2026-12-21T16:13:11.614Z",
+   "verdict": "rejected: no clear gain",
+   "challenger": "pmmxxgybtj",
+   "champion": "rule",
+   "deep_choices": 40000,
+   "real_choices": 1943,
+   "duel": {
+    "mean": 0.459,
+    "z": -5.8,
+    "pairs": 2000
+   },
+   "real_matches": {
+    "challenger": {
+     "accuracy": 0.5167,
+     "log_loss": 0.6924
+    },
+    "champion": {
+     "accuracy": 0.5363,
+     "log_loss": 0.69
+    }
+   },
+   "real_players": {
+    "games": 197,
+    "exact": 0.08629441624365482,
+    "lead": 0.15736040609137056,
+    "loss": {
+     "challenger": 4.3686683732977825,
+     "champion": 4.239497850734156
+    }
+   },
+   "minutes": 31
+  },
+  {
+   "date": "2026-12-22T15:48:03.085Z",
+   "verdict": "rejected: no clear gain",
+   "challenger": "pmmxyvissj",
+   "champion": "rule",
+   "deep_choices": 40000,
+   "real_choices": 2102,
+   "duel": {
+    "mean": 0.4587,
+    "z": -5.53,
+    "pairs": 2000
+   },
+   "real_matches": {
+    "challenger": {
+     "accuracy": 0.5327,
+     "log_loss": 0.6894
+    },
+    "champion": {
+     "accuracy": 0.543,
+     "log_loss": 0.6881
+    }
+   },
+   "real_players": {
+    "games": 213,
+    "exact": 0.0892018779342723,
+    "lead": 0.1643192488262911,
+    "loss": {
+     "challenger": 4.240105746602518,
+     "champion": 4.235166361430425
+    }
+   },
+   "minutes": 89
+  },
+  {
+   "date": "2026-12-23T14:47:12.592Z",
+   "verdict": "rejected: no clear gain",
+   "challenger": "pmmy08okvx",
+   "champion": "rule",
+   "deep_choices": 40000,
+   "real_choices": 2456,
+   "duel": {
+    "mean": 0.4725,
+    "z": -3.78,
+    "pairs": 2000
+   },
+   "real_matches": {
+    "challenger": {
+     "accuracy": 0.534,
+     "log_loss": 0.6892
+    },
+    "champion": {
+     "accuracy": 0.543,
+     "log_loss": 0.6881
+    }
+   },
+   "real_players": {
+    "games": 249,
+    "exact": 0.08835341365461848,
+    "lead": 0.17269076305220885,
+    "loss": {
+     "challenger": 4.109853196126383,
+     "champion": 4.248583833303892
+    }
+   },
+   "minutes": 47
+  },
+  {
+   "date": "2026-12-24T06:44:47.291Z",
+   "verdict": "rejected: no clear gain",
+   "challenger": "pmmy16x94u",
+   "champion": "rule",
+   "deep_choices": 40000,
+   "real_choices": 2648,
+   "duel": {
+    "mean": 0.4587,
+    "z": -5.51,
+    "pairs": 2000
+   },
+   "real_matches": {
+    "challenger": {
+     "accuracy": 0.5397,
+     "log_loss": 0.6883
+    },
+    "champion": {
+     "accuracy": 0.543,
+     "log_loss": 0.6881
+    }
+   },
+   "real_players": {
+    "games": 279,
+    "exact": 0.1003584229390681,
+    "lead": 0.17921146953405018,
+    "loss": {
+     "challenger": 4.364074930505548,
+     "champion": 4.239127139541618
+    }
+   },
+   "minutes": 24
+  },
+  {
+   "date": "2026-12-24T16:46:45.434Z",
+   "verdict": "rejected: no clear gain",
+   "challenger": "pmmy1sep3i",
+   "champion": "rule",
+   "deep_choices": 40000,
+   "real_choices": 3321,
+   "duel": {
+    "mean": 0.4693,
+    "z": -4.25,
+    "pairs": 2000
+   },
+   "real_matches": {
+    "challenger": {
+     "accuracy": 0.5057,
+     "log_loss": 0.6928
+    },
+    "champion": {
+     "accuracy": 0.553,
+     "log_loss": 0.6864
+    }
+   },
+   "real_players": {
+    "games": 328,
+    "exact": 0.08536585365853659,
+    "lead": 0.17378048780487804,
+    "loss": {
+     "challenger": 3.9658088973633348,
+     "champion": 4.259210174251199
+    }
+   },
+   "minutes": 156
+  },
+  {
+   "date": "2026-12-24T23:39:38.781Z",
+   "verdict": "rejected: no clear gain",
+   "challenger": "pmmy277rme",
+   "champion": "rule",
+   "deep_choices": 40000,
+   "real_choices": 4148,
+   "duel": {
+    "mean": 0.4723,
+    "z": -3.82,
+    "pairs": 2000
+   },
+   "real_matches": {
+    "challenger": {
+     "accuracy": 0.4927,
+     "log_loss": 0.6931
+    },
+    "champion": {
+     "accuracy": 0.553,
+     "log_loss": 0.6864
+    }
+   },
+   "real_players": {
+    "games": 400,
+    "exact": 0.0925,
+    "lead": 0.18,
+    "loss": {
+     "challenger": 3.9627960091432515,
+     "champion": 4.297025022102087
+    }
+   },
+   "minutes": 31
+  },
+  {
+   "date": "2026-12-25T07:26:24.574Z",
+   "verdict": "rejected: no clear gain",
+   "challenger": "pmmy2nszye",
+   "champion": "rule",
+   "deep_choices": 40000,
+   "real_choices": 4794,
+   "duel": {
+    "mean": 0.4738,
+    "z": -3.59,
+    "pairs": 2000
+   },
+   "real_matches": {
+    "challenger": {
+     "accuracy": 0.5023,
+     "log_loss": 0.6931
+    },
+    "champion": {
+     "accuracy": 0.553,
+     "log_loss": 0.6864
+    }
+   },
+   "real_players": {
+    "games": 466,
+    "exact": 0.0944206008583691,
+    "lead": 0.18240343347639484,
+    "loss": {
+     "challenger": 3.8519742587277324,
+     "champion": 4.311600371997044
+    }
+   },
+   "minutes": 61
+  },
+  {
+   "date": "2026-12-25T14:38:20.093Z",
+   "verdict": "rejected: no clear gain",
+   "challenger": "pmmy33cmrj",
+   "champion": "rule",
+   "deep_choices": 40000,
+   "real_choices": 5452,
+   "duel": {
+    "mean": 0.4645,
+    "z": -4.92,
+    "pairs": 2000
+   },
+   "real_matches": {
+    "challenger": {
+     "accuracy": 0.498,
+     "log_loss": 0.6931
+    },
+    "champion": {
+     "accuracy": 0.553,
+     "log_loss": 0.6864
+    }
+   },
+   "real_players": {
+    "games": 520,
+    "exact": 0.08846153846153847,
+    "lead": 0.175,
+    "loss": {
+     "challenger": 3.8549395750329865,
+     "champion": 4.329032467807285
+    }
+   },
+   "minutes": 27
+  },
+  {
+   "date": "2026-12-25T23:39:19.011Z",
+   "verdict": "rejected: no clear gain",
+   "challenger": "pmmy3mn3z9",
+   "champion": "rule",
+   "deep_choices": 40000,
+   "real_choices": 5951,
+   "duel": {
+    "mean": 0.4665,
+    "z": -4.66,
+    "pairs": 2000
+   },
+   "real_matches": {
+    "challenger": {
+     "accuracy": 0.501,
+     "log_loss": 0.6931
+    },
+    "champion": {
+     "accuracy": 0.553,
+     "log_loss": 0.6864
+    }
+   },
+   "real_players": {
+    "games": 557,
+    "exact": 0.07899461400359066,
+    "lead": 0.16337522441651706,
+    "loss": {
+     "challenger": 3.8489350782262877,
+     "champion": 4.330514864665472
+    }
+   },
+   "minutes": 33
+  },
+  {
+   "date": "2026-12-26T07:06:56.819Z",
+   "verdict": "rejected: no clear gain",
+   "challenger": "pmmy42kc8i",
+   "champion": "rule",
+   "deep_choices": 40000,
+   "real_choices": 6975,
+   "duel": {
+    "mean": 0.4537,
+    "z": -6.44,
+    "pairs": 2000
+   },
+   "real_matches": {
+    "challenger": {
+     "accuracy": 0.5007,
+     "log_loss": 0.6931
+    },
+    "champion": {
+     "accuracy": 0.553,
+     "log_loss": 0.6864
+    }
+   },
+   "real_players": {
+    "games": 666,
+    "exact": 0.07657657657657657,
+    "lead": 0.14564564564564564,
+    "loss": {
+     "challenger": 3.831473617952708,
+     "champion": 4.341294637726026
+    }
+   },
+   "minutes": 53
+  },
+  {
+   "date": "2026-12-26T15:03:25.434Z",
+   "verdict": "rejected: no clear gain",
+   "challenger": "pmmy4jm1j5",
+   "champion": "rule",
+   "deep_choices": 40000,
+   "real_choices": 7677,
+   "duel": {
+    "mean": 0.4647,
+    "z": -4.74,
+    "pairs": 2000
+   },
+   "real_matches": {
+    "challenger": {
+     "accuracy": 0.524,
+     "log_loss": 0.692
+    },
+    "champion": {
+     "accuracy": 0.5477,
+     "log_loss": 0.6879
+    }
+   },
+   "real_players": {
+    "games": 748,
+    "exact": 0.07620320855614973,
+    "lead": 0.17245989304812834,
+    "loss": {
+     "challenger": 3.777743109855089,
+     "champion": 4.345995422730896
+    }
+   },
+   "minutes": 97
+  }
+ ]
+}
